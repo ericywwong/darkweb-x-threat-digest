@@ -1,0 +1,597 @@
+import React, { useMemo, useRef, useState } from 'react';
+import {
+  ShieldAlert,
+  Globe,
+  Train,
+  Bug,
+  BarChart3,
+  Search,
+  ExternalLink,
+  Sun,
+  Moon,
+  Upload,
+  CheckCircle2,
+  AlertTriangle,
+  Radio,
+} from 'lucide-react';
+import { DIGEST_ARCHIVES } from './data/digests.js';
+
+function getStatusClass(status) {
+  switch (status) {
+    case 'CONFIRMED':
+      return 'pill-red';
+    case 'UNVERIFIED':
+      return 'pill-slate';
+    case 'PRECAUTIONARY':
+    case 'ADVISORY':
+    case 'RESEARCH':
+      return 'pill-blue';
+    default:
+      return 'pill-amber';
+  }
+}
+
+function getCardAccent(item) {
+  if (item.regions.includes('Hong Kong')) return 'accent-hk';
+  if (item.sectors.some((s) => s.toLowerCase().includes('transport') || s === 'Rail')) return 'accent-tr';
+  if (item.regions.includes('Australia')) return 'accent-au';
+  if (item.category === 'Vulnerability & Malware') return 'accent-vuln';
+  return '';
+}
+
+export default function App() {
+  const [archives, setArchives] = useState(DIGEST_ARCHIVES);
+  const [selectedArchiveId, setSelectedArchiveId] = useState(DIGEST_ARCHIVES[0].id);
+  const [activeTab, setActiveTab] = useState('incidents'); // incidents | cves | sources
+  const [regionFilter, setRegionFilter] = useState('ALL');
+  const [statusFilter, setStatusFilter] = useState('ALL');
+  const [sourceGroupFilter, setSourceGroupFilter] = useState('ALL');
+  const [query, setQuery] = useState('');
+  const [theme, setTheme] = useState('dark');
+  const [importNotice, setImportNotice] = useState('');
+  const fileInputRef = useRef(null);
+
+  const digest = useMemo(
+    () => archives.find((a) => a.id === selectedArchiveId) || archives[0],
+    [archives, selectedArchiveId]
+  );
+
+  const filteredIncidents = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return digest.incidents.filter((item) => {
+      if (regionFilter === 'HK' && !item.regions.includes('Hong Kong')) return false;
+      if (regionFilter === 'AU' && !item.regions.includes('Australia')) return false;
+      if (
+        regionFilter === 'TRANSPORT' &&
+        !item.sectors.some((s) => s.toLowerCase().includes('transport') || s === 'Rail' || s === 'Logistics')
+      ) {
+        return false;
+      }
+      if (statusFilter === 'CONFIRMED' && item.status !== 'CONFIRMED') return false;
+      if (statusFilter === 'UNVERIFIED' && item.status !== 'UNVERIFIED') return false;
+      if (q) {
+        const hay = `${item.title} ${item.summary} ${item.regions.join(' ')} ${item.sectors.join(' ')} ${item.cves.join(' ')} ${item.sources.map((s) => s.name).join(' ')}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [digest, regionFilter, statusFilter, query]);
+
+  const filteredCves = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return digest.cves.filter((c) => {
+      if (!q) return true;
+      return `${c.cve} ${c.cnvd || ''} ${c.product} ${c.flaw} ${c.cwe || ''} ${c.action}`.toLowerCase().includes(q);
+    });
+  }, [digest, query]);
+
+  const groupedSources = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const list = digest.sourceStats.filter((s) => {
+      if (sourceGroupFilter !== 'ALL' && s.group !== sourceGroupFilter) return false;
+      if (q && !`${s.name} ${s.group} ${s.status}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    const groups = new Map();
+    for (const s of list) {
+      if (!groups.has(s.group)) groups.set(s.group, []);
+      groups.get(s.group).push(s);
+    }
+    return Array.from(groups.entries());
+  }, [digest, sourceGroupFilter, query]);
+
+  function handleImportJson(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const raw = JSON.parse(String(reader.result));
+        const items = (raw.items || []).map((it, idx) => ({
+          id: `imp-${idx}`,
+          title: it.title || 'Untitled item',
+          timestamp: it.timestamp_local || it.timestamp || '',
+          status: String(it.confirmation || it.status || 'CONFIRMED').toUpperCase().includes('UNVERIFIED')
+            ? 'UNVERIFIED'
+            : 'CONFIRMED',
+          severity: (it.cves && it.cves.length > 0) ? 'CRITICAL' : 'HIGH',
+          category: (it.cves && it.cves.length > 0) ? 'Vulnerability & Malware' : 'Imported Batch',
+          regions: (it.tags || it.region_sector || ['Global']),
+          sectors: (it.tags || it.region_sector || []),
+          summary: it.summary || '',
+          cves: it.cves || [],
+          sources: it.url ? [{ name: it.source || 'Source', url: it.url }] : [],
+        }));
+        const uniqueCves = Array.from(new Set(items.flatMap((i) => i.cves)));
+        const importedArchive = {
+          id: `imported-${Date.now()}`,
+          label: `Imported: ${file.name} (${items.length} items)`,
+          window: `${raw.window_start_local || raw.window_start_hkt || ''} to ${raw.window_end_local || raw.window_end_hkt || ''}`,
+          edition: `IMPORTED BATCH (${raw.batch_id || file.name})`,
+          sansInfocon: String(raw.sans_isc_infocon || 'GREEN').toUpperCase(),
+          cybercxAuLevel: raw.cybercx_au_threat_level || 'SEVERE',
+          totals: {
+            raw: raw.raw_item_count || raw.total_raw_items || items.length,
+            excluded: raw.excluded_noise_count || 0,
+            merged: 0,
+            unique: items.length,
+            hk: items.filter((i) => i.regions.some((r) => /hong kong|hk/i.test(r))).length,
+            au: items.filter((i) => i.regions.some((r) => /australia|au/i.test(r))).length,
+            transportDirect: items.filter((i) => i.sectors.some((s) => /transport|rail|aviation/i.test(s))).length,
+            transportAdjacent: 0,
+            cves: uniqueCves.length,
+            inKev: 0,
+          },
+          enrichmentSummary: `Loaded locally from ${file.name}. Run the 07:00 AM digest workflow to enrich CVEs via NVD, CISA KEV, FIRST.org EPSS, and CNVD.`,
+          incidents: items,
+          cves: uniqueCves.map((c) => ({
+            cve: c,
+            cnvd: null,
+            product: 'Imported from batch JSON',
+            flaw: 'Pending 07:00 enrichment',
+            cvss: null,
+            cvssVersion: 'Pending',
+            severity: 'HIGH',
+            cwe: 'Pending',
+            epss: null,
+            epssPercentile: null,
+            inKev: false,
+            kevDue: null,
+            ransomware: 'Unknown',
+            exploitStatus: 'Pending',
+            action: 'Queued for NVD/KEV/EPSS/CNVD enrichment.',
+          })),
+          sourceStats: [],
+        };
+        setArchives((prev) => [importedArchive, ...prev]);
+        setSelectedArchiveId(importedArchive.id);
+        setActiveTab('incidents');
+        setImportNotice(`Loaded ${items.length} items from ${file.name}`);
+      } catch (err) {
+        setImportNotice(`Could not parse JSON: ${err.message}`);
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  }
+
+  return (
+    <div className="app-shell" data-theme={theme}>
+      {/* Top Executive Header */}
+      <header className="top-banner">
+        <div className="top-banner-inner">
+          <div>
+            <div className="kicker">
+              <Radio size={14} />
+              <span>CYBER THREAT INTELLIGENCE DASHBOARD &bull; {digest.edition}</span>
+            </div>
+            <h1 className="brand-title">Daily Cyber &amp; Dark Web Threat Digest</h1>
+            <div className="brand-sub">
+              <span><strong>Window:</strong> {digest.window}</span>
+              <span>|</span>
+              <span>
+                <strong>SANS ISC INFOCON:</strong>{' '}
+                <span className="status-pill pill-green">{digest.sansInfocon}</span>
+              </span>
+              <span>|</span>
+              <span>
+                <strong>CyberCX AU Threat Level:</strong>{' '}
+                <span className="status-pill pill-red">{digest.cybercxAuLevel}</span>
+              </span>
+            </div>
+          </div>
+
+          <div className="header-controls">
+            <select
+              className="archive-select"
+              value={selectedArchiveId}
+              onChange={(e) => {
+                setSelectedArchiveId(e.target.value);
+                setRegionFilter('ALL');
+                setStatusFilter('ALL');
+              }}
+              aria-label="Select Digest Archive"
+            >
+              {archives.map((a) => (
+                <option key={a.id} value={a.id}>
+                  {a.label}
+                </option>
+              ))}
+            </select>
+
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".json"
+              style={{ display: 'none' }}
+              onChange={handleImportJson}
+            />
+            <button className="btn btn-primary" onClick={() => fileInputRef.current?.click()}>
+              <Upload size={15} />
+              Import Batch JSON
+            </button>
+
+            <button
+              className="btn"
+              onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+              title="Toggle Light / Dark Mode"
+            >
+              {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+              {theme === 'dark' ? 'Light' : 'Dark'}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="main-content">
+        {/* KPI Cards */}
+        <section className="kpi-grid">
+          <div
+            className="kpi-card kpi-navy"
+            onClick={() => {
+              setActiveTab('incidents');
+              setRegionFilter('ALL');
+            }}
+          >
+            <div className="kpi-head">
+              <span>Unique Items</span>
+              <ShieldAlert size={15} />
+            </div>
+            <div className="kpi-value">{digest.totals.unique}</div>
+            <div className="kpi-meta">
+              {digest.totals.raw} Raw &rarr; {digest.totals.merged} Merged
+            </div>
+          </div>
+
+          <div
+            className="kpi-card kpi-hk"
+            onClick={() => {
+              setActiveTab('incidents');
+              setRegionFilter('HK');
+            }}
+          >
+            <div className="kpi-head">
+              <span>Hong Kong</span>
+              <Globe size={15} />
+            </div>
+            <div className="kpi-value" style={{ color: '#ef4444' }}>{digest.totals.hk}</div>
+            <div className="kpi-meta">Direct Matches</div>
+          </div>
+
+          <div
+            className="kpi-card kpi-au"
+            onClick={() => {
+              setActiveTab('incidents');
+              setRegionFilter('AU');
+            }}
+          >
+            <div className="kpi-head">
+              <span>Australia</span>
+              <Globe size={15} />
+            </div>
+            <div className="kpi-value" style={{ color: '#3b82f6' }}>{digest.totals.au}</div>
+            <div className="kpi-meta">Direct Matches</div>
+          </div>
+
+          <div
+            className="kpi-card kpi-tr"
+            onClick={() => {
+              setActiveTab('incidents');
+              setRegionFilter('TRANSPORT');
+            }}
+          >
+            <div className="kpi-head">
+              <span>Transportation</span>
+              <Train size={15} />
+            </div>
+            <div className="kpi-value" style={{ color: '#f59e0b' }}>{digest.totals.transportDirect}</div>
+            <div className="kpi-meta">+{digest.totals.transportAdjacent} Adjacent</div>
+          </div>
+
+          <div className="kpi-card kpi-cve" onClick={() => setActiveTab('cves')}>
+            <div className="kpi-head">
+              <span>Enriched CVEs</span>
+              <Bug size={15} />
+            </div>
+            <div className="kpi-value" style={{ color: '#a855f7' }}>{digest.totals.cves}</div>
+            <div className="kpi-meta">{digest.totals.inKev} in CISA KEV</div>
+          </div>
+        </section>
+
+        <div className="enrichment-strip">
+          <CheckCircle2 size={16} color="#22c55e" />
+          <span>
+            <strong>Enrichment &amp; Coverage:</strong> {digest.enrichmentSummary}
+            {importNotice ? ` — ${importNotice}` : ''}
+          </span>
+        </div>
+
+        {/* Navigation Toolbar */}
+        <div className="toolbar">
+          <div className="nav-tabs">
+            <button
+              className={`nav-tab ${activeTab === 'incidents' ? 'active' : ''}`}
+              onClick={() => setActiveTab('incidents')}
+            >
+              <ShieldAlert size={15} />
+              Incidents ({filteredIncidents.length})
+            </button>
+            <button
+              className={`nav-tab ${activeTab === 'cves' ? 'active' : ''}`}
+              onClick={() => setActiveTab('cves')}
+            >
+              <Bug size={15} />
+              CVE / EPSS / KEV ({filteredCves.length})
+            </button>
+            <button
+              className={`nav-tab ${activeTab === 'sources' ? 'active' : ''}`}
+              onClick={() => setActiveTab('sources')}
+            >
+              <BarChart3 size={15} />
+              48-Source Stats ({digest.sourceStats.length})
+            </button>
+          </div>
+
+          <div className="search-box">
+            <Search size={15} color="var(--text-dim)" />
+            <input
+              type="text"
+              placeholder="Search incidents, CVEs, organizations, sources..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
+        </div>
+
+        {/* TAB 1: INCIDENTS */}
+        {activeTab === 'incidents' && (
+          <>
+            <div className="filter-pills">
+              {[
+                ['ALL', 'All Regions'],
+                ['HK', 'Hong Kong'],
+                ['AU', 'Australia'],
+                ['TRANSPORT', 'Transportation / Rail / Logistics'],
+              ].map(([val, label]) => (
+                <button
+                  key={val}
+                  className={`filter-pill ${regionFilter === val ? 'active' : ''}`}
+                  onClick={() => setRegionFilter(val)}
+                >
+                  {label}
+                </button>
+              ))}
+              <span style={{ width: 1, background: 'var(--border)', margin: '0 4px' }} />
+              {[
+                ['ALL', 'All Statuses'],
+                ['CONFIRMED', 'Confirmed Only'],
+                ['UNVERIFIED', 'Unverified Claims'],
+              ].map(([val, label]) => (
+                <button
+                  key={val}
+                  className={`filter-pill ${statusFilter === val ? 'active' : ''}`}
+                  onClick={() => setStatusFilter(val)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            <div className="incident-grid">
+              {filteredIncidents.map((item) => (
+                <article key={item.id} className={`incident-card ${getCardAccent(item)}`}>
+                  <div className="incident-top">
+                    <h3 className="incident-title">{item.title}</h3>
+                    <span className="incident-time mono">{item.timestamp}</span>
+                  </div>
+
+                  <div className="tag-row">
+                    <span className={`status-pill ${getStatusClass(item.status)}`}>{item.status}</span>
+                    {item.regions.map((r) => (
+                      <span key={r} className="tag">{r}</span>
+                    ))}
+                    {item.sectors.map((s) => (
+                      <span key={s} className="tag">{s}</span>
+                    ))}
+                    {item.cves.map((c) => (
+                      <span key={c} className="tag tag-cve mono">{c}</span>
+                    ))}
+                  </div>
+
+                  <p className="incident-summary">{item.summary}</p>
+
+                  {item.sources.length > 0 && (
+                    <div className="sources-row">
+                      {item.sources.map((src, i) => (
+                        <a
+                          key={`${src.name}-${i}`}
+                          href={src.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="source-link"
+                        >
+                          {src.name}
+                          <ExternalLink size={11} />
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+          </>
+        )}
+
+        {/* TAB 2: CVE / EPSS / KEV / CNVD */}
+        {activeTab === 'cves' && (
+          <div className="table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>CVE / CNVD ID</th>
+                  <th>Product &amp; Flaw</th>
+                  <th>CVSS / CWE</th>
+                  <th>EPSS (30d / %ile)</th>
+                  <th>CISA KEV &amp; Exploitation</th>
+                  <th>Recommended Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredCves.map((c) => (
+                  <tr key={c.cve} className={c.inKev ? 'row-kev' : ''}>
+                    <td className="mono" style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>
+                      <div>{c.cve}</div>
+                      {c.cnvd && (
+                        <a href={c.cnvdUrl} target="_blank" rel="noreferrer" style={{ fontSize: 11.5 }}>
+                          {c.cnvd}
+                        </a>
+                      )}
+                    </td>
+                    <td>
+                      <strong>{c.product}</strong>
+                      <div style={{ color: 'var(--text-muted)', fontSize: 12.5 }}>{c.flaw}</div>
+                    </td>
+                    <td style={{ whiteSpace: 'nowrap' }}>
+                      <strong style={{ color: c.cvss >= 9 ? '#ef4444' : c.cvss >= 7 ? '#f59e0b' : 'var(--text)' }}>
+                        {c.cvss ? `${c.cvss.toFixed(1)} ${c.severity}` : c.severity}
+                      </strong>
+                      <div style={{ fontSize: 11.5, color: 'var(--text-dim)' }}>
+                        {c.cvssVersion} &bull; {c.cwe || 'N/A'}
+                      </div>
+                    </td>
+                    <td>
+                      {c.epss !== null ? (
+                        <>
+                          <strong style={{ color: c.epss >= 50 ? '#ef4444' : 'var(--text)' }}>
+                            {c.epss.toFixed(2)}%
+                          </strong>
+                          <div style={{ fontSize: 11, color: 'var(--text-dim)' }}>
+                            {c.epssPercentile}th %ile
+                          </div>
+                          <div className="epss-bar-track">
+                            <div
+                              className={`epss-bar-fill ${c.epss >= 50 ? 'high' : ''}`}
+                              style={{ width: `${Math.max(4, Math.min(100, c.epss))}%` }}
+                            />
+                          </div>
+                        </>
+                      ) : (
+                        <span style={{ color: 'var(--text-dim)', fontSize: 12 }}>Pending 07:00</span>
+                      )}
+                    </td>
+                    <td>
+                      {c.inKev ? (
+                        <>
+                          <span className="status-pill pill-red">IN KEV</span>
+                          <div style={{ fontSize: 11.5, marginTop: 4 }}>
+                            Due: <strong>{c.kevDue}</strong> &bull; Ransomware: <strong>{c.ransomware}</strong>
+                          </div>
+                        </>
+                      ) : (
+                        <span className="status-pill pill-amber">{c.exploitStatus}</span>
+                      )}
+                    </td>
+                    <td style={{ fontSize: 12.5, color: 'var(--text-muted)' }}>{c.action}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {/* TAB 3: 48-SOURCE STATISTICS */}
+        {activeTab === 'sources' && (
+          <>
+            {digest.sourceStats.length === 0 ? (
+              <div className="enrichment-strip">
+                <AlertTriangle size={16} color="#f59e0b" />
+                <span>
+                  Full 48-source statistics are compiled during the daily 07:00 AM merge. Switch to{' '}
+                  <strong>Dec 18–19, 2026 (Complete 48-Source)</strong> to inspect all 48 sources.
+                </span>
+              </div>
+            ) : (
+              <>
+                <div className="filter-pills">
+                  {['ALL', 'X.com (8)', 'Hong Kong Web (18)', 'Australian Web (17)', 'Global & Regional (5)'].map(
+                    (g) => (
+                      <button
+                        key={g}
+                        className={`filter-pill ${sourceGroupFilter === g ? 'active' : ''}`}
+                        onClick={() => setSourceGroupFilter(g)}
+                      >
+                        {g === 'ALL' ? 'All 48 Sources' : g}
+                      </button>
+                    )
+                  )}
+                </div>
+
+                <div className="table-wrap">
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>Source</th>
+                        <th style={{ textAlign: 'center' }}>Raw</th>
+                        <th style={{ textAlign: 'center' }}>Excluded</th>
+                        <th style={{ textAlign: 'center' }}>Merged</th>
+                        <th style={{ textAlign: 'center' }}>Unique (Excl.)</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {groupedSources.map(([group, rows]) => (
+                        <React.Fragment key={group}>
+                          <tr className="group-row">
+                            <td colSpan={6}>{group}</td>
+                          </tr>
+                          {rows.map((s) => (
+                            <tr key={s.name}>
+                              <td>{s.name}</td>
+                              <td align="center" className="mono">{s.raw}</td>
+                              <td align="center" className="mono">{s.excl}</td>
+                              <td align="center" className="mono">{s.merged}</td>
+                              <td align="center" className="mono">
+                                <strong>{s.unique}</strong> ({s.exclusive})
+                              </td>
+                              <td>
+                                <span className="status-pill pill-green">{s.status}</span>
+                              </td>
+                            </tr>
+                          ))}
+                        </React.Fragment>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            )}
+          </>
+        )}
+      </main>
+
+      <footer className="footer">
+        <strong>darkweb-x-threat-digest</strong> &bull; 48-Source Cyber Threat Intelligence Dashboard &bull; Unverified dark web claims are explicitly labeled and do not constitute breach confirmation.
+      </footer>
+    </div>
+  );
+}

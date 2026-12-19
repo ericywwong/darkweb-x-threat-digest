@@ -222,6 +222,13 @@ After deduplication, vulnerability enrichment, and filtering (and before composi
    - If the command is gated by policy, request the `gmail.send({"id":"*"})` permission via `ask_custom_permission` and retry.
    - If running in unattended mode (`AGY_UNATTENDED` is set and `mutate send` is blocked), fall back to `gmail mutate create-draft` with the same recipient, subject, and `--html --body-file`, and report the draft ID.
 
+### 9. Update Dashboard Data & Save to GitHub (Auto-Deploy GitHub Pages)
+
+After sending the daily 07:00 AM HTML digest email:
+1. Update `C:\Users\wongeryw\.gemini\antigravity\scratch\darkweb-x-threat-digest\web\src\data\digests.js` by prepending the newly merged daily digest archive (keeping previous daily editions in the archive list) and sync `SKILL.md` into `C:\Users\wongeryw\.gemini\antigravity\scratch\darkweb-x-threat-digest\SKILL.md` if modified.
+2. Verify the web app still builds cleanly (`npm.cmd run build --prefix "C:\Users\wongeryw\.gemini\antigravity\scratch\darkweb-x-threat-digest\web"`).
+3. Stage and commit the updated files in `C:\Users\wongeryw\.gemini\antigravity\scratch\darkweb-x-threat-digest` on branch `main`, and push to `https://github.com/ericywwong/darkweb-x-threat-digest.git` (`git push origin main`), which automatically triggers `.github/workflows/deploy-pages.yml` to update `https://ericywwong.github.io/darkweb-x-threat-digest/`.
+
 ## Output & Validation Checklist
 
 - Include a brief **Deduplication Summary** at the top and a complete **Intelligence Statistics by Source** section at the end of the email (covering all 48 sources, including those with 0 items).

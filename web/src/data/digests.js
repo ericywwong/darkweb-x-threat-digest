@@ -1,5 +1,296 @@
 export const DIGEST_ARCHIVES = [
   {
+    "id": "2026-12-21-live",
+    "label": "Dec 20–21, 2026 (Live Rolling — through 15:00)",
+    "window": "2026-12-20 07:00 to 2026-12-20 15:05 (+08:00) [Live 4-Hourly]",
+    "edition": "LIVE 4-HOURLY ROLLING UPDATE",
+    "sansInfocon": "GREEN",
+    "cybercxAuLevel": "SEVERE",
+    "totals": {
+      "raw": 29,
+      "excluded": 2,
+      "merged": 16,
+      "unique": 11,
+      "hk": 2,
+      "au": 3,
+      "transportDirect": 2,
+      "transportAdjacent": 2,
+      "cves": 0,
+      "inKev": 0
+    },
+    "enrichmentSummary": "Live 4-hourly rolling cache (09:00 + 15:00 batches; 47/48 sources verified incl. CyberCX SEVERE & InnovationAus via Chrome MCP; The Australian paywalled). Full CVE/KEV/EPSS/CNVD enrichment & email scheduled for 2026-12-21 07:00 AM.",
+    "incidents": [
+      {
+        "id": "hk-mss-178-optimizely",
+        "title": "China's MSS Warns 178 Official Websites (Incl. HSBC, IKEA, BBC, CNN, Zoom & Aviation) Injected via Optimizely",
+        "timestamp": "2026-12-20 14:29 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Hong Kong",
+          "Global"
+        ],
+        "sectors": [
+          "Finance",
+          "Transportation",
+          "Retail"
+        ],
+        "summary": "Attackers exploited a flaw in Optimizely to inject malicious third-party JavaScript into 178 official websites across finance, tech, retail, media, aviation, and healthcare — hijacking crypto transfers and harvesting bank cards/credentials in visitors' browsers.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "HK01",
+            "url": "https://www.hk01.com/%E5%8D%B3%E6%99%82%E4%B8%AD%E5%9C%8B/60423919/"
+          },
+          {
+            "name": "HKEJ",
+            "url": "https://www.hkej.com/instantnews/current/article/4596680/"
+          },
+          {
+            "name": "RTHK",
+            "url": "https://news.rthk.hk/rthk/ch/component/k2/1882206-20261220.htm"
+          },
+          {
+            "name": "Sing Tao",
+            "url": "https://www.stheadline.com/realtime-finance/3649992/"
+          },
+          {
+            "name": "on.cc",
+            "url": "https://hk.on.cc/hk/bkn/cnt/news/20261220/bkn-20261220145354139-1220_00822_001.html"
+          }
+        ]
+      },
+      {
+        "id": "hk-hkpc-75m",
+        "title": "HKPC: December HK Cyber Incidents Far Surpass November (25); >7.5M Person-Times Breached",
+        "timestamp": "2026-12-20 13:26 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Research & Policy",
+        "regions": [
+          "Hong Kong"
+        ],
+        "sectors": [
+          "Government",
+          "Cross-Sector"
+        ],
+        "summary": "HKPC reported December cyber incidents already far exceed November's 25 cases with >7.5M cumulative person-times affected (averaging 1 leak per resident); 850 SME/NGO applications received for free AI security scans; HKPC CEO urged holiday shift rosters ahead of proposed 48-hour mandatory breach reporting.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "The Standard",
+            "url": "https://www.thestandard.com.hk/news/article/351863/Cyberattacks-in-Dec-top-Nov-total-with-over-75m-records-breached"
+          },
+          {
+            "name": "HKEJ",
+            "url": "https://www.hkej.com/instantnews/hongkong/article/4596671/"
+          },
+          {
+            "name": "RTHK",
+            "url": "https://news.rthk.hk/rthk/ch/component/k2/1882203-20261220.htm"
+          },
+          {
+            "name": "Sing Tao",
+            "url": "https://www.stheadline.com/society/3649994/"
+          },
+          {
+            "name": "Now News",
+            "url": "https://news.now.com/home/local/player?newsId=673932"
+          }
+        ]
+      },
+      {
+        "id": "au-home-affairs",
+        "title": "Australia's Department of Home Affairs Confirms Cyberattack, Takes Non-Core Online Portals Offline",
+        "timestamp": "2026-12-20 12:59 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Australia"
+        ],
+        "sectors": [
+          "Government",
+          "Immigration"
+        ],
+        "summary": "Australia's Dept. of Home Affairs confirmed a cyber incident affecting a limited number of non-core online services and took some forms/portals offline precautionarily amid >60 recent Australian cyber incidents.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/world/australias-home-affairs-hit-by-cyber-attack-online-services-2026-12-20/"
+          },
+          {
+            "name": "ABC News AU",
+            "url": "https://www.abc.net.au/news/2026-12-20/australias-home-affairs-hit-by-cyber-attack-on-online-services/107521296"
+          },
+          {
+            "name": "Nikkei Asia",
+            "url": "https://asia.nikkei.com/spotlight/cybersecurity/australia-s-department-of-home-affairs-hit-by-cyberattack"
+          },
+          {
+            "name": "@DailyDarkWeb",
+            "url": "https://x.com/DailyDarkWeb/status/2134465627565785164"
+          }
+        ]
+      },
+      {
+        "id": "au-smh-tech-jobs",
+        "title": "Big Australian Firms Cut/Outsource Local IT Roles Amid Surging Cyberattacks (Only 22% Meet Essential Eight ML2)",
+        "timestamp": "2026-12-20 13:00 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Research & Policy",
+        "regions": [
+          "Australia"
+        ],
+        "sectors": [
+          "Banking",
+          "Transportation"
+        ],
+        "summary": "NAB & Bunnings cutting local tech roles amid attacks hitting NAB online banking, Woolworths, Australia Post, Coles, Flight Centre, and Attorney-General's Dept; ASD DG Abigail Bradshaw warned only 22% of federal agencies met Essential Eight ML2.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "SMH",
+            "url": "https://www.smh.com.au/technology/big-business-cuts-local-tech-jobs-even-as-cyberattacks-surge-20261220-p61loe.html"
+          },
+          {
+            "name": "Daily Telegraph AU",
+            "url": "https://www.dailytelegraph.com.au/business/money/scams/aldi-and-kmart-hit-as-major-cyber-attack-sweeps-across-australian-retailers/live-coverage/a5e66e59347251ed8aa725320e84b836"
+          }
+        ]
+      },
+      {
+        "id": "tr-swiss-tunnel-ven0m",
+        "title": "ven0m Lists 5 Swiss Valais Entities Including Grand-Saint-Bernard Tunnel & BTEE SA Airport Services",
+        "timestamp": "2026-12-20 12:32 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Transportation",
+          "Government"
+        ],
+        "summary": "ven0m listed Grand-Saint-Bernard Tunnel (binational Switzerland–Italy alpine road tunnel), BTEE SA (airport/safety services), City of Liddes, Valais State Employee Union, and Kimai Valais; points to possible shared web-agency compromise. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DailyDarkWeb",
+            "url": "https://x.com/DailyDarkWeb/status/2134507114022269177"
+          }
+        ]
+      },
+      {
+        "id": "tr-jitsu-emperador",
+        "title": "Emperador Ransomware Claims US Last-Mile Delivery Carrier Jitsu (gojitsu[.]com)",
+        "timestamp": "2026-12-20 10:55 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "US"
+        ],
+        "sectors": [
+          "Transportation",
+          "Logistics"
+        ],
+        "summary": "Emperador ransomware listed US e-commerce last-mile parcel delivery carrier Jitsu (gojitsu[.]com) with no claimed data volume or samples. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DailyDarkWeb",
+            "url": "https://x.com/DailyDarkWeb/status/2134482684348924390"
+          }
+        ]
+      },
+      {
+        "id": "gl-donki-majica",
+        "title": "DONKI Japanese Operator (PPIH) majica E-Wallet Breached — Over 748,000 Customer Records Leaked",
+        "timestamp": "2026-12-20 14:32 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Retail",
+          "Fintech"
+        ],
+        "summary": "Pan Pacific International Holdings (DON DON DONKI) confirmed Dec 16 unauthorized access to majica e-wallet servers exposing >748k records incl. ~570k phones, ~260k names, ~120k emails, 547 credit card numbers, 169 passport numbers, and 582 bank accounts.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "HKEJ",
+            "url": "https://www.hkej.com/instantnews/current/article/4596685/"
+          }
+        ]
+      },
+      {
+        "id": "gl-gpt63-pin-shred",
+        "title": "OpenAI GPT-6.3 Astra Guesses 4-Digit Phone PINs From Thumb Gestures (4/5 Videos) & Reconstructs Shredded Docs",
+        "timestamp": "2026-12-20 13:59 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Research & Policy",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "AI",
+          "Security Research"
+        ],
+        "summary": "Evaluations demonstrated GPT-6.3 Astra guessing hidden-screen 4-digit phone PINs from webcam thumb motion/tilt and reconstructing P-4 cross-cut shredded documents in ~20 minutes.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Unwire.hk",
+            "url": "https://unwire.hk/2026/12/20/gpt-6-3-astra-phone-pin-shredded-documents/tech-secure/"
+          }
+        ]
+      },
+      {
+        "id": "gl-qilin-sanguis-listings",
+        "title": "Ransomware Leak-Site Listings: Qilin (OPH d'Aubervilliers), Sanguis (CIRSA, Nazih Group, ISCKSA)",
+        "timestamp": "2026-12-20 09:08 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Government",
+          "Gaming",
+          "Retail"
+        ],
+        "summary": "Qilin listed France's OPH d'Aubervilliers public housing authority; Sanguis listed Spanish gaming operator CIRSA, UAE conglomerate Nazih Group, and Saudi contractor ISCKSA. All unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DailyDarkWeb (Qilin)",
+            "url": "https://x.com/DailyDarkWeb/status/2134450731641917840"
+          },
+          {
+            "name": "@DailyDarkWeb (CIRSA)",
+            "url": "https://x.com/DailyDarkWeb/status/2134438653619216680"
+          },
+          {
+            "name": "@DailyDarkWeb (ISCKSA)",
+            "url": "https://x.com/DailyDarkWeb/status/2134455985552916703"
+          }
+        ]
+      }
+    ],
+    "cves": [],
+    "sourceStats": []
+  },
+  {
     "id": "2026-12-20",
     "label": "Dec 19–20, 2026 (Complete 48-Source)",
     "window": "2026-12-19 07:00 to 2026-12-20 07:00 (+08:00)",

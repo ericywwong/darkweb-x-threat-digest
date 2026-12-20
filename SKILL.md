@@ -113,7 +113,7 @@ Default collection window: **past 24 hours** from current local time (or **past 
 ## Scheduled Rolling Collection & Daily Delivery Cadence
 
 When running on the automated schedule:
-- **Incremental Collection (Every 4 Hours — `0 3,11,15,19,23 * * *` — NO Email):** Collect the past **4.5 hours** across **all 48 sources** and save each batch as UTF-8 JSON/Markdown under `scratch/daily_cache/<YYYY-MM-DD_target_7am>/batch_<HHMM>.json` (e.g., all runs from `11:00` through `03:00` save into the upcoming `07:00` delivery date folder). Do **not** send an email during these incremental runs. Every incremental run MUST use **3 concurrent built-in browser collectors** so no source is skipped:
+- **Incremental Collection & Live Dashboard Publish (Every 4 Hours — `0 3,11,15,19,23 * * *` — NO Email):** Collect the past **4.5 hours** across **all 48 sources**, save each batch as UTF-8 JSON under `scratch/daily_cache/<YYYY-MM-DD_target_7am>/batch_<HHMM>.json`, and update/push the live rolling `<YYYY-MM-DD>-live` entry in `web/src/data/digests.js` to GitHub (auto-deploying GitHub Pages) after verifying `npm.cmd run build`. Do **not** send an email during these incremental runs. Every incremental run MUST use **3 concurrent built-in browser collectors** so no source is skipped:
   - **Collector A — X.com (8):** `@DarkWebInformer`, `@DailyDarkWeb`, `@The_Cyber_News`, `@TheHackersNews`, `@BleepinComputer`, `@H4ckmanac`, `@gbhackers_news`, `@MsftSecIntel`.
   - **Collector B — High-frequency web (16):** HKCERT, GovCERT.HK (`/en/`), HK01, HKEJ, RTHK, SCMP, Unwire.hk, Ming Pao, ACSC, Cyber Daily, ACSM, iTnews, ABC News (`/news/justin`), iThome (`/rss`), SANS ISC (+ INFOCON), Reuters.
   - **Collector C — Remaining web (24):** PCPD, CyberDefender, HKMA, Cybersecurity.hk, HKET, Sing Tao Headline, Oriental Daily, The Standard, HKFP, Now News, OAIC, CISC, Scamwatch, AusCERT, APRA, CyberCX (+ AU Threat Level), The Australian, The Daily Telegraph, AFR, SMH, InnovationAus, iTWire, Symantec Threat Intelligence, Nikkei Asia.
@@ -229,7 +229,7 @@ After deduplication, vulnerability enrichment, and filtering (and before composi
 
 ### 9. Update Dashboard Data & Save to GitHub (Auto-Deploy GitHub Pages)
 
-After sending the daily 07:00 AM HTML digest email:
+After each **4-hourly rolling run** (updating/prepending the `<upcoming_YYYY-MM-DD>-live` entry) and after sending the **daily 07:00 AM HTML digest email** (replacing `<today>-live` with the final enriched `<today>` edition):
 1. Update `<local-repo-path>\web\src\data\digests.js` by prepending the newly merged daily digest archive (keeping previous daily editions in the archive list) and sync `SKILL.md` into `<local-repo-path>\SKILL.md` if modified.
 2. Verify the web app still builds cleanly (`npm.cmd run build --prefix "<local-repo-path>\web"`).
 3. Stage and commit the updated files in `<local-repo-path>` on branch `main`, and push to `https://github.com/ericywwong/darkweb-x-threat-digest.git` (`git push origin main`), which automatically triggers `.github/workflows/deploy-pages.yml` to update `https://ericywwong.github.io/darkweb-x-threat-digest/`.

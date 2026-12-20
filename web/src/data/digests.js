@@ -1,25 +1,164 @@
 export const DIGEST_ARCHIVES = [
   {
-    "id": "2026-12-21-live",
-    "label": "Dec 20–21, 2026 (Live Merged — through 03:00)",
-    "window": "2026-12-20 07:00 to 2026-12-21 03:05 (+08:00) [Merged & Deduplicated]",
-    "edition": "LIVE 4-HOURLY MERGED & DEDUPLICATED",
+    "id": "2026-12-21",
+    "label": "Dec 20–21, 2026 (Complete 48-Source)",
+    "window": "2026-12-20 07:00 to 2026-12-21 06:55 (+08:00)",
+    "edition": "COMPLETE 48-SOURCE EDITION",
     "sansInfocon": "GREEN",
     "cybercxAuLevel": "SEVERE",
     "totals": {
-      "raw": 68,
+      "raw": 97,
       "excluded": 10,
-      "merged": 32,
-      "unique": 26,
-      "hk": 4,
-      "au": 4,
-      "transportDirect": 2,
+      "merged": 49,
+      "unique": 38,
+      "hk": 5,
+      "au": 6,
+      "transportDirect": 4,
       "transportAdjacent": 3,
       "cves": 0,
       "inKev": 0
     },
-    "enrichmentSummary": "Merged & deduplicated across 09:00, 15:00, 19:00, 23:00 & 03:00 batches (24/24 fast sources HTTP 200 at 03:00). Full 48-source sweep, CVE/KEV/EPSS/CNVD enrichment & email at 2026-12-21 07:00 AM.",
+    "enrichmentSummary": "Complete 48-source 24-hour merge (6 rolling batches). 0 explicit new CVE IDs disclosed in-window; 4 key advisories tracked (Optimizely 178-site JS injection, Wireshark 5.0.1 17 flaws, KHNP procurement auth weakness, City Heaven Net). Reminder: 8 Mitel CISA KEVs due today (2026-12-21).",
     "incidents": [
+      {
+        "id": "hk-hkma-pqc-banks",
+        "title": "HKMA Orders All Hong Kong Banks to Conduct Cyber Reviews & Launches Post-Quantum Expert Group",
+        "timestamp": "2026-12-21 06:00 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Research & Policy",
+        "regions": [
+          "Hong Kong"
+        ],
+        "sectors": [
+          "Banking",
+          "Government"
+        ],
+        "summary": "Following recent AI-driven cyberattacks and data breaches in Hong Kong, the HKMA ordered all banks to immediately conduct cybersecurity reviews and plans to launch a Post-Quantum Expert Group as early as Dec 21 to guide the sector's PQC transition.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Sing Tao Headline",
+            "url": "https://www.stheadline.com/realtime-finance/3650250/"
+          }
+        ]
+      },
+      {
+        "id": "tr-eurostar-rail-breach",
+        "title": "Eurostar High-Speed Rail Discloses Third-Party Supplier App Data Breach (Dec 17)",
+        "timestamp": "2026-12-21 05:52 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Transportation",
+          "Rail"
+        ],
+        "summary": "European high-speed rail operator Eurostar disclosed a Dec 17 data security incident via a third-party supplier app potentially exposing customer phone numbers, dates of birth, and travel assistance requests (no payment, passport, or password data compromised).",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/technology/eurostar-reports-data-security-incident-involving-supplier-app-2026-12-20/"
+          },
+          {
+            "name": "HKEJ",
+            "url": "https://www.hkej.com/instantnews/article?id=4596860"
+          }
+        ]
+      },
+      {
+        "id": "tr-neptune-marine-rhysida",
+        "title": "Rhysida Ransomware Claims Dutch Shipbuilder Neptune Marine (867 GB / 315,097 Files / 30 BTC)",
+        "timestamp": "2026-12-21 05:49 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Transportation",
+          "Maritime"
+        ],
+        "summary": "Rhysida listed Netherlands maritime contractor and shipbuilder Neptune Marine (workboats, tugs, dredgers, Royal Netherlands Navy vessels), claiming 867 GB / 315,097 files offered for 30 BTC. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DailyDarkWeb",
+            "url": "https://x.com/DailyDarkWeb/status/2134768274747613690"
+          }
+        ]
+      },
+      {
+        "id": "au-responder-burnout-afr",
+        "title": "Australian Cyber Defenders & IR Firms at Full Capacity; AFR Warns Cyber Spend Hits Productivity & Inflation",
+        "timestamp": "2026-12-21 03:19 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Research & Policy",
+        "regions": [
+          "Australia"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Government"
+        ],
+        "summary": "Cybermindz and former High Court Justice Michael Kirby warned frontline cyber responders are exhausted and IR firms are full ahead of Christmas; AFR warned billions in corporate cyber defense spend will weigh on productivity and inflation.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "iTWire",
+            "url": "https://itwire.com/business-it-news/security/australias-cyber-defenders-are-exhausted-the-incident-response-firms-are-full-and-christmas-hasnt-started-yet"
+          },
+          {
+            "name": "AFR",
+            "url": "https://www.afr.com/policy/economy/cybersecurity-threats-to-hit-productivity-inflation-20261221-p61nrv"
+          },
+          {
+            "name": "The Australian",
+            "url": "https://www.theaustralian.com.au/business/corporate-australia-captured-by-digital-oligopoly-of-microsoft-amazon-and-google/news-story/cb2c207f45ae02526dc79f75ef5da9b2"
+          }
+        ]
+      },
+      {
+        "id": "gl-hrdkorea-fccu-mnc",
+        "title": "HRD Korea (80,839 Users) Confirmed Breach; Rhysida Publishes 1.17 TB First Community Credit Union; PT MNC Sekuritas (300k)",
+        "timestamp": "2026-12-21 06:31 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Government",
+          "Finance"
+        ],
+        "summary": "HRD Korea confirmed an 80,839-user breach; Rhysida published 1.17 TB (54k SSNs, 35k debit cards) allegedly from First Community Credit Union (unverified); actor offered ~300k PT MNC Sekuritas records (unverified); Penguintrade Japan & Unis Cite France claimed; Dread darknet forum down 8+ hours.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DailyDarkWeb (HRD Korea)",
+            "url": "https://x.com/DailyDarkWeb/status/2134739029451047157"
+          },
+          {
+            "name": "@DailyDarkWeb (FCCU 1.17TB)",
+            "url": "https://x.com/DailyDarkWeb/status/2134763021528399941"
+          },
+          {
+            "name": "@DailyDarkWeb (MNC Sekuritas)",
+            "url": "https://x.com/DailyDarkWeb/status/2134728574506545152"
+          },
+          {
+            "name": "@DarkWebInformer (Dread)",
+            "url": "https://x.com/DarkWebInformer/status/2134777299056648650"
+          }
+        ]
+      },
       {
         "id": "hk-bp-international-confirmed",
         "title": "B P International Hotel (TST, Hong Kong) Confirms File-Server Ransomware Attack Reported to HK Police & PCPD",
@@ -629,7 +768,488 @@ export const DIGEST_ARCHIVES = [
       }
     ],
     "cves": [],
-    "sourceStats": []
+    "sourceStats": [
+      {
+        "name": "Dark Web Intelligence (@DailyDarkWeb)",
+        "group": "X.com (8)",
+        "raw": 24,
+        "excl": 2,
+        "merged": 6,
+        "unique": 18,
+        "exclusive": 16,
+        "status": "OK"
+      },
+      {
+        "name": "Dark Web Informer (@DarkWebInformer)",
+        "group": "X.com (8)",
+        "raw": 19,
+        "excl": 7,
+        "merged": 4,
+        "unique": 8,
+        "exclusive": 8,
+        "status": "OK"
+      },
+      {
+        "name": "Cyber Security News (@The_Cyber_News)",
+        "group": "X.com (8)",
+        "raw": 2,
+        "excl": 0,
+        "merged": 0,
+        "unique": 2,
+        "exclusive": 2,
+        "status": "OK"
+      },
+      {
+        "name": "BleepingComputer (@BleepinComputer)",
+        "group": "X.com (8)",
+        "raw": 2,
+        "excl": 1,
+        "merged": 0,
+        "unique": 1,
+        "exclusive": 1,
+        "status": "OK"
+      },
+      {
+        "name": "The Hacker News (@TheHackersNews)",
+        "group": "X.com (8)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "Hackmanac (@H4ckmanac)",
+        "group": "X.com (8)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "Cyber Threat Intelligence (@gbhackers_news)",
+        "group": "X.com (8)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "Microsoft Threat Intelligence (@MsftSecIntel)",
+        "group": "X.com (8)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "HKEJ (hkej.com)",
+        "group": "Hong Kong Web (18)",
+        "raw": 6,
+        "excl": 0,
+        "merged": 5,
+        "unique": 5,
+        "exclusive": 1,
+        "status": "OK"
+      },
+      {
+        "name": "Sing Tao Headline (stheadline.com)",
+        "group": "Hong Kong Web (18)",
+        "raw": 4,
+        "excl": 0,
+        "merged": 2,
+        "unique": 4,
+        "exclusive": 2,
+        "status": "OK"
+      },
+      {
+        "name": "Unwire.hk / Unwire.pro",
+        "group": "Hong Kong Web (18)",
+        "raw": 4,
+        "excl": 0,
+        "merged": 2,
+        "unique": 3,
+        "exclusive": 2,
+        "status": "OK"
+      },
+      {
+        "name": "RTHK News",
+        "group": "Hong Kong Web (18)",
+        "raw": 3,
+        "excl": 0,
+        "merged": 3,
+        "unique": 2,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "HKET (hket.com)",
+        "group": "Hong Kong Web (18)",
+        "raw": 3,
+        "excl": 0,
+        "merged": 3,
+        "unique": 2,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "Oriental Daily / on.cc",
+        "group": "Hong Kong Web (18)",
+        "raw": 3,
+        "excl": 0,
+        "merged": 3,
+        "unique": 2,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "HK01",
+        "group": "Hong Kong Web (18)",
+        "raw": 2,
+        "excl": 0,
+        "merged": 1,
+        "unique": 2,
+        "exclusive": 1,
+        "status": "OK"
+      },
+      {
+        "name": "The Standard",
+        "group": "Hong Kong Web (18)",
+        "raw": 2,
+        "excl": 0,
+        "merged": 2,
+        "unique": 2,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "Now News (news.now.com)",
+        "group": "Hong Kong Web (18)",
+        "raw": 2,
+        "excl": 0,
+        "merged": 2,
+        "unique": 1,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "Ming Pao (news.mingpao.com)",
+        "group": "Hong Kong Web (18)",
+        "raw": 1,
+        "excl": 0,
+        "merged": 1,
+        "unique": 1,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "HKCERT",
+        "group": "Hong Kong Web (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "GovCERT.HK",
+        "group": "Hong Kong Web (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "PCPD",
+        "group": "Hong Kong Web (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "CyberDefender (守網者)",
+        "group": "Hong Kong Web (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "HKMA",
+        "group": "Hong Kong Web (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "Cybersecurity.hk",
+        "group": "Hong Kong Web (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "SCMP",
+        "group": "Hong Kong Web (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "Hong Kong Free Press (HKFP)",
+        "group": "Hong Kong Web (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "ABC News Australia",
+        "group": "Australian Web (17)",
+        "raw": 3,
+        "excl": 0,
+        "merged": 2,
+        "unique": 2,
+        "exclusive": 1,
+        "status": "OK"
+      },
+      {
+        "name": "iTnews Australia Security",
+        "group": "Australian Web (17)",
+        "raw": 2,
+        "excl": 0,
+        "merged": 2,
+        "unique": 2,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "The Daily Telegraph AU",
+        "group": "Australian Web (17)",
+        "raw": 2,
+        "excl": 0,
+        "merged": 1,
+        "unique": 2,
+        "exclusive": 1,
+        "status": "Paywalled"
+      },
+      {
+        "name": "The Australian (/business/technology)",
+        "group": "Australian Web (17)",
+        "raw": 2,
+        "excl": 0,
+        "merged": 1,
+        "unique": 2,
+        "exclusive": 1,
+        "status": "Paywalled"
+      },
+      {
+        "name": "Australian Cyber Security Magazine",
+        "group": "Australian Web (17)",
+        "raw": 1,
+        "excl": 0,
+        "merged": 1,
+        "unique": 1,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "Australian Financial Review (AFR)",
+        "group": "Australian Web (17)",
+        "raw": 1,
+        "excl": 0,
+        "merged": 0,
+        "unique": 1,
+        "exclusive": 1,
+        "status": "OK"
+      },
+      {
+        "name": "The Sydney Morning Herald (SMH)",
+        "group": "Australian Web (17)",
+        "raw": 1,
+        "excl": 0,
+        "merged": 0,
+        "unique": 1,
+        "exclusive": 1,
+        "status": "OK"
+      },
+      {
+        "name": "iTWire",
+        "group": "Australian Web (17)",
+        "raw": 1,
+        "excl": 0,
+        "merged": 0,
+        "unique": 1,
+        "exclusive": 1,
+        "status": "OK"
+      },
+      {
+        "name": "ASD's ACSC (cyber.gov.au)",
+        "group": "Australian Web (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "OAIC",
+        "group": "Australian Web (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "CISC",
+        "group": "Australian Web (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "Scamwatch",
+        "group": "Australian Web (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "AusCERT",
+        "group": "Australian Web (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "APRA",
+        "group": "Australian Web (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "CyberCX",
+        "group": "Australian Web (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (18:20)"
+      },
+      {
+        "name": "Cyber Daily Australia",
+        "group": "Australian Web (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "InnovationAus",
+        "group": "Australian Web (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (18:20)"
+      },
+      {
+        "name": "Reuters",
+        "group": "Global & Regional (5)",
+        "raw": 4,
+        "excl": 0,
+        "merged": 2,
+        "unique": 4,
+        "exclusive": 2,
+        "status": "OK"
+      },
+      {
+        "name": "Nikkei Asia",
+        "group": "Global & Regional (5)",
+        "raw": 1,
+        "excl": 0,
+        "merged": 1,
+        "unique": 1,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "SANS ISC",
+        "group": "Global & Regional (5)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Green)"
+      },
+      {
+        "name": "Symantec Threat Intelligence",
+        "group": "Global & Regional (5)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK"
+      },
+      {
+        "name": "iThome Taiwan",
+        "group": "Global & Regional (5)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK"
+      }
+    ]
   },
   {
     "id": "2026-12-20",

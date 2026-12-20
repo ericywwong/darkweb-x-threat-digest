@@ -1,24 +1,24 @@
 export const DIGEST_ARCHIVES = [
   {
     "id": "2026-12-21-live",
-    "label": "Dec 20–21, 2026 (Live Merged — through 23:00)",
-    "window": "2026-12-20 07:00 to 2026-12-20 23:05 (+08:00) [Merged & Deduplicated]",
+    "label": "Dec 20–21, 2026 (Live Merged — through 03:00)",
+    "window": "2026-12-20 07:00 to 2026-12-21 03:05 (+08:00) [Merged & Deduplicated]",
     "edition": "LIVE 4-HOURLY MERGED & DEDUPLICATED",
     "sansInfocon": "GREEN",
     "cybercxAuLevel": "SEVERE",
     "totals": {
-      "raw": 47,
-      "excluded": 4,
-      "merged": 26,
-      "unique": 17,
+      "raw": 68,
+      "excluded": 10,
+      "merged": 32,
+      "unique": 26,
       "hk": 4,
-      "au": 3,
+      "au": 4,
       "transportDirect": 2,
       "transportAdjacent": 3,
       "cves": 0,
       "inKev": 0
     },
-    "enrichmentSummary": "Merged & deduplicated across 09:00, 15:00, 19:00 & 23:00 batches (24 fast sources verified HTTP 200 at 23:00; 24 slow institutional sources next run at 07:00 AM). Full 48-source enrichment & email at 2026-12-21 07:00 AM.",
+    "enrichmentSummary": "Merged & deduplicated across 09:00, 15:00, 19:00, 23:00 & 03:00 batches (24/24 fast sources HTTP 200 at 03:00). Full 48-source sweep, CVE/KEV/EPSS/CNVD enrichment & email at 2026-12-21 07:00 AM.",
     "incidents": [
       {
         "id": "hk-bp-international-confirmed",
@@ -488,6 +488,142 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "@DailyDarkWeb (ISCKSA)",
             "url": "https://x.com/DailyDarkWeb/status/2134455985552916703"
+          }
+        ]
+      },
+      {
+        "id": "au-abc-global-comparison",
+        "title": "Australia Cyberattack Wave in Global Context (RST Cloud: 1.8% of Global Incidents, Driven by AI Attack Platforms)",
+        "timestamp": "2026-12-21 02:45 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Research & Policy",
+        "regions": [
+          "Australia"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Transportation"
+        ],
+        "summary": "ABC News analysis citing RST Cloud shows Australia accounted for 1.8% of major global cyber incidents in the 30 days to Dec 10 while the US (incl. transport/trade infra) and Europe saw steep spikes driven by criminal gangs exploiting accessible AI attack platforms.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "ABC News AU",
+            "url": "https://www.abc.net.au/news/2026-12-21/cyber-attacks-targeting-australia-global-issue/107510270"
+          }
+        ]
+      },
+      {
+        "id": "gl-wireshark-501-17vulns",
+        "title": "Wireshark 5.0.1 / 4.6.11 Patches 17 Vulnerabilities Including Code Execution & Windows NTLM Leaks",
+        "timestamp": "2026-12-21 00:58 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Enterprise IT",
+          "Networking"
+        ],
+        "summary": "Wireshark 5.0.1 (and 4.6.11 for the 4.6.x branch) addresses 17 vulnerabilities across UI, packet decoding, and capture file handling, including untrusted code execution and Windows NTLM credential leaks.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@The_Cyber_News",
+            "url": "https://x.com/The_Cyber_News/status/2134694935517651155"
+          }
+        ]
+      },
+      {
+        "id": "gl-khnp-us-energy",
+        "title": "Korea Hydro & Nuclear Power Confirms ~17k Employee Leak; Hacker Sentenced for Russian-Backed U.S. Energy Attacks",
+        "timestamp": "2026-12-20 23:27 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Energy",
+          "Critical Infrastructure"
+        ],
+        "summary": "South Korea's Korea Hydro & Nuclear Power confirmed an ~17,000 employee data leak (and Switzerland's Valais FMEP confirmed an IT provider cyberattack); separately, a hacker was sentenced for Russian-backed cyberattacks on the U.S. energy sector.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@BleepinComputer",
+            "url": "https://x.com/BleepinComputer/status/2134671974450249833"
+          },
+          {
+            "name": "@DailyDarkWeb",
+            "url": "https://x.com/DailyDarkWeb/status/2134669014441861281"
+          }
+        ]
+      },
+      {
+        "id": "gl-rockitcoin-dl1961-kosame",
+        "title": "Dark Web Sales: RockItCoin (223k KYC Records), 6 Magento Stores via Jenkins ($20k–$60k) & DL1961 (114k)",
+        "timestamp": "2026-12-21 01:08 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "US"
+        ],
+        "sectors": [
+          "Crypto",
+          "Retail",
+          "Finance"
+        ],
+        "summary": "Unverified dark web listings: RockItCoin Bitcoin ATM operator (223,070 KYC/pre-KYC records for $10k), Kosame auctioning pre-auth Jenkins access to 6 Magento stores (59,639 orders), DL1961 (114,224 records), and 1,000 US 2025 tax/banking records.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DarkWebInformer (RockItCoin)",
+            "url": "https://x.com/DarkWebInformer/status/2134697387394224404"
+          },
+          {
+            "name": "@DarkWebInformer (Kosame)",
+            "url": "https://x.com/DarkWebInformer/status/2134691082222858575"
+          },
+          {
+            "name": "@DarkWebInformer (DL1961)",
+            "url": "https://x.com/DarkWebInformer/status/2134687581275062776"
+          }
+        ]
+      },
+      {
+        "id": "gl-barracuda-rockyview-gentlemen",
+        "title": "Ransomware Updates: Barracuda Lists Rocky View County & MI Schools; Hyflock Claims The Gentlemen Disbanding",
+        "timestamp": "2026-12-21 01:48 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Government",
+          "Education"
+        ],
+        "summary": "Barracuda ransomware listed Alberta's Rocky View County (amid its ongoing Dec 13 incident) and Michigan's Standish-Sterling Schools; kazu listed HOY-VOY; rival Hyflock claimed The Gentlemen ransomware group will disband within 2 months; CrowdStrike Falcon v8.13.0 sensor installers leaked (no infra breach).",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DailyDarkWeb (Barracuda)",
+            "url": "https://x.com/DailyDarkWeb/status/2134674225512206474"
+          },
+          {
+            "name": "@DarkWebInformer (Hyflock)",
+            "url": "https://x.com/DarkWebInformer/status/2134707634825486762"
+          },
+          {
+            "name": "@DarkWebInformer (Falcon pkg)",
+            "url": "https://x.com/DarkWebInformer/status/2134680355797950642"
           }
         ]
       }

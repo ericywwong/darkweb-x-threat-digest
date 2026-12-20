@@ -1,29 +1,51 @@
 export const DIGEST_ARCHIVES = [
   {
     "id": "2026-12-21-live",
-    "label": "Dec 20–21, 2026 (Live Rolling — through 15:00)",
-    "window": "2026-12-20 07:00 to 2026-12-20 15:05 (+08:00) [Live 4-Hourly]",
-    "edition": "LIVE 4-HOURLY ROLLING UPDATE",
+    "label": "Dec 20–21, 2026 (Live Merged — through 19:00)",
+    "window": "2026-12-20 07:00 to 2026-12-20 19:05 (+08:00) [Merged & Deduplicated]",
+    "edition": "LIVE 4-HOURLY MERGED & DEDUPLICATED",
     "sansInfocon": "GREEN",
     "cybercxAuLevel": "SEVERE",
     "totals": {
-      "raw": 29,
+      "raw": 38,
       "excluded": 2,
-      "merged": 16,
-      "unique": 11,
-      "hk": 2,
+      "merged": 24,
+      "unique": 12,
+      "hk": 3,
       "au": 3,
       "transportDirect": 2,
       "transportAdjacent": 2,
       "cves": 0,
       "inKev": 0
     },
-    "enrichmentSummary": "Live 4-hourly rolling cache (09:00 + 15:00 batches; 47/48 sources verified incl. CyberCX SEVERE & InnovationAus via Chrome MCP; The Australian paywalled). Full CVE/KEV/EPSS/CNVD enrichment & email scheduled for 2026-12-21 07:00 AM.",
+    "enrichmentSummary": "Merged & deduplicated across 09:00, 15:00 & 19:00 4-hourly 48-source sweeps (CyberCX SEVERE & InnovationAus verified 18:20 via Chrome MCP; The Australian /business/technology headlines captured). Full CVE/KEV/EPSS/CNVD enrichment & email at 2026-12-21 07:00 AM.",
     "incidents": [
+      {
+        "id": "hk-brokers-8007-49m",
+        "title": "Multiple HK Brokerages Sharing 3rd-Party Trading Vendor Hacked; ~HK$49.2M Abnormal Trades in Global Strategic Group (8007)",
+        "timestamp": "2026-12-20 16:02 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Hong Kong"
+        ],
+        "sectors": [
+          "Finance"
+        ],
+        "summary": "Attackers bypassed verification codes across multiple Hong Kong brokerages sharing a third-party trading vendor on Dec 17 to execute ~HK$49.2M in abnormal buy/dump trades in GEM-listed Global Strategic Group (8007). Hung Sing Securities halted operations and urged SFC/HKEX to freeze suspect accounts before Monday T+2 settlement.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Sing Tao Headline",
+            "url": "https://www.stheadline.com/realtime-finance/3649891/"
+          }
+        ]
+      },
       {
         "id": "hk-mss-178-optimizely",
         "title": "China's MSS Warns 178 Official Websites (Incl. HSBC, IKEA, BBC, CNN, Zoom & Aviation) Injected via Optimizely",
-        "timestamp": "2026-12-20 14:29 +08:00",
+        "timestamp": "2026-12-20 14:53 +08:00",
         "status": "CONFIRMED",
         "severity": "CRITICAL",
         "category": "Confirmed Breach",
@@ -63,8 +85,8 @@ export const DIGEST_ARCHIVES = [
       },
       {
         "id": "hk-hkpc-75m",
-        "title": "HKPC: December HK Cyber Incidents Far Surpass November (25); >7.5M Person-Times Breached",
-        "timestamp": "2026-12-20 13:26 +08:00",
+        "title": "HKPC: December HK Cyber Incidents Far Surpass November (25); >7.5M Person-Times Breached (~1 Leak Per Resident)",
+        "timestamp": "2026-12-20 18:14 +08:00",
         "status": "CONFIRMED",
         "severity": "HIGH",
         "category": "Research & Policy",
@@ -75,9 +97,17 @@ export const DIGEST_ARCHIVES = [
           "Government",
           "Cross-Sector"
         ],
-        "summary": "HKPC reported December cyber incidents already far exceed November's 25 cases with >7.5M cumulative person-times affected (averaging 1 leak per resident); 850 SME/NGO applications received for free AI security scans; HKPC CEO urged holiday shift rosters ahead of proposed 48-hour mandatory breach reporting.",
+        "summary": "HKPC reported December cyber incidents far exceed November's 25 cases with >7.5M cumulative person-times affected; 850 SME/NGO applications received for free AI security scans; HKPC CEO urged holiday shift rosters ahead of proposed 48-hour mandatory breach reporting.",
         "cves": [],
         "sources": [
+          {
+            "name": "HKET",
+            "url": "https://news.hket.com/article/4243904/"
+          },
+          {
+            "name": "Ming Pao",
+            "url": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261220/s00001/1797752193733/"
+          },
           {
             "name": "The Standard",
             "url": "https://www.thestandard.com.hk/news/article/351863/Cyberattacks-in-Dec-top-Nov-total-with-over-75m-records-breached"
@@ -103,7 +133,7 @@ export const DIGEST_ARCHIVES = [
       {
         "id": "au-home-affairs",
         "title": "Australia's Department of Home Affairs Confirms Cyberattack, Takes Non-Core Online Portals Offline",
-        "timestamp": "2026-12-20 12:59 +08:00",
+        "timestamp": "2026-12-20 15:13 +08:00",
         "status": "CONFIRMED",
         "severity": "CRITICAL",
         "category": "Confirmed Breach",
@@ -136,6 +166,28 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
+        "id": "au-cyber-squad-funding",
+        "title": "PM Albanese Ordered to Guarantee Cyber Crime Squad Future Amid Australian Hacking Crisis",
+        "timestamp": "2026-12-20 17:11 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Research & Policy",
+        "regions": [
+          "Australia"
+        ],
+        "sectors": [
+          "Government"
+        ],
+        "summary": "Labor forced to backtrack over a funding commitment go-slow for a critical cyber crime squad as Australia confronts a wave of retail and government cyberattacks.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Daily Telegraph AU",
+            "url": "https://www.dailytelegraph.com.au/news/nsw/pm-anthony-albanese-ordered-to-guarantee-cyber-crime-squads-future/news-story/5c193c72eebd109aaaec164e8a494586"
+          }
+        ]
+      },
+      {
         "id": "au-smh-tech-jobs",
         "title": "Big Australian Firms Cut/Outsource Local IT Roles Amid Surging Cyberattacks (Only 22% Meet Essential Eight ML2)",
         "timestamp": "2026-12-20 13:00 +08:00",
@@ -149,7 +201,7 @@ export const DIGEST_ARCHIVES = [
           "Banking",
           "Transportation"
         ],
-        "summary": "NAB & Bunnings cutting local tech roles amid attacks hitting NAB online banking, Woolworths, Australia Post, Coles, Flight Centre, and Attorney-General's Dept; ASD DG Abigail Bradshaw warned only 22% of federal agencies met Essential Eight ML2.",
+        "summary": "NAB & Bunnings cutting local tech roles amid attacks hitting NAB online banking, Woolworths, Australia Post, Coles, Flight Centre, and Attorney-General's Dept; ASD DG warned only 22% of federal agencies met Essential Eight ML2.",
         "cves": [],
         "sources": [
           {
@@ -157,8 +209,8 @@ export const DIGEST_ARCHIVES = [
             "url": "https://www.smh.com.au/technology/big-business-cuts-local-tech-jobs-even-as-cyberattacks-surge-20261220-p61loe.html"
           },
           {
-            "name": "Daily Telegraph AU",
-            "url": "https://www.dailytelegraph.com.au/business/money/scams/aldi-and-kmart-hit-as-major-cyber-attack-sweeps-across-australian-retailers/live-coverage/a5e66e59347251ed8aa725320e84b836"
+            "name": "The Australian",
+            "url": "https://www.theaustralian.com.au/business/coles-tipped-off-woolworths-about-cyber-danger-when-coles-training-provider-was-hacked/news-story/df4e6b8f43557d84c2b460bcefcc7d9a"
           }
         ]
       },
@@ -209,9 +261,31 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
+        "id": "gl-credit-mutuel-arkea-220m",
+        "title": "French Prosecutors Value Credit Mutuel Arkea Cyber Heist at €220 Million ($235M)",
+        "timestamp": "2026-12-20 17:21 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Banking"
+        ],
+        "summary": "French prosecutors valued funds stolen in the November Credit Mutuel Arkea cyberattack at €220M (double initial €100M estimates) after hackers exploited a flaw at an IT services provider and laundered funds into cryptocurrency; 9 placed under formal investigation, 5 detained.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/legal/government/nbull-french-prosecutors-put-credit-mutuel-arkea-cyber-heist-220-million-euros-2026-12-20/"
+          }
+        ]
+      },
+      {
         "id": "gl-donki-majica",
-        "title": "DONKI Japanese Operator (PPIH) majica E-Wallet Breached — Over 748,000 Customer Records Leaked",
-        "timestamp": "2026-12-20 14:32 +08:00",
+        "title": "DONKI Japanese Operator (PPIH) majica E-Wallet Breached — 748,515 Customer Records Leaked",
+        "timestamp": "2026-12-20 17:13 +08:00",
         "status": "CONFIRMED",
         "severity": "HIGH",
         "category": "Confirmed Breach",
@@ -222,9 +296,13 @@ export const DIGEST_ARCHIVES = [
           "Retail",
           "Fintech"
         ],
-        "summary": "Pan Pacific International Holdings (DON DON DONKI) confirmed Dec 16 unauthorized access to majica e-wallet servers exposing >748k records incl. ~570k phones, ~260k names, ~120k emails, 547 credit card numbers, 169 passport numbers, and 582 bank accounts.",
+        "summary": "Pan Pacific International Holdings (DON DON DONKI) confirmed Dec 16 unauthorized access to majica e-wallet servers exposing 748,515 customer records incl. ~570k phones, ~260k names, ~120k emails, 547 credit/Visa prepaid card numbers, 169 passport numbers, and 582 bank accounts.",
         "cves": [],
         "sources": [
+          {
+            "name": "Unwire.hk",
+            "url": "https://unwire.hk/2026/12/20/don-quijote-majica-customer-data-breach/tech-secure/"
+          },
           {
             "name": "HKEJ",
             "url": "https://www.hkej.com/instantnews/current/article/4596685/"
@@ -232,9 +310,9 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
-        "id": "gl-gpt63-pin-shred",
-        "title": "OpenAI GPT-6.3 Astra Guesses 4-Digit Phone PINs From Thumb Gestures (4/5 Videos) & Reconstructs Shredded Docs",
-        "timestamp": "2026-12-20 13:59 +08:00",
+        "id": "gl-anthropic-ai-security",
+        "title": "Anthropic Restricts Claude Opus Pretraining Research Over Cyberattack Risks; GPT-6.3 Astra PIN/Shredder Tests",
+        "timestamp": "2026-12-20 15:45 +08:00",
         "status": "CONFIRMED",
         "severity": "MEDIUM",
         "category": "Research & Policy",
@@ -245,9 +323,13 @@ export const DIGEST_ARCHIVES = [
           "AI",
           "Security Research"
         ],
-        "summary": "Evaluations demonstrated GPT-6.3 Astra guessing hidden-screen 4-digit phone PINs from webcam thumb motion/tilt and reconstructing P-4 cross-cut shredded documents in ~20 minutes.",
+        "summary": "Anthropic restricted certain AI pretraining research on its next Claude Opus model to prevent unsafeguarded cyberattack-capable models; separately, GPT-6.3 Astra guessed hidden 4-digit phone PINs from thumb gestures (4/5 videos) and reconstructed P-4 shredded documents.",
         "cves": [],
         "sources": [
+          {
+            "name": "@The_Cyber_News",
+            "url": "https://x.com/The_Cyber_News/status/2134555687955153295"
+          },
           {
             "name": "Unwire.hk",
             "url": "https://unwire.hk/2026/12/20/gpt-6-3-astra-phone-pin-shredded-documents/tech-secure/"

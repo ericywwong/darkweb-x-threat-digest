@@ -33,7 +33,7 @@ description: >-
   (https://www.smh.com.au), InnovationAus (https://www.innovationaus.com),
   iTWire (https://itwire.com), and Reuters (https://www.reuters.com), focusing
   on Hong Kong, Australia, and the Transportation industry, and emails the
-  formatted HTML digest with per-source statistics to ericywwong@mtr.com.hk via
+  formatted HTML digest with per-source statistics to <recipient-email> via
   Gmail. Use when the user asks for a daily dark web / cyber threat digest,
   X.com + HK/AU news/HKCERT/GovCERT/ACSC cyber intel roundup, or Hong Kong /
   Australia / Transportation threat monitoring.
@@ -41,7 +41,7 @@ description: >-
 
 # Daily Cyber & Dark Web Threat Digest (X.com + HK Sources)
 
-Automates collecting recent threat intelligence and cybersecurity incidents from **48 sources**: eight X (`x.com`) accounts (**Dark Web Informer**, **Dark Web Intelligence**, **Cyber Security News**, **The Hacker News**, **BleepingComputer**, **Hackmanac**, **Cyber Threat Intelligence**, and **Microsoft Threat Intelligence**), eighteen Hong Kong web sources (**HK01**, **HKEJ**, **HKCERT**, **SCMP**, **The Standard**, **HKFP**, **HKET**, **Sing Tao Headline**, **Oriental Daily**, **RTHK News**, **GovCERT.HK**, **PCPD**, **CyberDefender**, **HKMA**, **Cybersecurity.hk**, **Ming Pao**, **Now News**, and **Unwire.hk / Unwire.pro**), seventeen Australian web sources (**ASD's ACSC**, **OAIC**, **CISC**, **Scamwatch**, **AusCERT**, **APRA**, **CyberCX**, **Cyber Daily**, **Australian Cyber Security Magazine**, **iTnews Security**, **ABC News**, **The Australian**, **The Daily Telegraph**, **AFR**, **SMH**, **InnovationAus**, and **iTWire**), and five global/regional sources (**Symantec Threat Intelligence**, **iThome**, **SANS ISC**, **Nikkei Asia**, and **Reuters**), consolidating and deduplicating across all forty-eight sources, enriching disclosed vulnerabilities, filtering for **Hong Kong**, **Australia**, and the **Transportation** sector, generating per-source intelligence statistics, and emailing the formatted HTML digest to `ericywwong@mtr.com.hk` via Gmail.
+Automates collecting recent threat intelligence and cybersecurity incidents from **48 sources**: eight X (`x.com`) accounts (**Dark Web Informer**, **Dark Web Intelligence**, **Cyber Security News**, **The Hacker News**, **BleepingComputer**, **Hackmanac**, **Cyber Threat Intelligence**, and **Microsoft Threat Intelligence**), eighteen Hong Kong web sources (**HK01**, **HKEJ**, **HKCERT**, **SCMP**, **The Standard**, **HKFP**, **HKET**, **Sing Tao Headline**, **Oriental Daily**, **RTHK News**, **GovCERT.HK**, **PCPD**, **CyberDefender**, **HKMA**, **Cybersecurity.hk**, **Ming Pao**, **Now News**, and **Unwire.hk / Unwire.pro**), seventeen Australian web sources (**ASD's ACSC**, **OAIC**, **CISC**, **Scamwatch**, **AusCERT**, **APRA**, **CyberCX**, **Cyber Daily**, **Australian Cyber Security Magazine**, **iTnews Security**, **ABC News**, **The Australian**, **The Daily Telegraph**, **AFR**, **SMH**, **InnovationAus**, and **iTWire**), and five global/regional sources (**Symantec Threat Intelligence**, **iThome**, **SANS ISC**, **Nikkei Asia**, and **Reuters**), consolidating and deduplicating across all forty-eight sources, enriching disclosed vulnerabilities, filtering for **Hong Kong**, **Australia**, and the **Transportation** sector, generating per-source intelligence statistics, and emailing the formatted HTML digest to `<recipient-email>` via Gmail.
 
 ## Target Sources
 
@@ -118,7 +118,7 @@ When running on the automated schedule:
   - **Collector B — High-frequency web (16):** HKCERT, GovCERT.HK (`/en/`), HK01, HKEJ, RTHK, SCMP, Unwire.hk, Ming Pao, ACSC, Cyber Daily, ACSM, iTnews, ABC News (`/news/justin`), iThome (`/rss`), SANS ISC (+ INFOCON), Reuters.
   - **Collector C — Remaining web (24):** PCPD, CyberDefender, HKMA, Cybersecurity.hk, HKET, Sing Tao Headline, Oriental Daily, The Standard, HKFP, Now News, OAIC, CISC, Scamwatch, AusCERT, APRA, CyberCX (+ AU Threat Level), The Australian, The Daily Telegraph, AFR, SMH, InnovationAus, iTWire, Symantec Threat Intelligence, Nikkei Asia.
   - Fall back to `chrome-devtools` MCP only for individual sources that fail in the built-in browser; if a source is still gated by a CAPTCHA / Cloudflare check / paywall, record it as blocked in the batch JSON (never bypass).
-- **Final Collection, Merge & HTML Email Delivery (Daily at 7:00 AM — `0 7 * * *`):** Run the final `02:30–07:00` (4.5-hour) collection, load all cached 4-hourly batches from `scratch/daily_cache/<today>/`, merge and deduplicate across the full 24-hour cycle and all 48 sources, enrich all disclosed CVE/CNVD/CVSS/KEV/EPSS indicators, filter for **Hong Kong**, **Australia**, and **Transportation**, compile the **48-source statistics table**, email the formatted HTML briefing to `ericywwong@mtr.com.hk`, and update/push the web dashboard to GitHub.
+- **Final Collection, Merge & HTML Email Delivery (Daily at 7:00 AM — `0 7 * * *`):** Run the final `02:30–07:00` (4.5-hour) collection, load all cached 4-hourly batches from `scratch/daily_cache/<today>/`, merge and deduplicate across the full 24-hour cycle and all 48 sources, enrich all disclosed CVE/CNVD/CVSS/KEV/EPSS indicators, filter for **Hong Kong**, **Australia**, and **Transportation**, compile the **48-source statistics table**, email the formatted HTML briefing to `<recipient-email>`, and update/push the web dashboard to GitHub.
 
 ## Steps
 
@@ -221,18 +221,18 @@ After deduplication, vulnerability enrichment, and filtering (and before composi
    - Full Consolidated Digest (categorized with clickable source links and verification badges)
    - **Intelligence Statistics by Source** (cleanly bordered HTML table at the end of the email covering all 48 sources)
    - **Footer with Interactive Web Dashboard Link:** `https://ericywwong.github.io/darkweb-x-threat-digest/`
-3. Send the email to **`ericywwong@mtr.com.hk`** (unless the user specifies another recipient):
+3. Send the email to **`<recipient-email>`** (unless the user specifies another recipient):
    - Subject format (avoid `&`, `%`, `"` on Windows): `Daily Cyber and Dark Web Threat Digest (<Date Range>)`
-   - Command: `gmail mutate send --to "ericywwong@mtr.com.hk" --subject "Daily Cyber and Dark Web Threat Digest (<Date Range>)" --html --body-file "<scratch_path>/digest_email.html"`
+   - Command: `gmail mutate send --to "<recipient-email>" --subject "Daily Cyber and Dark Web Threat Digest (<Date Range>)" --html --body-file "<scratch_path>/digest_email.html"`
    - If the command is gated by policy, request the `gmail.send({"id":"*"})` permission via `ask_custom_permission` and retry.
    - If running in unattended mode (`AGY_UNATTENDED` is set and `mutate send` is blocked), fall back to `gmail mutate create-draft` with the same recipient, subject, and `--html --body-file`, and report the draft ID.
 
 ### 9. Update Dashboard Data & Save to GitHub (Auto-Deploy GitHub Pages)
 
 After sending the daily 07:00 AM HTML digest email:
-1. Update `C:\Users\wongeryw\.gemini\antigravity\scratch\darkweb-x-threat-digest\web\src\data\digests.js` by prepending the newly merged daily digest archive (keeping previous daily editions in the archive list) and sync `SKILL.md` into `C:\Users\wongeryw\.gemini\antigravity\scratch\darkweb-x-threat-digest\SKILL.md` if modified.
-2. Verify the web app still builds cleanly (`npm.cmd run build --prefix "C:\Users\wongeryw\.gemini\antigravity\scratch\darkweb-x-threat-digest\web"`).
-3. Stage and commit the updated files in `C:\Users\wongeryw\.gemini\antigravity\scratch\darkweb-x-threat-digest` on branch `main`, and push to `https://github.com/ericywwong/darkweb-x-threat-digest.git` (`git push origin main`), which automatically triggers `.github/workflows/deploy-pages.yml` to update `https://ericywwong.github.io/darkweb-x-threat-digest/`.
+1. Update `<local-repo-path>\web\src\data\digests.js` by prepending the newly merged daily digest archive (keeping previous daily editions in the archive list) and sync `SKILL.md` into `<local-repo-path>\SKILL.md` if modified.
+2. Verify the web app still builds cleanly (`npm.cmd run build --prefix "<local-repo-path>\web"`).
+3. Stage and commit the updated files in `<local-repo-path>` on branch `main`, and push to `https://github.com/ericywwong/darkweb-x-threat-digest.git` (`git push origin main`), which automatically triggers `.github/workflows/deploy-pages.yml` to update `https://ericywwong.github.io/darkweb-x-threat-digest/`.
 
 ## Output & Validation Checklist
 

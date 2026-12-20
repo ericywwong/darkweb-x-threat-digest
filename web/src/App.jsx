@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ShieldAlert,
   Globe,
@@ -50,6 +50,10 @@ export default function App() {
   const [theme, setTheme] = useState('dark');
   const [importNotice, setImportNotice] = useState('');
   const fileInputRef = useRef(null);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
 
   const digest = useMemo(
     () => archives.find((a) => a.id === selectedArchiveId) || archives[0],

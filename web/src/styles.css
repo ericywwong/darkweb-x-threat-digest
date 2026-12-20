@@ -26,12 +26,12 @@
   --bg: #f3f5f9;
   --bg-elevated: #ffffff;
   --bg-card: #ffffff;
-  --bg-hover: #f8fafc;
-  --border: #dce3ec;
-  --border-strong: #cbd5e1;
+  --bg-hover: #f1f5f9;
+  --border: #d5dde8;
+  --border-strong: #94a3b8;
   --text: #0f172a;
-  --text-muted: #475569;
-  --text-dim: #64748b;
+  --text-muted: #334155;
+  --text-dim: #475569;
   --red-soft: #fef2f2;
   --blue-soft: #eff6ff;
   --amber-soft: #fffbeb;
@@ -73,6 +73,8 @@ a:hover {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
 }
 
 /* Header */
@@ -260,6 +262,7 @@ a:hover {
   font-weight: 800;
   margin: 6px 0 2px;
   letter-spacing: -0.02em;
+  color: var(--text);
 }
 
 .kpi-meta {
@@ -475,6 +478,7 @@ table.data-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 13px;
+  color: var(--text);
 }
 
 table.data-table th {
@@ -492,6 +496,7 @@ table.data-table td {
   padding: 10px 12px;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
+  color: var(--text);
 }
 
 table.data-table tr.row-kev {

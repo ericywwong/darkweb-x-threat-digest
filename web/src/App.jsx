@@ -58,7 +58,7 @@ export default function App() {
 
   const filteredIncidents = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return digest.incidents.filter((item) => {
+    return (digest.incidents || []).filter((item) => {
       if (regionFilter === 'HK' && !item.regions.includes('Hong Kong')) return false;
       if (regionFilter === 'AU' && !item.regions.includes('Australia')) return false;
       if (
@@ -79,7 +79,7 @@ export default function App() {
 
   const filteredCves = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return digest.cves.filter((c) => {
+    return (digest.cves || []).filter((c) => {
       if (!q) return true;
       return `${c.cve} ${c.cnvd || ''} ${c.product} ${c.flaw} ${c.cwe || ''} ${c.action}`.toLowerCase().includes(q);
     });
@@ -87,7 +87,7 @@ export default function App() {
 
   const groupedSources = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const list = digest.sourceStats.filter((s) => {
+    const list = (digest.sourceStats || []).filter((s) => {
       if (sourceGroupFilter !== 'ALL' && s.group !== sourceGroupFilter) return false;
       if (q && !`${s.name} ${s.group} ${s.status}`.toLowerCase().includes(q)) return false;
       return true;

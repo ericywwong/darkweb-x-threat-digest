@@ -552,7 +552,7 @@ export const DIGEST_ARCHIVES = [
         ]
       }
     ],
-    "vulnerabilities": [
+    "cves": [
       {
         "cve": "CVE-2026-142748",
         "cnvd": "CNVD-2026-50953",

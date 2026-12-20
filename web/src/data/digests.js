@@ -1,25 +1,48 @@
 export const DIGEST_ARCHIVES = [
   {
     "id": "2026-12-21-live",
-    "label": "Dec 20–21, 2026 (Live Merged — through 19:00)",
-    "window": "2026-12-20 07:00 to 2026-12-20 19:05 (+08:00) [Merged & Deduplicated]",
+    "label": "Dec 20–21, 2026 (Live Merged — through 23:00)",
+    "window": "2026-12-20 07:00 to 2026-12-20 23:05 (+08:00) [Merged & Deduplicated]",
     "edition": "LIVE 4-HOURLY MERGED & DEDUPLICATED",
     "sansInfocon": "GREEN",
     "cybercxAuLevel": "SEVERE",
     "totals": {
-      "raw": 38,
-      "excluded": 2,
-      "merged": 24,
-      "unique": 12,
-      "hk": 3,
+      "raw": 47,
+      "excluded": 4,
+      "merged": 26,
+      "unique": 17,
+      "hk": 4,
       "au": 3,
       "transportDirect": 2,
-      "transportAdjacent": 2,
+      "transportAdjacent": 3,
       "cves": 0,
       "inKev": 0
     },
-    "enrichmentSummary": "Merged & deduplicated across 09:00, 15:00 & 19:00 4-hourly 48-source sweeps (CyberCX SEVERE & InnovationAus verified 18:20 via Chrome MCP; The Australian /business/technology headlines captured). Full CVE/KEV/EPSS/CNVD enrichment & email at 2026-12-21 07:00 AM.",
+    "enrichmentSummary": "Merged & deduplicated across 09:00, 15:00, 19:00 & 23:00 batches (24 fast sources verified HTTP 200 at 23:00; 24 slow institutional sources next run at 07:00 AM). Full 48-source enrichment & email at 2026-12-21 07:00 AM.",
     "incidents": [
+      {
+        "id": "hk-bp-international-confirmed",
+        "title": "B P International Hotel (TST, Hong Kong) Confirms File-Server Ransomware Attack Reported to HK Police & PCPD",
+        "timestamp": "2026-12-20 22:56 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Hong Kong"
+        ],
+        "sectors": [
+          "Hospitality",
+          "Travel"
+        ],
+        "summary": "Tsim Sha Tsui's B P International hotel confirmed reporting unauthorized internal system access to HK Police and PCPD (which noted a Nov 22 file-server ransomware attack report), after BlackNevas claimed Dec 19 theft of guest names, passports, phones, and bookings; hotel says no leak confirmed yet.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "HK01",
+            "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60424018/"
+          }
+        ]
+      },
       {
         "id": "hk-brokers-8007-49m",
         "title": "Multiple HK Brokerages Sharing 3rd-Party Trading Vendor Hacked; ~HK$49.2M Abnormal Trades in Global Strategic Group (8007)",
@@ -261,6 +284,29 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
+        "id": "tr-asrc-federal-10m",
+        "title": "Threat Actor zero_ Claims 130 GB From US Defense Logistics Contractor ASRC Federal & $10M Ransom",
+        "timestamp": "2026-12-20 21:11 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "US"
+        ],
+        "sectors": [
+          "Defense",
+          "Logistics"
+        ],
+        "summary": "Actor zero_ listed US federal/defense logistics contractor ASRC Federal (DLA supplier) claiming 130 GB (655,626 files, 21.99M ERP financial rows, 3,137 customer orgs, 19k LDAP records) with a $10M 5-day ransom demand. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DailyDarkWeb",
+            "url": "https://x.com/DailyDarkWeb/status/2134637709406704063"
+          }
+        ]
+      },
+      {
         "id": "gl-credit-mutuel-arkea-220m",
         "title": "French Prosecutors Value Credit Mutuel Arkea Cyber Heist at €220 Million ($235M)",
         "timestamp": "2026-12-20 17:21 +08:00",
@@ -284,8 +330,8 @@ export const DIGEST_ARCHIVES = [
       },
       {
         "id": "gl-donki-majica",
-        "title": "DONKI Japanese Operator (PPIH) majica E-Wallet Breached — 748,515 Customer Records Leaked",
-        "timestamp": "2026-12-20 17:13 +08:00",
+        "title": "DONKI Japanese Operator (PPIH) majica E-Wallet Breached — 748,515 Customers & 645 Business Partners Exposed",
+        "timestamp": "2026-12-20 22:09 +08:00",
         "status": "CONFIRMED",
         "severity": "HIGH",
         "category": "Confirmed Breach",
@@ -296,9 +342,13 @@ export const DIGEST_ARCHIVES = [
           "Retail",
           "Fintech"
         ],
-        "summary": "Pan Pacific International Holdings (DON DON DONKI) confirmed Dec 16 unauthorized access to majica e-wallet servers exposing 748,515 customer records incl. ~570k phones, ~260k names, ~120k emails, 547 credit/Visa prepaid card numbers, 169 passport numbers, and 582 bank accounts.",
+        "summary": "Pan Pacific International Holdings (DON DON DONKI) confirmed Dec 16 unauthorized access to majica e-wallet servers exposing 748,515 customers (566,967 phones, 261,457 names, 124,181 emails, 1,212 Visa prepaid, 582 bank accounts, 547 credit cards, 169 passports) plus 645 business partner contacts.",
         "cves": [],
         "sources": [
+          {
+            "name": "@DailyDarkWeb",
+            "url": "https://x.com/DailyDarkWeb/status/2134652406600175883"
+          },
           {
             "name": "Unwire.hk",
             "url": "https://unwire.hk/2026/12/20/don-quijote-majica-customer-data-breach/tech-secure/"
@@ -306,6 +356,79 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "HKEJ",
             "url": "https://www.hkej.com/instantnews/current/article/4596685/"
+          }
+        ]
+      },
+      {
+        "id": "gl-libya-ltt-cyberattack",
+        "title": "Cyberattack Targeting State-Owned LTT Servers Disrupts Libyan Government Websites",
+        "timestamp": "2026-12-20 20:18 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Government",
+          "Telecom"
+        ],
+        "summary": "A cyberattack targeting servers operated by Libya Telecommunications and Technology Company (LTT) partially disrupted multiple Libyan state websites; Libya's NISSA activated emergency response.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/world/africa/cyberattack-disrupts-libyan-state-websites-2026-12-20/"
+          }
+        ]
+      },
+      {
+        "id": "gl-syntax-bolttech",
+        "title": "Syntax Ransomware Claims Singapore-Headquartered Global Insurtech bolttech",
+        "timestamp": "2026-12-20 21:48 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Insurance",
+          "Fintech"
+        ],
+        "summary": "Syntax ransomware listed global insurtech bolttech (bolttech[.]io) on its leak site dated Dec 20 with no claimed data volume or proof samples. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DailyDarkWeb",
+            "url": "https://x.com/DailyDarkWeb/status/2134647161765638232"
+          }
+        ]
+      },
+      {
+        "id": "gl-konami-cityheaven",
+        "title": "Konami Style Breach HK Coverage (6M Shipping Records) & City Heaven Net Phone-Enumeration Flaw Patched",
+        "timestamp": "2026-12-20 21:46 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Gaming",
+          "Consumer"
+        ],
+        "summary": "Unwire.hk highlighted Konami Style's breach (up to 2.24M registrations & 6M shipping transactions); separately, Japan's City Heaven Net patched an account-recovery phone-enumeration privacy flaw.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Unwire.hk (Konami)",
+            "url": "https://unwire.hk/2026/12/20/konami-style-data-breach/tech-secure/"
+          },
+          {
+            "name": "Unwire.hk (City Heaven)",
+            "url": "https://unwire.hk/2026/12/20/japan-city-heaven-threads-phone-number-account-privacy/tech-secure/"
           }
         ]
       },

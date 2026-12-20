@@ -108,13 +108,17 @@ Automates collecting recent threat intelligence and cybersecurity incidents from
 - **NVD (National Vulnerability Database)** — `https://nvd.nist.gov/vuln/search`
 - **CNVD (China National Vulnerability Database)** — `https://www.cnvd.org.cn`
 
-Default collection window: **past 24 hours** from current local time (or **past 2.5 hours** during scheduled 2-hourly rolling collection runs, with a 30-minute overlap buffer).
+Default collection window: **past 24 hours** from current local time (or **past 4.5 hours** during scheduled 4-hourly rolling collection runs, with a 30-minute overlap buffer).
 
 ## Scheduled Rolling Collection & Daily Delivery Cadence
 
 When running on the automated schedule:
-- **Incremental Collection (Every 2 Hours — `0 1,3,5,9,11,13,15,17,19,21,23 * * *` — NO Email):** Collect the past **2.5 hours** across all 48 sources and save each batch as UTF-8 JSON/Markdown under `scratch/daily_cache/<YYYY-MM-DD_target_7am>/batch_<HHMM>.json` (e.g., all runs from `09:00` through `05:00` save into the upcoming `07:00` delivery date folder). Do **not** send an email during these incremental runs.
-- **Final Collection, Merge & HTML Email Delivery (Daily at 7:00 AM — `0 7 * * *`):** Run the final `05:00–07:00` collection, load all cached 2-hourly batches from `scratch/daily_cache/<today>/`, merge and deduplicate across the full 24-hour cycle and all 48 sources, enrich all disclosed CVE/CNVD/CVSS/KEV indicators, filter for **Hong Kong**, **Australia**, and **Transportation**, compile the **48-source statistics table**, and email the formatted HTML briefing to `ericywwong@mtr.com.hk`.
+- **Incremental Collection (Every 4 Hours — `0 3,11,15,19,23 * * *` — NO Email):** Collect the past **4.5 hours** across **all 48 sources** and save each batch as UTF-8 JSON/Markdown under `scratch/daily_cache/<YYYY-MM-DD_target_7am>/batch_<HHMM>.json` (e.g., all runs from `11:00` through `03:00` save into the upcoming `07:00` delivery date folder). Do **not** send an email during these incremental runs. Every incremental run MUST use **3 concurrent built-in browser collectors** so no source is skipped:
+  - **Collector A — X.com (8):** `@DarkWebInformer`, `@DailyDarkWeb`, `@The_Cyber_News`, `@TheHackersNews`, `@BleepinComputer`, `@H4ckmanac`, `@gbhackers_news`, `@MsftSecIntel`.
+  - **Collector B — High-frequency web (16):** HKCERT, GovCERT.HK (`/en/`), HK01, HKEJ, RTHK, SCMP, Unwire.hk, Ming Pao, ACSC, Cyber Daily, ACSM, iTnews, ABC News (`/news/justin`), iThome (`/rss`), SANS ISC (+ INFOCON), Reuters.
+  - **Collector C — Remaining web (24):** PCPD, CyberDefender, HKMA, Cybersecurity.hk, HKET, Sing Tao Headline, Oriental Daily, The Standard, HKFP, Now News, OAIC, CISC, Scamwatch, AusCERT, APRA, CyberCX (+ AU Threat Level), The Australian, The Daily Telegraph, AFR, SMH, InnovationAus, iTWire, Symantec Threat Intelligence, Nikkei Asia.
+  - Fall back to `chrome-devtools` MCP only for individual sources that fail in the built-in browser; if a source is still gated by a CAPTCHA / Cloudflare check / paywall, record it as blocked in the batch JSON (never bypass).
+- **Final Collection, Merge & HTML Email Delivery (Daily at 7:00 AM — `0 7 * * *`):** Run the final `02:30–07:00` (4.5-hour) collection, load all cached 4-hourly batches from `scratch/daily_cache/<today>/`, merge and deduplicate across the full 24-hour cycle and all 48 sources, enrich all disclosed CVE/CNVD/CVSS/KEV/EPSS indicators, filter for **Hong Kong**, **Australia**, and **Transportation**, compile the **48-source statistics table**, email the formatted HTML briefing to `ericywwong@mtr.com.hk`, and update/push the web dashboard to GitHub.
 
 ## Steps
 

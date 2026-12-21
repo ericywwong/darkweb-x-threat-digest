@@ -31,10 +31,24 @@ function getStatusClass(status) {
   }
 }
 
+function isHkIncident(item) {
+  return (item.regions || []).includes('Hong Kong');
+}
+
+function isAuIncident(item) {
+  return (item.regions || []).includes('Australia');
+}
+
+function isTransportIncident(item) {
+  return (item.sectors || []).some(
+    (s) => s.toLowerCase().includes('transport') || s === 'Rail' || s === 'Logistics' || s === 'Maritime'
+  );
+}
+
 function getCardAccent(item) {
-  if (item.regions.includes('Hong Kong')) return 'accent-hk';
-  if (item.sectors.some((s) => s.toLowerCase().includes('transport') || s === 'Rail')) return 'accent-tr';
-  if (item.regions.includes('Australia')) return 'accent-au';
+  if (isHkIncident(item)) return 'accent-hk';
+  if (isTransportIncident(item)) return 'accent-tr';
+  if (isAuIncident(item)) return 'accent-au';
   if (item.category === 'Vulnerability & Malware') return 'accent-vuln';
   return '';
 }
@@ -60,21 +74,29 @@ export default function App() {
     [archives, selectedArchiveId]
   );
 
+  const liveCounts = useMemo(() => {
+    const incidents = digest.incidents || [];
+    const cves = digest.cves || [];
+    return {
+      incidents: incidents.length,
+      hk: incidents.filter(isHkIncident).length,
+      au: incidents.filter(isAuIncident).length,
+      transport: incidents.filter(isTransportIncident).length,
+      cves: cves.length,
+      inKev: cves.filter((c) => c.inKev).length,
+    };
+  }, [digest]);
+
   const filteredIncidents = useMemo(() => {
     const q = query.trim().toLowerCase();
     return (digest.incidents || []).filter((item) => {
-      if (regionFilter === 'HK' && !item.regions.includes('Hong Kong')) return false;
-      if (regionFilter === 'AU' && !item.regions.includes('Australia')) return false;
-      if (
-        regionFilter === 'TRANSPORT' &&
-        !item.sectors.some((s) => s.toLowerCase().includes('transport') || s === 'Rail' || s === 'Logistics')
-      ) {
-        return false;
-      }
+      if (regionFilter === 'HK' && !isHkIncident(item)) return false;
+      if (regionFilter === 'AU' && !isAuIncident(item)) return false;
+      if (regionFilter === 'TRANSPORT' && !isTransportIncident(item)) return false;
       if (statusFilter === 'CONFIRMED' && item.status !== 'CONFIRMED') return false;
       if (statusFilter === 'UNVERIFIED' && item.status !== 'UNVERIFIED') return false;
       if (q) {
-        const hay = `${item.title} ${item.summary} ${item.regions.join(' ')} ${item.sectors.join(' ')} ${item.cves.join(' ')} ${item.sources.map((s) => s.name).join(' ')}`.toLowerCase();
+        const hay = `${item.title} ${item.summary} ${(item.regions || []).join(' ')} ${(item.sectors || []).join(' ')} ${(item.cves || []).join(' ')} ${(item.sources || []).map((s) => s.name).join(' ')}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -248,22 +270,24 @@ export default function App() {
       </header>
 
       <main className="main-content">
-        {/* KPI Cards */}
+        {/* KPI Cards (computed live from the exact filter predicates for 1-to-1 parity) */}
         <section className="kpi-grid">
           <div
             className="kpi-card kpi-navy"
             onClick={() => {
               setActiveTab('incidents');
               setRegionFilter('ALL');
+              setStatusFilter('ALL');
+              setQuery('');
             }}
           >
             <div className="kpi-head">
-              <span>Unique Items</span>
+              <span>Displayed Incidents</span>
               <ShieldAlert size={15} />
             </div>
-            <div className="kpi-value">{digest.totals.unique}</div>
+            <div className="kpi-value">{liveCounts.incidents}</div>
             <div className="kpi-meta">
-              {digest.totals.raw} Raw &rarr; {digest.totals.merged} Merged
+              {digest.totals.raw} Raw &rarr; {digest.totals.unique} Unique
             </div>
           </div>
 
@@ -272,13 +296,15 @@ export default function App() {
             onClick={() => {
               setActiveTab('incidents');
               setRegionFilter('HK');
+              setStatusFilter('ALL');
+              setQuery('');
             }}
           >
             <div className="kpi-head">
               <span>Hong Kong</span>
               <Globe size={15} />
             </div>
-            <div className="kpi-value" style={{ color: '#ef4444' }}>{digest.totals.hk}</div>
+            <div className="kpi-value" style={{ color: '#ef4444' }}>{liveCounts.hk}</div>
             <div className="kpi-meta">Direct Matches</div>
           </div>
 
@@ -287,13 +313,15 @@ export default function App() {
             onClick={() => {
               setActiveTab('incidents');
               setRegionFilter('AU');
+              setStatusFilter('ALL');
+              setQuery('');
             }}
           >
             <div className="kpi-head">
               <span>Australia</span>
               <Globe size={15} />
             </div>
-            <div className="kpi-value" style={{ color: '#3b82f6' }}>{digest.totals.au}</div>
+            <div className="kpi-value" style={{ color: '#3b82f6' }}>{liveCounts.au}</div>
             <div className="kpi-meta">Direct Matches</div>
           </div>
 
@@ -302,23 +330,31 @@ export default function App() {
             onClick={() => {
               setActiveTab('incidents');
               setRegionFilter('TRANSPORT');
+              setStatusFilter('ALL');
+              setQuery('');
             }}
           >
             <div className="kpi-head">
               <span>Transportation</span>
               <Train size={15} />
             </div>
-            <div className="kpi-value" style={{ color: '#f59e0b' }}>{digest.totals.transportDirect}</div>
-            <div className="kpi-meta">+{digest.totals.transportAdjacent} Adjacent</div>
+            <div className="kpi-value" style={{ color: '#f59e0b' }}>{liveCounts.transport}</div>
+            <div className="kpi-meta">Rail, Maritime &amp; Logistics</div>
           </div>
 
-          <div className="kpi-card kpi-cve" onClick={() => setActiveTab('cves')}>
+          <div
+            className="kpi-card kpi-cve"
+            onClick={() => {
+              setActiveTab('cves');
+              setQuery('');
+            }}
+          >
             <div className="kpi-head">
               <span>Enriched CVEs</span>
               <Bug size={15} />
             </div>
-            <div className="kpi-value" style={{ color: '#a855f7' }}>{digest.totals.cves}</div>
-            <div className="kpi-meta">{digest.totals.inKev} in CISA KEV</div>
+            <div className="kpi-value" style={{ color: '#a855f7' }}>{liveCounts.cves}</div>
+            <div className="kpi-meta">{liveCounts.inKev} in CISA KEV</div>
           </div>
         </section>
 

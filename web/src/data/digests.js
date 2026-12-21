@@ -15,7 +15,7 @@ export const DIGEST_ARCHIVES = [
       "au": 6,
       "transportDirect": 4,
       "transportAdjacent": 3,
-      "cves": 0,
+      "cves": 4,
       "inKev": 0
     },
     "enrichmentSummary": "Complete 48-source 24-hour merge (6 rolling batches). 0 explicit new CVE IDs disclosed in-window; 4 key advisories tracked (Optimizely 178-site JS injection, Wireshark 5.0.1 17 flaws, KHNP procurement auth weakness, City Heaven Net). Reminder: 8 Mitel CISA KEVs due today (2026-12-21).",
@@ -767,7 +767,76 @@ export const DIGEST_ARCHIVES = [
         ]
       }
     ],
-    "cves": [],
+    "cves": [
+      {
+        "cve": "ADVISORY-OPTIMIZELY-JS",
+        "cnvd": null,
+        "product": "Optimizely Website Optimization Platform",
+        "flaw": "Third-party JavaScript injection across 178 global websites (incl. HSBC, IKEA, BBC, CNN, Zoom & aviation)",
+        "cvss": null,
+        "cvssVersion": "Advisory",
+        "severity": "HIGH",
+        "cwe": "CWE-79 / Supply Chain",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Actively Exploited (MSS Warning)",
+        "action": "Audit 3rd-party scripts, enforce strict CSP/SRI, and monitor payment/checkout pages."
+      },
+      {
+        "cve": "ADVISORY-WIRESHARK-5.0.1",
+        "cnvd": null,
+        "product": "Wireshark 5.0.0 / 4.6.0–4.6.10",
+        "flaw": "17 vulnerabilities including untrusted code execution and Windows NTLM credential leaks",
+        "cvss": null,
+        "cvssVersion": "Advisory",
+        "severity": "HIGH",
+        "cwe": "Multiple (17 flaws)",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Patched (Dec 16 Advisories)",
+        "action": "Upgrade to Wireshark 5.0.1+ or 4.6.11+ immediately."
+      },
+      {
+        "cve": "ADVISORY-KHNP-PROCUREMENT",
+        "cnvd": null,
+        "product": "KHNP Electronic Procurement Portal",
+        "flaw": "Authentication weakness on internet-facing procurement portal exposing ~17,000 employee records",
+        "cvss": null,
+        "cvssVersion": "Incident",
+        "severity": "MEDIUM",
+        "cwe": "CWE-287",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Exploited (Dec 12)",
+        "action": "Audit authentication controls on internet-facing supplier and procurement portals."
+      },
+      {
+        "cve": "ADVISORY-CITYHEAVEN-ENUM",
+        "cnvd": null,
+        "product": "City Heaven Net Account Recovery Flow",
+        "flaw": "Unauthenticated phone-number registration enumeration privacy flaw exploited on Threads",
+        "cvss": null,
+        "cvssVersion": "Incident",
+        "severity": "MEDIUM",
+        "cwe": "CWE-204",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Exploited / Patched",
+        "action": "Ensure password/account recovery flows return generic non-enumerating responses."
+      }
+    ],
     "sourceStats": [
       {
         "name": "Dark Web Intelligence (@DailyDarkWeb)",

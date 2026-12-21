@@ -350,7 +350,7 @@ export default function App() {
             }}
           >
             <div className="kpi-head">
-              <span>Enriched CVEs</span>
+              <span>CVEs / Advisories</span>
               <Bug size={15} />
             </div>
             <div className="kpi-value" style={{ color: '#a855f7' }}>{liveCounts.cves}</div>
@@ -536,7 +536,9 @@ export default function App() {
                           </div>
                         </>
                       ) : (
-                        <span style={{ color: 'var(--text-dim)', fontSize: 12 }}>Pending 07:00</span>
+                        <span style={{ color: 'var(--text-dim)', fontSize: 12 }}>
+                          {c.cve && c.cve.startsWith('CVE-') ? 'Pending 07:00' : 'N/A (No CVE)'}
+                        </span>
                       )}
                     </td>
                     <td>

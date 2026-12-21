@@ -1,25 +1,596 @@
 export const DIGEST_ARCHIVES = [
   {
     "id": "2026-12-22-live",
-    "label": "Dec 21–22, 2026 (Live Rolling — 23:00 Fast-24)",
-    "window": "2026-12-21 06:30 to 2026-12-21 23:05 (+08:00)",
-    "edition": "LIVE ROLLING (23:00 FAST-24)",
+    "label": "Dec 21–22, 2026 (Live Rolling — 03:00 Fast-24)",
+    "window": "2026-12-21 06:30 to 2026-12-22 03:05 (+08:00)",
+    "edition": "LIVE ROLLING (03:00 FAST-24)",
     "sansInfocon": "GREEN",
     "cybercxAuLevel": "SEVERE",
     "totals": {
-      "raw": 127,
-      "excluded": 10,
-      "merged": 38,
-      "unique": 79,
+      "raw": 170,
+      "excluded": 22,
+      "merged": 45,
+      "unique": 103,
       "hk": 5,
-      "au": 3,
-      "transportDirect": 4,
+      "au": 4,
+      "transportDirect": 5,
       "transportAdjacent": 0,
-      "cves": 8,
+      "cves": 9,
       "inKev": 0
     },
-    "enrichmentSummary": "Live rolling merge (11:00 + 15:00 + 19:00 + 23:00 batches). 79 unique incidents (5 HK, 3 AU, 4 Transportation) and 8 tracked CVEs/advisories incl. SonicWall SMA1000 (CVE-2026-152654, CVSS 9.8, active exploitation) and Red Hat Keycloak (CVE-2026-127227, critical admin takeover). Full CVE/KEV/EPSS/NVD/CNVD enrichment at 07:00 AM.",
+    "enrichmentSummary": "Live rolling merge (11:00 + 15:00 + 19:00 + 23:00 + 03:00 batches). 103 unique incidents (5 HK, 4 AU, 5 Transportation) and 9 tracked CVEs/advisories incl. SonicWall SMA1000 (CVE-2026-152654, CVSS 9.8), Red Hat Keycloak (CVE-2026-127227), and Google Messages zero-click RCE. Final 48-source sweep & full CVE/KEV/EPSS/NVD/CNVD enrichment + email delivery at 07:00 AM.",
     "incidents": [
+      {
+        "id": "au-2027dataleaks-avance-clinical",
+        "title": "Australia: 2027 Dataleaks Claims Australian/US CRO Avance Clinical (5,603 Clinical Trial Files)",
+        "timestamp": "2026-12-22 02:06 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Australia"
+        ],
+        "sectors": [
+          "Healthcare"
+        ],
+        "summary": "2027 Dataleaks extortion group listed Australian/US contract research organization Avance Clinical (avancecro[.]com), claiming 5,603 published internal files including coded clinical-trial participant medical histories, lab results, protocols, and vendor/sponsor financials through Dec 2026. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DailyDarkWeb",
+            "url": "https://x.com/DailyDarkWeb/status/2135074414219694327"
+          }
+        ]
+      },
+      {
+        "id": "tr-spain-dgt-traffic-cyberattack",
+        "title": "Spain's Directorate-General for Traffic (DGT) Confirms Cyberattack Disrupting miDGT App & Licensing Portal Ahead of Christmas Travel",
+        "timestamp": "2026-12-22 01:03 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Transportation",
+          "Government"
+        ],
+        "summary": "Spain's traffic and road safety authority (DGT) confirmed a cyberattack disrupting its miDGT mobile app and electronic portal (driving licences, vehicle registrations) for several days ahead of Christmas travel, coordinating response with CCN. Data exposure remains unconfirmed.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DarkWebInformer",
+            "url": "https://x.com/DarkWebInformer/status/2135058688914116668"
+          },
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/technology/spains-traffic-authority-says-services-affected-cybersecurity-incident-2026-12-21/"
+          },
+          {
+            "name": "@H4ckmanac",
+            "url": "https://x.com/H4ckmanac/status/2135049452045922599"
+          }
+        ]
+      },
+      {
+        "id": "gl-ivanti-cloud-itsm-shutdown",
+        "title": "Ivanti Shuts Down ALL Cloud ITSM Environments After Hackers Steal Integration Credentials & Access Customer M365 Accounts",
+        "timestamp": "2026-12-22 02:55 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Technology",
+          "Supply Chain"
+        ],
+        "summary": "Ivanti proactively shut down all cloud ITSM environments with no restoration timeline after attackers stole integration credentials to access customers' Microsoft 365 accounts; no zero-day is suspected (reports point to suspected ARTEX abuse of legitimate functionality).",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@TheHackersNews",
+            "url": "https://x.com/TheHackersNews/status/2135086657510781027"
+          },
+          {
+            "name": "@DarkWebInformer",
+            "url": "https://x.com/DarkWebInformer/status/2135049420202790924"
+          }
+        ]
+      },
+      {
+        "id": "gl-google-messages-zeroclick-rce",
+        "title": "Zero-Click RCE in Google Messages (Android RCS Attachment Chain); 2 Underlying Bugs Remain Unpatched",
+        "timestamp": "2026-12-22 02:11 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Advisory",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Technology",
+          "Mobile"
+        ],
+        "summary": "A researcher demonstrated zero-click RCE on Android by chaining a Google Messages RCS attachment vulnerability with additional bugs; Google blocked the exploit chain, but two underlying flaws remain unpatched.",
+        "cves": [
+          "ADVISORY-GOOGLE-MESSAGES-RCE"
+        ],
+        "sources": [
+          {
+            "name": "@TheHackersNews",
+            "url": "https://x.com/TheHackersNews/status/2135075753486385376"
+          }
+        ]
+      },
+      {
+        "id": "gl-artex-us-chipmakers-feds",
+        "title": "AI-Powered ARTEX Attacks Target US Chipmakers & Federal Agencies",
+        "timestamp": "2026-12-22 03:03 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Semiconductors",
+          "Government"
+        ],
+        "summary": "BleepingComputer reported that threat actors using the AI-powered ARTEX offensive framework are actively targeting US semiconductor manufacturers and federal agencies.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@BleepinComputer",
+            "url": "https://x.com/BleepinComputer/status/2135088727043039401"
+          }
+        ]
+      },
+      {
+        "id": "gl-msft-cyberstrikeai-aof",
+        "title": "Microsoft Threat Intelligence Warns of Agentic Offensive Frameworks (AOFs) Beyond ARTEX Including CyberStrikeAI",
+        "timestamp": "2026-12-22 00:54 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Research & Policy",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Technology",
+          "AI Security"
+        ],
+        "summary": "Microsoft Threat Intelligence warned that attackers are adopting agentic offensive frameworks (AOFs) such as CyberStrikeAI to automate vulnerability scanning, credential spraying, hash analysis, cloud recon, web shells, and C2 management.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@MsftSecIntel",
+            "url": "https://x.com/MsftSecIntel/status/2135056358298828823"
+          }
+        ]
+      },
+      {
+        "id": "gl-coinbase-kyc-breach",
+        "title": "Coinbase Data Breach Exposes Customer KYC Verification Information",
+        "timestamp": "2026-12-21 23:27 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cryptocurrency",
+          "Financial Services"
+        ],
+        "summary": "BleepingComputer reported a Coinbase data breach exposing customer Know-Your-Customer (KYC) verification information.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@BleepinComputer",
+            "url": "https://x.com/BleepinComputer/status/2135034379667656985"
+          }
+        ]
+      },
+      {
+        "id": "gl-lastpass-master-password-phishing",
+        "title": "LastPass Warns of New Phishing Attacks Targeting Customer Master Passwords",
+        "timestamp": "2026-12-22 00:01 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Vulnerability & Advisory",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Technology",
+          "Cross-Sector"
+        ],
+        "summary": "Password manager provider LastPass issued an alert warning users of a new targeted phishing campaign designed to harvest vault master passwords.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@BleepinComputer",
+            "url": "https://x.com/BleepinComputer/status/2135043020328161641"
+          }
+        ]
+      },
+      {
+        "id": "gl-orlando-health-cyber-incident",
+        "title": "Orlando Health Confirms Cybersecurity Incident Disrupting Hospital Electronic Systems & Phone Lines",
+        "timestamp": "2026-12-22 00:40 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Healthcare"
+        ],
+        "summary": "Florida-based hospital network Orlando Health (operating across FL, AL, and Puerto Rico) confirmed a Dec 21 cybersecurity incident disrupting multiple electronic systems and phone lines; scope and potential data exposure remain undisclosed.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DarkWebInformer",
+            "url": "https://x.com/DarkWebInformer/status/2135052844973613522"
+          }
+        ]
+      },
+      {
+        "id": "gl-shinyhunters-dutch-murder-plot",
+        "title": "Dutch Prosecutors Accuse Suspected ShinyHunters Hacker of Plotting Murder of Former Google Researcher Austin Larsen",
+        "timestamp": "2026-12-22 02:35 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Law Enforcement",
+          "Cross-Sector"
+        ],
+        "summary": "Dutch prosecutors accused a 24-year-old suspect arrested in the ShinyHunters extortion probe of plotting to murder former Google threat researcher Austin Larsen and an ex-gang member; the suspect denies the allegations.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@TheHackersNews",
+            "url": "https://x.com/TheHackersNews/status/2135081780340494365"
+          },
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/legal/government/dutch-prosecutors-say-shinyhunters-hacking-probe-suspect-ordered-murder-google-2026-12-21/"
+          }
+        ]
+      },
+      {
+        "id": "gl-german-bka-prime-market-ai",
+        "title": "German BKA Identifies Minor (\"ace\") Who Used AI Agents to Build Prime Market Darknet Marketplace (€600K Sales)",
+        "timestamp": "2026-12-22 01:38 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Law Enforcement",
+          "AI Security"
+        ],
+        "summary": "German authorities (BKA) raided properties in Cologne and Rhein-Kreis Neuss, identifying a minor (\"ace\") who allegedly used AI agents to build and secure the Prime Market darknet drug shop (€600K sales, 11,000+ users, Sept 2026 exit scam).",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DarkWebInformer",
+            "url": "https://x.com/DarkWebInformer/status/2135067489247563942"
+          }
+        ]
+      },
+      {
+        "id": "gl-silver-fox-valleyrat-belarus",
+        "title": "Suspected Chinese Silver Fox APT Targets Belarus with ValleyRAT via Fake Telegram Purchase Orders",
+        "timestamp": "2026-12-22 01:57 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Vulnerability & Advisory",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector"
+        ],
+        "summary": "Researchers observed suspected Chinese threat group Silver Fox targeting Belarus via fake purchase orders on Telegram to deliver ValleyRAT Windows spyware/backdoor malware.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@TheHackersNews",
+            "url": "https://x.com/TheHackersNews/status/2135072244619739549"
+          }
+        ]
+      },
+      {
+        "id": "gl-att-75m-fcc-snowflake-settlement",
+        "title": "AT&T Agrees to $75M Cyber Investment & $15M Penalty to Settle FCC Probe Into 2024 Snowflake Breach",
+        "timestamp": "2026-12-22 00:53 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Research & Policy",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Telecommunications"
+        ],
+        "summary": "AT&T agreed to invest at least $75M in cybersecurity/privacy upgrades and pay $15M to the US Treasury to resolve an FCC investigation into its 2024 Snowflake breach exposing call/text metadata of ~109M wireless customers.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/business/media-telecom/att-invest-75-million-cybersecurity-efforts-resolve-us-probe-2026-12-21/"
+          }
+        ]
+      },
+      {
+        "id": "gl-greece-eyp-predator-spyware",
+        "title": "Greek Court Sees Evidence Linking State Intelligence Agency (EYP) to Intellexa Predator Spyware Since 2019",
+        "timestamp": "2026-12-22 00:58 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Research & Policy",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Government"
+        ],
+        "summary": "An Athens appeals court reviewed documents including a Dec 2019 end-user certificate linking Greece’s state intelligence service (EYP) to the purchase and use of Intellexa Predator spyware.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/legal/government/greek-court-sees-evidence-linking-intelligence-agency-predator-spyware-since-2026-12-21/"
+          }
+        ]
+      },
+      {
+        "id": "gl-hospital-espanol-mendoza-99m",
+        "title": "Actor \"Backdoor\" Claims 9.9M Clinical Records (356K Patients) from Argentina’s Hospital Español de Mendoza",
+        "timestamp": "2026-12-22 02:43 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Healthcare"
+        ],
+        "summary": "Threat actor \"Backdoor\" claimed API extraction of 9.9M clinical records (356,146 patients, 2013–2026, incl. oncology pathology and prescriptions) from Hospital Español de Mendoza with a 500-patient sample. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DarkWebInformer",
+            "url": "https://x.com/DarkWebInformer/status/2135083836539048221"
+          }
+        ]
+      },
+      {
+        "id": "gl-unah-honduras-334k",
+        "title": "Actor \"Ousiday\" Claims Free Release of 334,597 Records from National Autonomous University of Honduras (UNAH)",
+        "timestamp": "2026-12-22 02:51 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Education"
+        ],
+        "summary": "Threat actor \"Ousiday\" claimed free release of 334,597 student and personnel records (names, national IDs, emails, academic records) from UNAH Honduras. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DarkWebInformer",
+            "url": "https://x.com/DarkWebInformer/status/2135085864636027170"
+          }
+        ]
+      },
+      {
+        "id": "gl-us-eprescribing-surescripts-900k",
+        "title": "Alleged US E-Prescribing / Surescripts Platform Dump (900K+ Prescriptions & 6.1M Prescribers) Offered for 0.5 BTC",
+        "timestamp": "2026-12-22 00:07 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Healthcare"
+        ],
+        "summary": "A bf[.]st forum seller offered an alleged 2026 US e-prescribing platform dump (900K+ patient Rx records, 6.1M prescribers with NPI/DEA numbers, 808 MB NCPDP SCRIPT logs) for 0.5 BTC. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DailyDarkWeb",
+            "url": "https://x.com/DailyDarkWeb/status/2135044489878106239"
+          }
+        ]
+      },
+      {
+        "id": "gl-knox-college-55m-lines",
+        "title": "Knox College (Illinois): 5.5M Lines of Student/Parent SSNs & Plaintext Passwords Allegedly Leaked",
+        "timestamp": "2026-12-22 00:20 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Education"
+        ],
+        "summary": "Actor \"sagitariusa74\" on bf[.]st claimed free release of 5.5M lines (1.4 GB) from Knox College including SSNs, driver’s licenses, financial-aid histories, and 1.13M prospect records with plaintext passwords. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DailyDarkWeb",
+            "url": "https://x.com/DailyDarkWeb/status/2135047711913029973"
+          }
+        ]
+      },
+      {
+        "id": "gl-palomar-tech-152tb",
+        "title": "Global Secret Group Claims Palomar Technologies (US Semiconductor Packaging, 1.52 TB / 604K Files)",
+        "timestamp": "2026-12-22 01:23 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Semiconductors",
+          "Manufacturing"
+        ],
+        "summary": "Global Secret Group ransomware listed California semiconductor packaging manufacturer Palomar Technologies claiming 1.52 TB / 604,894 files. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DailyDarkWeb",
+            "url": "https://x.com/DailyDarkWeb/status/2135063577161855010"
+          }
+        ]
+      },
+      {
+        "id": "gl-2027dataleaks-accace-17k",
+        "title": "2027 Dataleaks Claims Multinational Payroll/Advisory Firm Accace (17,368 Internal Files)",
+        "timestamp": "2026-12-22 01:44 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Financial Services",
+          "Professional Services"
+        ],
+        "summary": "2027 Dataleaks listed Bratislava-headquartered payroll/accounting firm Accace claiming 17,368 published files including employee salaries, tax IDs, and client payroll ledgers. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DailyDarkWeb",
+            "url": "https://x.com/DailyDarkWeb/status/2135068843634470921"
+          }
+        ]
+      },
+      {
+        "id": "gl-2027dataleaks-nz-fmg-craigs",
+        "title": "2027 Dataleaks Lists New Zealand Financial Firms Craigs Investment Partners ($35B AUM) & Farmers' Mutual Group (FMG)",
+        "timestamp": "2026-12-22 02:50 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Financial Services",
+          "Insurance"
+        ],
+        "summary": "2027 Dataleaks extortion group listed two major New Zealand financial institutions — Craigs Investment Partners ($35B AUM) and rural insurer Farmers' Mutual Group (FMG) — on Dec 21. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DailyDarkWeb (FMG)",
+            "url": "https://x.com/DailyDarkWeb/status/2135085415337955836"
+          },
+          {
+            "name": "@DailyDarkWeb (Craigs)",
+            "url": "https://x.com/DailyDarkWeb/status/2135080155848548851"
+          }
+        ]
+      },
+      {
+        "id": "gl-malaysia-govt-ssh-fortigate-888",
+        "title": "Actor \"888\" Claims SSH & FortiGate Access to Unnamed Malaysian Government Agency",
+        "timestamp": "2026-12-22 02:01 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Government"
+        ],
+        "summary": "Threat actor \"888\" offered alleged unauthorized SSH and FortiGate access to an unnamed Malaysian government agency. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DarkWebInformer",
+            "url": "https://x.com/DarkWebInformer/status/2135073100471656931"
+          }
+        ]
+      },
+      {
+        "id": "gl-admirals-mtrading-crm-backups",
+        "title": "Actor \"DarkMafiaX\" Claims CRM Backups from Online Trading Brokers Admirals & MTrading",
+        "timestamp": "2026-12-22 01:21 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Financial Services"
+        ],
+        "summary": "Actor \"DarkMafiaX\" claimed compromise of CRM backups from nsuite[.]in containing Admirals and MTrading customer balances, deposits, withdrawals, and PII (1,000-record sample posted). Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DarkWebInformer",
+            "url": "https://x.com/DarkWebInformer/status/2135063141784400269"
+          }
+        ]
+      },
+      {
+        "id": "gl-iab-auctions-us-eu-stores",
+        "title": "Dark Web Initial Access Auctions: US $98.3M Manufacturer Workstation, 10 US E-Commerce Stores (RDP) & EU/US Magento Store",
+        "timestamp": "2026-12-22 02:32 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Manufacturing",
+          "Retail"
+        ],
+        "summary": "Three unverified initial-access auctions surfaced: Domain User bot access to a $98.3M US manufacturer ($2K–$4K), RDP access to 10+ US e-commerce stores ($600–$3K), and access to an EU/US Magento store with 26,600 recent orders (6.5K–8.8K).",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DarkWebInformer (US Mfg)",
+            "url": "https://x.com/DarkWebInformer/status/2135080996009607264"
+          },
+          {
+            "name": "@DarkWebInformer (US E-Com)",
+            "url": "https://x.com/DarkWebInformer/status/2135078704430924284"
+          },
+          {
+            "name": "@DarkWebInformer (Magento)",
+            "url": "https://x.com/DarkWebInformer/status/2135076347588276509"
+          }
+        ]
+      },
       {
         "id": "gl-skills-sh-malicious-ai-skills",
         "title": "Hackers Flood skills.sh with 4,000–5,000 Malicious AI Coding Skills (101.4M Suspicious Installs) Delivering Windows Infostealer",
@@ -96,7 +667,7 @@ export const DIGEST_ARCHIVES = [
       {
         "id": "gl-ikea-yotpo-breach",
         "title": "IKEA (Ingka Group) Confirms Customer Review Data Exposed in Third-Party Vendor Yotpo Cyberattack",
-        "timestamp": "2026-12-21 22:44 +08:00",
+        "timestamp": "2026-12-22 00:46 +08:00",
         "status": "CONFIRMED",
         "severity": "HIGH",
         "category": "Confirmed Breach",
@@ -107,9 +678,17 @@ export const DIGEST_ARCHIVES = [
           "Retail",
           "Supply Chain"
         ],
-        "summary": "IKEA parent Ingka Group confirmed that third-party ratings/reviews provider Yotpo suffered a cyberattack exposing names/nicknames and email addresses of customers who posted reviews in 2024 or earlier; total scope remains under investigation.",
+        "summary": "IKEA (Ingka Group) confirmed third-party ratings/reviews supplier Yotpo suffered a cyberattack exposing customer names/nicknames and emails (2024 or earlier), with IKEA Singapore also confirming exposure of order numbers and dates; no passwords or payment cards affected.",
         "cves": [],
         "sources": [
+          {
+            "name": "@The_Cyber_News",
+            "url": "https://x.com/The_Cyber_News/status/2135054408014778736"
+          },
+          {
+            "name": "Unwire.hk (IKEA SG)",
+            "url": "https://unwire.hk/2026/12/22/ikea-yotpo-singapore-data-breach-order-numbers/tech-secure/"
+          },
           {
             "name": "Ming Pao",
             "url": "https://news.mingpao.com/ins/%e5%9c%8b%e9%9a%9b/article/20261221/s00005/1797864298085/ikea%e7%a8%b1%e5%90%88%e4%bd%9c%e4%bc%99%e4%bc%b4%e9%81%ad%e7%b6%b2%e6%94%bb-%e9%a1%a7%e5%ae%a2%e8%b3%87%e6%96%99%e5%a4%96%e6%b3%84"
@@ -119,7 +698,7 @@ export const DIGEST_ARCHIVES = [
       {
         "id": "gl-booking-supplier-id-breach",
         "title": "Booking.com External ID-Verification Supplier Hacked, Exposing Customer Passport Images & Selfies",
-        "timestamp": "2026-12-21 19:26 +08:00",
+        "timestamp": "2026-12-22 01:00 +08:00",
         "status": "CONFIRMED",
         "severity": "HIGH",
         "category": "Confirmed Breach",
@@ -134,6 +713,10 @@ export const DIGEST_ARCHIVES = [
         "cves": [],
         "sources": [
           {
+            "name": "Unwire.hk",
+            "url": "https://unwire.hk/2026/12/22/booking-com-identity-verification-data-breach/tech-secure/"
+          },
+          {
             "name": "HKEJ",
             "url": "https://www.hkej.com/instantnews/current/article/4597509/Booking.com%E4%BE%9B%E6%87%89%E5%95%86%E7%B3%BB%E7%B5%B1%E9%81%AD%E5%85%A5%E4%BE%B5+%E5%AE%A2%E6%88%B6%E6%95%8F%E6%84%9F%E8%B3%87%E6%96%99%E5%A4%96%E6%B4%A9"
           }
@@ -142,7 +725,7 @@ export const DIGEST_ARCHIVES = [
       {
         "id": "gl-portugal-cgd-bank-cyberattack",
         "title": "Portugal's Largest State Bank Caixa Geral de Depósitos (CGD) Targeted by Cyberattack",
-        "timestamp": "2026-12-21 19:58 +08:00",
+        "timestamp": "2026-12-22 00:21 +08:00",
         "status": "CONFIRMED",
         "severity": "HIGH",
         "category": "Confirmed Breach",
@@ -156,6 +739,10 @@ export const DIGEST_ARCHIVES = [
         "summary": "Portugal's largest state-owned bank CGD temporarily suspended website and mobile app access after detecting a cyberattack on Sunday; no evidence of customer data or account compromise identified so far.",
         "cves": [],
         "sources": [
+          {
+            "name": "@H4ckmanac",
+            "url": "https://x.com/H4ckmanac/status/2135048022513910101"
+          },
           {
             "name": "Reuters",
             "url": "https://www.reuters.com/world/portugals-caixa-geral-de-depositos-targeted-by-cyberattack-2026-12-21/"
@@ -187,8 +774,8 @@ export const DIGEST_ARCHIVES = [
       },
       {
         "id": "gl-coruna-iphone-clickfix-windows",
-        "title": "Compromised Website Hosts Coruna iPhone Exploit Kit Alongside ClickFix Fake Cloudflare Malware for Windows",
-        "timestamp": "2026-12-21 22:10 +08:00",
+        "title": "Kaspersky Flags Coruna & DarkSword iOS 13–18 Zero-Click Exploit Chains Alongside ClickFix Windows Malware",
+        "timestamp": "2026-12-22 00:41 +08:00",
         "status": "CONFIRMED",
         "severity": "HIGH",
         "category": "Vulnerability & Advisory",
@@ -199,9 +786,13 @@ export const DIGEST_ARCHIVES = [
           "Technology",
           "Cross-Sector"
         ],
-        "summary": "Researchers found a compromised site simultaneously hosting traces of the Coruna iPhone exploit kit and a ClickFix fake Cloudflare verification page tricking Windows visitors into executing malicious PowerShell commands.",
+        "summary": "Kaspersky GReAT disclosed an iOS 13–18 campaign using Coruna and DarkSword zero-click web exploit chains to steal crypto wallets and hijack Telegram/Instagram accounts; researchers also observed a compromised site hosting Coruna traces alongside a ClickFix fake Cloudflare page for Windows.",
         "cves": [],
         "sources": [
+          {
+            "name": "@DailyDarkWeb (Kaspersky)",
+            "url": "https://x.com/DailyDarkWeb/status/2135052987902972266"
+          },
           {
             "name": "@The_Cyber_News",
             "url": "https://x.com/The_Cyber_News/status/2135014932567449765"
@@ -234,7 +825,7 @@ export const DIGEST_ARCHIVES = [
       {
         "id": "gl-safepay-apple-radar-claim",
         "title": "SafePay Hacking Group Claims Unauthorized Access to Apple Engineering Diagrams, BOMs & >5,000 Radar Tickets",
-        "timestamp": "2026-12-21 22:09 +08:00",
+        "timestamp": "2026-12-22 01:02 +08:00",
         "status": "UNVERIFIED",
         "severity": "HIGH",
         "category": "Dark Web Claim",
@@ -247,6 +838,14 @@ export const DIGEST_ARCHIVES = [
         "summary": "SafePay claimed unauthorized access to confidential Apple engineering documentation, bills of materials (BOMs), and >5,000 internal Radar bug/support ticket records spanning smartphones, tablets, cloud servers, and HPC platforms. Pending verification.",
         "cves": [],
         "sources": [
+          {
+            "name": "@DailyDarkWeb",
+            "url": "https://x.com/DailyDarkWeb/status/2135058299972190343"
+          },
+          {
+            "name": "@DarkWebInformer",
+            "url": "https://x.com/DarkWebInformer/status/2135035115096989826"
+          },
           {
             "name": "@H4ckmanac",
             "url": "https://x.com/H4ckmanac/status/2135014684931530904"
@@ -530,8 +1129,8 @@ export const DIGEST_ARCHIVES = [
       },
       {
         "id": "au-woolworths-national-cabinet-crisis",
-        "title": "Australia: Cyber Crisis Sparks Urgent National Cabinet Briefing as Woolworths Outage Forces Remote SA Shoppers on 6-Hour Trips",
-        "timestamp": "2026-12-21 18:52 +08:00",
+        "title": "Australia: PM Chairs Urgent National Cabinet with ASD After >50 Major Businesses (Woolworths, Australia Post, Aldi, David Jones) & Home Affairs Hit",
+        "timestamp": "2026-12-22 02:00 +08:00",
         "status": "CONFIRMED",
         "severity": "HIGH",
         "category": "Confirmed Breach",
@@ -542,9 +1141,13 @@ export const DIGEST_ARCHIVES = [
           "Retail",
           "Government"
         ],
-        "summary": "Australian cyber chiefs are holding an urgent National Cabinet briefing on the growing cyber crisis as Woolworths systems remain down ahead of Christmas, forcing residents in remote South Australia (Roxby Downs) into six-hour round trips for groceries. Coles urged shoppers not to panic buy while CBA offered free identity monitoring.",
+        "summary": "Australian PM Anthony Albanese is chairing a virtual National Cabinet with premiers and ASD chief Abigail Bradshaw after >50 major businesses (including Woolworths, Australia Post, David Jones, Aldi) and Home Affairs were hit by cyberattacks over the past month, while Woolworths disruptions force remote SA shoppers on 6-hour grocery trips.",
         "cves": [],
         "sources": [
+          {
+            "name": "ABC News AU (National Cabinet)",
+            "url": "https://www.abc.net.au/news/2026-12-22/national-cabinet-cyber-attacks-artificial-intelligence/107524604"
+          },
           {
             "name": "The Daily Telegraph AU",
             "url": "https://www.dailytelegraph.com.au/technology/online/cyber-spy-agency-to-brief-national-cabinet-as-hackers-target-australian-businesses/live-coverage/eac6708ef0a4d9c0ad56cf34a4996d45"
@@ -1935,6 +2538,23 @@ export const DIGEST_ARCHIVES = [
     ],
     "cves": [
       {
+        "cve": "ADVISORY-GOOGLE-MESSAGES-RCE",
+        "cnvd": null,
+        "product": "Google Messages (Android RCS Attachment Processing)",
+        "flaw": "Zero-click RCE exploit chain via RCS attachment flaw + additional bugs; Google blocked chain but 2 underlying flaws remain unpatched",
+        "cvss": null,
+        "cvssVersion": "Critical Advisory",
+        "severity": "CRITICAL",
+        "cwe": "Zero-Click RCE",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Chain Blocked / 2 Bugs Unpatched",
+        "action": "Keep Android & Google Messages updated and monitor upcoming Android Security Bulletins."
+      },
+      {
         "cve": "CVE-2026-152654",
         "cnvd": null,
         "product": "SonicWall SMA1000 Series (6210, 7210, 8200v; <=12.4.3-03670)",
@@ -2075,60 +2695,60 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "Dark Web Intelligence (@DailyDarkWeb)",
         "group": "X.com (8)",
-        "raw": 39,
-        "excl": 2,
-        "merged": 7,
-        "unique": 32,
-        "exclusive": 29,
+        "raw": 48,
+        "excl": 3,
+        "merged": 10,
+        "unique": 39,
+        "exclusive": 35,
         "status": "OK"
       },
       {
         "name": "Dark Web Informer (@DarkWebInformer)",
         "group": "X.com (8)",
-        "raw": 3,
-        "excl": 0,
-        "merged": 1,
-        "unique": 3,
-        "exclusive": 2,
+        "raw": 15,
+        "excl": 11,
+        "merged": 6,
+        "unique": 13,
+        "exclusive": 9,
         "status": "OK"
       },
       {
         "name": "Cyber Security News (@The_Cyber_News)",
         "group": "X.com (8)",
-        "raw": 9,
+        "raw": 11,
         "excl": 0,
-        "merged": 5,
-        "unique": 7,
+        "merged": 7,
+        "unique": 8,
         "exclusive": 4,
         "status": "OK"
       },
       {
         "name": "The Hacker News (@TheHackersNews)",
         "group": "X.com (8)",
-        "raw": 5,
-        "excl": 0,
-        "merged": 1,
-        "unique": 5,
-        "exclusive": 4,
+        "raw": 10,
+        "excl": 1,
+        "merged": 3,
+        "unique": 9,
+        "exclusive": 6,
         "status": "OK"
       },
       {
         "name": "BleepingComputer (@BleepinComputer)",
         "group": "X.com (8)",
-        "raw": 3,
-        "excl": 0,
+        "raw": 7,
+        "excl": 1,
         "merged": 2,
-        "unique": 3,
-        "exclusive": 1,
+        "unique": 6,
+        "exclusive": 4,
         "status": "OK"
       },
       {
         "name": "Hackmanac (@H4ckmanac)",
         "group": "X.com (8)",
-        "raw": 2,
+        "raw": 4,
         "excl": 0,
-        "merged": 0,
-        "unique": 2,
+        "merged": 2,
+        "unique": 4,
         "exclusive": 2,
         "status": "OK"
       },
@@ -2145,11 +2765,11 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "Microsoft Threat Intelligence (@MsftSecIntel)",
         "group": "X.com (8)",
-        "raw": 0,
+        "raw": 1,
         "excl": 0,
         "merged": 0,
-        "unique": 0,
-        "exclusive": 0,
+        "unique": 1,
+        "exclusive": 1,
         "status": "OK"
       },
       {
@@ -2215,19 +2835,19 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "Unwire.hk / Unwire.pro",
         "group": "Hong Kong (18)",
-        "raw": 3,
+        "raw": 5,
         "excl": 0,
-        "merged": 2,
-        "unique": 3,
+        "merged": 4,
+        "unique": 5,
         "exclusive": 1,
         "status": "OK"
       },
       {
         "name": "Ming Pao",
         "group": "Hong Kong (18)",
-        "raw": 7,
+        "raw": 8,
         "excl": 0,
-        "merged": 6,
+        "merged": 7,
         "unique": 4,
         "exclusive": 1,
         "status": "OK (Fin CF403)"
@@ -2375,9 +2995,9 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "ABC News AU",
         "group": "Australia (17)",
-        "raw": 2,
+        "raw": 3,
         "excl": 0,
-        "merged": 1,
+        "merged": 2,
         "unique": 2,
         "exclusive": 1,
         "status": "OK"
@@ -2520,16 +3140,16 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 1,
         "exclusive": 1,
-        "status": "OK (INFOCON Green)"
+        "status": "Partial (RSS Timeout; INFOCON Green)"
       },
       {
         "name": "Reuters",
         "group": "Global / Regional (5)",
-        "raw": 5,
+        "raw": 9,
         "excl": 0,
-        "merged": 2,
-        "unique": 5,
-        "exclusive": 3,
+        "merged": 4,
+        "unique": 9,
+        "exclusive": 5,
         "status": "OK"
       },
       {

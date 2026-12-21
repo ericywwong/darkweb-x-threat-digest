@@ -1,29 +1,83 @@
 export const DIGEST_ARCHIVES = [
   {
     "id": "2026-12-22-live",
-    "label": "Dec 21–22, 2026 (Live Rolling — 11:00 Fast-24)",
-    "window": "2026-12-21 06:30 to 2026-12-21 11:05 (+08:00)",
-    "edition": "LIVE ROLLING (11:00 FAST-24)",
+    "label": "Dec 21–22, 2026 (Live Rolling — 15:00 Fast-24)",
+    "window": "2026-12-21 06:30 to 2026-12-21 15:05 (+08:00)",
+    "edition": "LIVE ROLLING (15:00 FAST-24)",
     "sansInfocon": "GREEN",
     "cybercxAuLevel": "SEVERE",
     "totals": {
-      "raw": 22,
-      "excluded": 2,
-      "merged": 2,
-      "unique": 18,
-      "hk": 0,
+      "raw": 46,
+      "excluded": 3,
+      "merged": 8,
+      "unique": 35,
+      "hk": 2,
       "au": 1,
       "transportDirect": 2,
       "transportAdjacent": 0,
-      "cves": 2,
+      "cves": 6,
       "inKev": 0
     },
-    "enrichmentSummary": "Live rolling fast-24 batch (11:00 +08:00). 0 explicit new CVE IDs disclosed in-window; 2 notable security advisories tracked (Linux eBPF 25-flaw STAR Labs audit & ENISA firewall zero-day warning). Full 48-source sweep & CVE/KEV/EPSS/NVD/CNVD enrichment scheduled at 19:00 and 07:00.",
+    "enrichmentSummary": "Live rolling fast-24 merge (11:00 + 15:00 batches). 35 unique incidents; 6 tracked CVEs/advisories incl. SonicWall SMA1000 auth bypass (CVE-2026-152654, scattered active exploitation), ChromeOS (34 CVEs), Ruckus ICX switches, Keycloak reported exploitation, Linux eBPF 25-flaw audit, and ENISA firewall zero-day warning. Full 48-source sweep & CVE/KEV/EPSS/NVD/CNVD enrichment at 19:00 and 07:00.",
     "incidents": [
+      {
+        "id": "hk-hung-sing-hkex-sfc",
+        "title": "Hong Kong: Hung Sing Securities Hacked; HKEX Confirms Suspected Unauthorized Trading & SFC Orders Review",
+        "timestamp": "2026-12-21 14:14 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Hong Kong"
+        ],
+        "sectors": [
+          "Banking",
+          "Financial Services"
+        ],
+        "summary": "Hong Kong's SFC directed Hung Sing Securities to review and report suspicious trades and safeguard client funds after attackers bypassed verification codes on Dec 17. HKEX confirmed an Exchange Participant suffered a suspected cybersecurity incident and unauthorized trading and voluntarily suspended trading (with abnormal trading speculation linked to Global Strategic Group 08007), and noted another participant (referencing First Shanghai Securities) also reported cybersecurity issues.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "HKEJ (SFC)",
+            "url": "https://www.hkej.com/instantnews/hongkong/article/4597037/%E9%B4%BB%E6%98%87%E8%AD%89%E5%88%B8%E9%81%AD%E9%A7%AD+%E8%AD%89%E7%9B%A3%3A%E8%A6%81%E6%B1%82%E5%AF%A9%E6%9F%A5%E5%8F%8A%E8%88%89%E5%A0%B1%E5%8F%AF%E7%96%91%E4%BA%A4%E6%98%93"
+          },
+          {
+            "name": "HKEJ (HKEX)",
+            "url": "https://www2.hkej.com/instantnews/hongkong/article/4597030/%E6%B8%AF%E4%BA%A4%E6%89%80%3A%E6%9C%89%E5%8F%83%E8%88%87%E8%80%85%E7%B3%BB%E7%B5%B1%E7%96%91%E7%8F%BE%E6%9C%AA%E6%8E%88%E6%AC%8A%E4%BA%A4%E6%98%93+%E5%B7%B2%E8%87%AA%E9%A1%98%E6%9A%AB%E5%81%9C%E4%BA%A4%E6%98%93"
+          },
+          {
+            "name": "Ming Pao",
+            "url": "https://finance.mingpao.com/fin/instantf/20261221/1797833627070/%e4%bf%a1%e5%a0%b1-%e6%b8%af%e4%ba%a4%e6%89%80%e7%a8%b1%e6%9c%89%e5%8f%83%e8%88%87%e8%80%85%e7%b3%bb%e7%b5%b1%e7%96%91%e7%8f%be%e6%9c%aa%e6%8e%88%e6%ac%8a%e4%ba%a4%e6%98%93"
+          }
+        ]
+      },
+      {
+        "id": "hk-hkma-bank-pqc-unwire",
+        "title": "Hong Kong: HKMA Orders All Banks to Conduct Immediate Cyber Checks & Launches Post-Quantum Expert Group",
+        "timestamp": "2026-12-21 13:29 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Research & Policy",
+        "regions": [
+          "Hong Kong"
+        ],
+        "sectors": [
+          "Banking",
+          "Government"
+        ],
+        "summary": "HKMA reportedly ordered all Hong Kong banks to immediately review their cybersecurity posture against AI-driven cyberattacks and plans to convene a Post-Quantum Expert Group (first meeting expected late Dec 2026 / Jan 2027) to prepare for quantum decryption risks.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Unwire.hk",
+            "url": "https://unwire.hk/2026/12/21/hkma-hong-kong-bank-cybersecurity-post-quantum/tech-secure/"
+          }
+        ]
+      },
       {
         "id": "tr-eurostar-expanded-dec21",
         "title": "Eurostar Dec 17 Supplier App Breach — Expanded Passenger Data Exposure Confirmed",
-        "timestamp": "2026-12-21 10:51 +08:00",
+        "timestamp": "2026-12-21 11:20 +08:00",
         "status": "CONFIRMED",
         "severity": "HIGH",
         "category": "Confirmed Breach",
@@ -38,16 +92,20 @@ export const DIGEST_ARCHIVES = [
         "cves": [],
         "sources": [
           {
-            "name": "@DarkWebInformer",
-            "url": "https://x.com/DarkWebInformer/status/2134798894508679197"
+            "name": "@DailyDarkWeb",
+            "url": "https://x.com/DailyDarkWeb/status/2134851547318067489"
+          },
+          {
+            "name": "@The_Cyber_News",
+            "url": "https://x.com/The_Cyber_News/status/2134844196184015340"
           },
           {
             "name": "Ming Pao",
             "url": "https://news.mingpao.com/ins/%e5%9c%8b%e9%9a%9b/article/20261221/s00005/1797815562414/%e4%be%9b%e6%87%89%e5%95%86%e7%a8%8b%e5%bc%8f%e7%99%bc%e7%94%9f%e6%95%b8%e6%93%9a%e5%ae%89%e5%85%a8%e4%ba%8b%e6%95%85-%e6%ad%90%e6%b4%b2%e4%b9%8b%e6%98%9f-%e6%97%85%e5%ae%a2%e8%b3%87%e6%96%99%e6%9c%aa%e5%a4%96%e6%b3%84"
           },
           {
-            "name": "@The_Cyber_News",
-            "url": "https://x.com/The_Cyber_News/status/2134844196184015340"
+            "name": "@DarkWebInformer",
+            "url": "https://x.com/DarkWebInformer/status/2134798894508679197"
           }
         ]
       },
@@ -98,6 +156,382 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
+        "id": "gl-sonicwall-sma1000-cve",
+        "title": "HKCERT: SonicWall SMA1000 REST API Auth Bypass (CVE-2026-152654) Under Scattered Active Exploitation",
+        "timestamp": "2026-12-21 11:00 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Advisory",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Technology",
+          "Cross-Sector"
+        ],
+        "summary": "HKCERT warned of an authentication bypass in the management console REST API of SonicWall SMA1000 appliances (6210, 7210, 8200v; firmware <=12.4.3-03670) allowing unauthenticated remote attackers to alter security configs and potentially take OS control via SSH. Scattered active exploitation observed.",
+        "cves": [
+          "CVE-2026-152654"
+        ],
+        "sources": [
+          {
+            "name": "HKCERT",
+            "url": "https://www.hkcert.org/security-bulletin/sonicwall-sma1000-series-products-security-restriction-bypass-vulnerability_20261221"
+          }
+        ]
+      },
+      {
+        "id": "gl-keycloak-reported-exploit",
+        "title": "Critical Keycloak Vulnerability Reportedly Exploited in the Wild to Hijack Accounts",
+        "timestamp": "2026-12-21 11:54 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Advisory",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Technology",
+          "Cross-Sector"
+        ],
+        "summary": "BleepingComputer reported that a critical vulnerability in the Keycloak open-source identity and access management (IAM) platform is reportedly being exploited to hijack user accounts.",
+        "cves": [
+          "ADVISORY-KEYCLOAK-HIJACK"
+        ],
+        "sources": [
+          {
+            "name": "@BleepinComputer",
+            "url": "https://x.com/BleepinComputer/status/2134859961272238539"
+          }
+        ]
+      },
+      {
+        "id": "gl-hkcert-chromeos-34cves",
+        "title": "HKCERT: ChromeOS Multiple Vulnerabilities (34 CVEs) Fixed in 16868.42.0",
+        "timestamp": "2026-12-21 11:00 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Vulnerability & Advisory",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Technology"
+        ],
+        "summary": "HKCERT issued a security bulletin covering 34 vulnerabilities in ChromeOS prior to 16868.42.0 (Browser 158.0.8127.138) that could enable remote code execution, information disclosure, and security restriction bypass.",
+        "cves": [
+          "ADVISORY-HKCERT-CHROMEOS-34CVES"
+        ],
+        "sources": [
+          {
+            "name": "HKCERT",
+            "url": "https://www.hkcert.org/security-bulletin/chromeos-multiple-vulnerabilities_20261221"
+          }
+        ]
+      },
+      {
+        "id": "gl-hkcert-ruckus-icx",
+        "title": "HKCERT: RUCKUS ICX Campus Switches Multiple Vulnerabilities (RCE & Privilege Escalation)",
+        "timestamp": "2026-12-21 10:30 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Vulnerability & Advisory",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Technology",
+          "Telecommunications"
+        ],
+        "summary": "HKCERT published a bulletin covering multiple vulnerabilities in RUCKUS ICX Campus Switches (7550, 7650, 7850, 8100, 8200, plus EoL series) allowing privilege escalation, RCE, data manipulation, and security restriction bypass.",
+        "cves": [
+          "ADVISORY-HKCERT-RUCKUS-ICX"
+        ],
+        "sources": [
+          {
+            "name": "HKCERT",
+            "url": "https://www.hkcert.org/security-bulletin/ruckus-products-multiple-vulnerabilities_20261221"
+          }
+        ]
+      },
+      {
+        "id": "gl-duke-university-cyberattack",
+        "title": "Duke University Restricts Online Services (Duke Stores & Fuqua) After Weekend Cyberattacks",
+        "timestamp": "2026-12-21 11:19 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Education"
+        ],
+        "summary": "Duke University confirmed weekend cyberattacks forced Duke Stores offline and restricted Fuqua School of Business websites and online services to internal network or VPN access while IT teams work on remediation.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DarkWebInformer",
+            "url": "https://x.com/DarkWebInformer/status/2134851281533501685"
+          }
+        ]
+      },
+      {
+        "id": "gl-wyoming-state-servers-offline",
+        "title": "State of Wyoming Takes Web Servers Offline After Detecting Unauthorized Activity",
+        "timestamp": "2026-12-21 11:41 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Government"
+        ],
+        "summary": "Wyoming Gov. Mark Gordon confirmed state cybersecurity teams took a group of state web servers offline on Dec 20 after detecting unauthorized activity, temporarily disrupting the Governor's website and Secretary of State online services. No personal data exposure indicated so far.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DailyDarkWeb",
+            "url": "https://x.com/DailyDarkWeb/status/2134856837094600728"
+          }
+        ]
+      },
+      {
+        "id": "gl-aspial-singapore-breach",
+        "title": "Singapore's Aspial Lifestyle (ASPL.SI) Discloses App & User Data Exposure",
+        "timestamp": "2026-12-21 13:37 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Retail",
+          "Consumer"
+        ],
+        "summary": "Singapore consumer lifestyle group Aspial Lifestyle (Maxi-Cash, Goldheart, Lee Hwa) disclosed suspected Dec 12 unauthorized access to IT systems, with preliminary findings confirming extraction of app-related and app user data. External cybersecurity specialists have been engaged.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DailyDarkWeb",
+            "url": "https://x.com/DailyDarkWeb/status/2134885908037947550"
+          },
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/legal/litigation/singapores-aspial-lifestyle-says-app-user-data-exposed-in-cyber-incident-2026-12-21/"
+          }
+        ]
+      },
+      {
+        "id": "gl-cloudflare-pages-coinbase-phishing",
+        "title": "Coordinated Phishing Wave Abuses Cloudflare Pages (pages.dev) Targeting Coinbase & Robinhood",
+        "timestamp": "2026-12-21 14:43 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Financial Services",
+          "Cryptocurrency"
+        ],
+        "summary": "Threat-intelligence telemetry observed 18 high-confidence phishing URLs deployed on Cloudflare Pages (pages[.]dev) within 2.5 hours impersonating Coinbase, Coinbase Pro, Coinbase Wallet, and Robinhood login portals.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DailyDarkWeb",
+            "url": "https://x.com/DailyDarkWeb/status/2134902525899788310"
+          }
+        ]
+      },
+      {
+        "id": "gl-booking-holiday-phishing-surge",
+        "title": "Holiday Travel Phishing Surge Targets Booking.com Guests & Hotel Partners (102 URLs)",
+        "timestamp": "2026-12-21 12:02 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Hospitality",
+          "Travel"
+        ],
+        "summary": "Telemetry observed a 50-minute surge of 102 high-confidence phishing URLs across 37 domains targeting Booking.com travelers and hotel extranet partners with pre-arrival/payment verification lures.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DailyDarkWeb",
+            "url": "https://x.com/DailyDarkWeb/status/2134862149407170760"
+          }
+        ]
+      },
+      {
+        "id": "gl-doge-gay-bridge-exploit",
+        "title": "Attacker Mints 2 Septillion Fake DOGE on doge.gay Bridge, Draining ~$4.9M",
+        "timestamp": "2026-12-21 12:24 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cryptocurrency",
+          "DeFi"
+        ],
+        "summary": "Blockaid and The Block confirmed an attacker exploited the third-party doge[.]gay bridge using valid bridge signatures to mint 2 septillion unbacked wrapped DOGE tokens on Ethereum and BNB Chain, draining ~$4.9M.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DailyDarkWeb",
+            "url": "https://x.com/DailyDarkWeb/status/2134867470984831159"
+          }
+        ]
+      },
+      {
+        "id": "gl-tac-bridge-exploit-claim",
+        "title": "Suspected Exploit Drains ~$4.97M from TON-Linked TAC Bridge",
+        "timestamp": "2026-12-21 13:16 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cryptocurrency",
+          "DeFi"
+        ],
+        "summary": "On-chain analysts (Specter Investigation) flagged a suspected ~$4.97M exploit of the TON-linked TAC Bridge draining TAC, USDT, cbBTC, WETH, and Re7 vault tokens; TAC has not yet issued an official statement.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DailyDarkWeb",
+            "url": "https://x.com/DailyDarkWeb/status/2134880652222681462"
+          }
+        ]
+      },
+      {
+        "id": "gl-cambodia-moj-owncloud",
+        "title": "Cambodia Ministry of Justice ownCloud Accounts (11 Admin/Team Objects) Allegedly Dumped",
+        "timestamp": "2026-12-21 14:15 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Government"
+        ],
+        "summary": "Threat actor NEXUSEC404 posted a JSON export on pwnforums[.]st allegedly containing 11 ownCloud admin/superadmin/cabinet-office account configurations from Cambodia Ministry of Justice (moj[.]gov[.]kh); no passwords or citizen files included. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DailyDarkWeb",
+            "url": "https://x.com/DailyDarkWeb/status/2134895492555321786"
+          }
+        ]
+      },
+      {
+        "id": "gl-spirals-mdcare-vision-infonet",
+        "title": "Spirals Ransomware Claims US Healthcare EHR Provider MDCARE / Vision Infonet Inc.",
+        "timestamp": "2026-12-21 14:02 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Healthcare",
+          "Technology"
+        ],
+        "summary": "Spirals ransomware listed Aurora, Illinois-based healthcare IT and EHR provider Vision Infonet Inc. (MDCARE, serving >2,000 US medical clients) on its leak site. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DailyDarkWeb",
+            "url": "https://x.com/DailyDarkWeb/status/2134892360462991553"
+          }
+        ]
+      },
+      {
+        "id": "gl-russia-dns-interception",
+        "title": "Russia: ~40% of Plaintext DNS Queries to Google & Cloudflare for YouTube/WhatsApp Intercepted",
+        "timestamp": "2026-12-21 12:48 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Research & Policy",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Telecommunications",
+          "Internet Infrastructure"
+        ],
+        "summary": "Red Atlas analysis of ~122,000 DNS responses from Russian networks found ~40% of plaintext queries to 8.8.8.8 and 1.1.1.1 for YouTube and WhatsApp were intercepted via MSK-IX (ix[.]ru), while DoH/DoT and Quad9 bypassed manipulation.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@DailyDarkWeb",
+            "url": "https://x.com/DailyDarkWeb/status/2134873512393248777"
+          }
+        ]
+      },
+      {
+        "id": "gl-gpt63-bitlocker-claim",
+        "title": "Claim: GPT-6.3 Astra Assisted in Unlocking BitLocker-Locked Windows PC Without Recovery Key",
+        "timestamp": "2026-12-21 13:36 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "LOW",
+        "category": "Research & Policy",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Technology",
+          "AI Security"
+        ],
+        "summary": "An attributed account claims GPT-6.3 Astra guided recovery of a BitLocker-locked ASUS laptop by restoring Secure Boot / trusted startup settings after a BIOS reset rather than breaking BitLocker encryption; not independently verified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@The_Cyber_News",
+            "url": "https://x.com/The_Cyber_News/status/2134885715955876216"
+          }
+        ]
+      },
+      {
+        "id": "gl-anthropic-claude-research-limits",
+        "title": "Anthropic Restricts Claude's AI Research Capabilities Beyond Claude Opus 5.5",
+        "timestamp": "2026-12-21 14:44 +08:00",
+        "status": "CONFIRMED",
+        "severity": "LOW",
+        "category": "Research & Policy",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Technology",
+          "AI Security"
+        ],
+        "summary": "Anthropic announced safeguards blocking LLM pretraining research workflows on its next Claude Opus model to prevent public models from advancing substantially beyond Claude Opus 5.5 in automated AI R&D.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "@gbhackers_news",
+            "url": "https://x.com/gbhackers_news/status/2134902919493550515"
+          }
+        ]
+      },
+      {
         "id": "gl-nojima-18m-breach",
         "title": "Nojima Corporation (Japan) Discloses Leak of Up to 18.48M Nojima Mobile Members",
         "timestamp": "2026-12-21 07:33 +08:00",
@@ -117,29 +551,6 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "@DailyDarkWeb",
             "url": "https://x.com/DailyDarkWeb/status/2134794338794185156"
-          }
-        ]
-      },
-      {
-        "id": "gl-aspial-singapore-breach",
-        "title": "Singapore's Aspial Lifestyle (ASPL.SI) Discloses App & User Data Exposure",
-        "timestamp": "2026-12-21 08:04 +08:00",
-        "status": "CONFIRMED",
-        "severity": "HIGH",
-        "category": "Confirmed Breach",
-        "regions": [
-          "Global"
-        ],
-        "sectors": [
-          "Retail",
-          "Consumer"
-        ],
-        "summary": "Singapore consumer lifestyle group Aspial Lifestyle disclosed suspected Dec 12 unauthorized access to IT systems, with preliminary findings confirming extraction of app-related and app user data. External cybersecurity specialists have been engaged for containment and impact assessment.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Reuters",
-            "url": "https://www.reuters.com/legal/litigation/singapores-aspial-lifestyle-says-app-user-data-exposed-in-cyber-incident-2026-12-21/"
           }
         ]
       },
@@ -445,6 +856,74 @@ export const DIGEST_ARCHIVES = [
     ],
     "cves": [
       {
+        "cve": "CVE-2026-152654",
+        "cnvd": null,
+        "product": "SonicWall SMA1000 Series (6210, 7210, 8200v; <=12.4.3-03670)",
+        "flaw": "Management console REST API authentication bypass allowing unauthenticated config modification and potential OS takeover via SSH",
+        "cvss": null,
+        "cvssVersion": "Pending 07:00 NVD/EPSS",
+        "severity": "CRITICAL",
+        "cwe": "Authentication Bypass",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Scattered Active Exploitation (HKCERT)",
+        "action": "Apply SonicWall SMA1000 security patch immediately and restrict management console exposure."
+      },
+      {
+        "cve": "ADVISORY-KEYCLOAK-HIJACK",
+        "cnvd": null,
+        "product": "Keycloak IAM Platform",
+        "flaw": "Critical account hijacking vulnerability reportedly exploited in the wild (BleepingComputer)",
+        "cvss": null,
+        "cvssVersion": "Advisory",
+        "severity": "CRITICAL",
+        "cwe": "IAM / Account Takeover",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Reportedly Exploited",
+        "action": "Audit Keycloak deployments, review vendor security advisories, and patch immediately."
+      },
+      {
+        "cve": "ADVISORY-HKCERT-CHROMEOS-34CVES",
+        "cnvd": null,
+        "product": "Google ChromeOS (< 16868.42.0 / Browser 158.0.8127.138)",
+        "flaw": "34 vulnerabilities (CVE-2026-130982 through CVE-2026-155257) enabling RCE, info disclosure, and restriction bypass",
+        "cvss": null,
+        "cvssVersion": "Advisory",
+        "severity": "MEDIUM",
+        "cwe": "Multiple (34 CVEs)",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Patched (HKCERT Bulletin)",
+        "action": "Update ChromeOS devices to version 16868.42.0 or later."
+      },
+      {
+        "cve": "ADVISORY-HKCERT-RUCKUS-ICX",
+        "cnvd": null,
+        "product": "RUCKUS ICX Campus Switches (7550–8200 & EoL 6430–7750)",
+        "flaw": "Multiple vulnerabilities allowing privilege escalation, RCE, info disclosure, and data manipulation",
+        "cvss": null,
+        "cvssVersion": "Advisory",
+        "severity": "MEDIUM",
+        "cwe": "Multiple Flaws",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Patched (HKCERT Bulletin)",
+        "action": "Apply latest RUCKUS FastIron firmware updates and replace EoL switch models."
+      },
+      {
         "cve": "ADVISORY-LINUX-EBPF-AUDIT",
         "cnvd": null,
         "product": "Linux Kernel eBPF Subsystem",
@@ -483,31 +962,31 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "Dark Web Intelligence (@DailyDarkWeb)",
         "group": "X.com (8)",
-        "raw": 10,
-        "excl": 1,
-        "merged": 0,
-        "unique": 9,
-        "exclusive": 9,
+        "raw": 22,
+        "excl": 2,
+        "merged": 3,
+        "unique": 19,
+        "exclusive": 17,
         "status": "OK"
       },
       {
         "name": "Dark Web Informer (@DarkWebInformer)",
         "group": "X.com (8)",
-        "raw": 2,
+        "raw": 3,
         "excl": 0,
         "merged": 1,
-        "unique": 2,
-        "exclusive": 1,
+        "unique": 3,
+        "exclusive": 2,
         "status": "OK"
       },
       {
         "name": "Cyber Security News (@The_Cyber_News)",
         "group": "X.com (8)",
-        "raw": 1,
+        "raw": 3,
         "excl": 0,
-        "merged": 1,
-        "unique": 1,
-        "exclusive": 0,
+        "merged": 2,
+        "unique": 2,
+        "exclusive": 1,
         "status": "OK"
       },
       {
@@ -523,11 +1002,11 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "BleepingComputer (@BleepinComputer)",
         "group": "X.com (8)",
-        "raw": 0,
+        "raw": 1,
         "excl": 0,
         "merged": 0,
-        "unique": 0,
-        "exclusive": 0,
+        "unique": 1,
+        "exclusive": 1,
         "status": "OK"
       },
       {
@@ -543,11 +1022,11 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "Cyber Threat Intelligence (@gbhackers_news)",
         "group": "X.com (8)",
-        "raw": 0,
+        "raw": 1,
         "excl": 0,
         "merged": 0,
-        "unique": 0,
-        "exclusive": 0,
+        "unique": 1,
+        "exclusive": 1,
         "status": "OK"
       },
       {
@@ -563,12 +1042,12 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "HKCERT",
         "group": "Hong Kong (18)",
-        "raw": 0,
+        "raw": 3,
         "excl": 0,
         "merged": 0,
-        "unique": 0,
-        "exclusive": 0,
-        "status": "Empty Render"
+        "unique": 3,
+        "exclusive": 3,
+        "status": "OK"
       },
       {
         "name": "GovCERT.HK",
@@ -588,15 +1067,15 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK"
+        "status": "Partial Render"
       },
       {
         "name": "HKEJ",
         "group": "Hong Kong (18)",
-        "raw": 0,
+        "raw": 2,
         "excl": 0,
-        "merged": 0,
-        "unique": 0,
+        "merged": 1,
+        "unique": 1,
         "exclusive": 0,
         "status": "OK"
       },
@@ -623,22 +1102,22 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "Unwire.hk / Unwire.pro",
         "group": "Hong Kong (18)",
-        "raw": 0,
+        "raw": 1,
         "excl": 0,
         "merged": 0,
-        "unique": 0,
-        "exclusive": 0,
+        "unique": 1,
+        "exclusive": 1,
         "status": "OK"
       },
       {
         "name": "Ming Pao",
         "group": "Hong Kong (18)",
-        "raw": 1,
+        "raw": 2,
         "excl": 0,
-        "merged": 1,
-        "unique": 1,
+        "merged": 2,
+        "unique": 2,
         "exclusive": 0,
-        "status": "OK"
+        "status": "OK (Fin CF403)"
       },
       {
         "name": "The Standard HK",
@@ -935,9 +1414,9 @@ export const DIGEST_ARCHIVES = [
         "group": "Global / Regional (5)",
         "raw": 1,
         "excl": 0,
-        "merged": 0,
+        "merged": 1,
         "unique": 1,
-        "exclusive": 1,
+        "exclusive": 0,
         "status": "OK"
       },
       {

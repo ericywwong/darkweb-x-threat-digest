@@ -388,7 +388,7 @@ export default function App() {
               onClick={() => setActiveTab('sources')}
             >
               <BarChart3 size={15} />
-              48-Source Stats ({digest.sourceStats.length})
+              Cyber Intelligence Stat by Source ({digest.sourceStats.length} sources)
             </button>
           </div>
 
@@ -561,28 +561,27 @@ export default function App() {
           </div>
         )}
 
-        {/* TAB 3: 48-SOURCE STATISTICS */}
+        {/* TAB 3: CYBER INTELLIGENCE STAT BY SOURCE */}
         {activeTab === 'sources' && (
           <>
             {digest.sourceStats.length === 0 ? (
               <div className="enrichment-strip">
                 <AlertTriangle size={16} color="#f59e0b" />
                 <span>
-                  Full 48-source statistics are compiled during the daily 07:00 AM merge. Switch to{' '}
-                  <strong>Dec 18–19, 2026 (Complete 48-Source)</strong> to inspect all 48 sources.
+                  Full source statistics are compiled during the daily 07:00 AM merge. Switch to a complete daily edition to inspect all sources.
                 </span>
               </div>
             ) : (
               <>
                 <div className="filter-pills">
-                  {['ALL', 'X.com (8)', 'Hong Kong Web (18)', 'Australian Web (17)', 'Global & Regional (5)'].map(
+                  {['ALL', ...Array.from(new Set(digest.sourceStats.map((s) => s.group)))].map(
                     (g) => (
                       <button
                         key={g}
                         className={`filter-pill ${sourceGroupFilter === g ? 'active' : ''}`}
                         onClick={() => setSourceGroupFilter(g)}
                       >
-                        {g === 'ALL' ? 'All 48 Sources' : g}
+                        {g === 'ALL' ? `All Sources (${digest.sourceStats.length})` : g}
                       </button>
                     )
                   )}
@@ -632,7 +631,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <strong>darkweb-x-threat-digest</strong> &bull; 48-Source Cyber Threat Intelligence Dashboard &bull; Unverified dark web claims are explicitly labeled and do not constitute breach confirmation.
+        <strong>darkweb-x-threat-digest</strong> &bull; Cyber Intelligence Stat by Source ({digest.sourceStats.length} sources) &bull; Unverified dark web claims are explicitly labeled and do not constitute breach confirmation.
       </footer>
     </div>
   );

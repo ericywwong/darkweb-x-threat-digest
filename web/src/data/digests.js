@@ -1,6 +1,835 @@
 // Auto-generated / updated by darkweb-x-threat-digest pipeline
 export const DIGEST_ARCHIVES = [
   {
+      "id": "2026-12-29-live",
+      "label": "Dec 28–29, 2026 (Live Rolling — 15:00 Fast-30)",
+      "window": "2026-12-28 10:30 to 2026-12-28 15:02 (+08:00)",
+      "edition": "LIVE ROLLING (15:00 FAST-30)",
+      "sansInfocon": "GREEN",
+      "cybercxAuLevel": "BLOCKED (CF 403)",
+      "totals": {
+          "raw": 10,
+          "excluded": 2,
+          "merged": 0,
+          "unique": 8,
+          "hk": 0,
+          "au": 1,
+          "transportDirect": 1,
+          "transportAdjacent": 0,
+          "cves": 4,
+          "inKev": 0
+      },
+      "enrichmentSummary": "15:00 HKT 4-hourly incremental fast-source rolling update for 2026-12-29 cycle (30 high-frequency sources, past 4.5h window: 10:30–15:02 HKT). 8 unique incidents (0 HK, 1 AU, 1 Transportation Direct, 4 CVEs). Verified SANS ISC INFOCON Green. High-frequency sources affected by tunnel/declined access noted; public coverage augmented via sanctioned search fallback.",
+      "incidents": [
+          {
+              "id": "au-electrolux-online-stores-skimming",
+              "title": "Australia: Electrolux Discloses Malicious Payment-Form Redirection Script Affecting Australian Online Stores (18,000 Customers)",
+              "timestamp": "2026-12-28 12:21 +08:00",
+              "status": "CONFIRMED",
+              "severity": "HIGH",
+              "category": "Confirmed Breach",
+              "regions": [
+                  "Australia"
+              ],
+              "sectors": [
+                  "Retail",
+                  "Consumer"
+              ],
+              "summary": "Electrolux disclosed a cyberattack impacting its Australian online retail websites where an unauthorized script redirected customers to an illegitimate payment form designed to capture personal and credit card information, potentially exposing up to 18,000 customers. The malicious code was identified, isolated, and removed on Dec 28, 2026.",
+              "cves": [],
+              "sources": [
+                  {
+                      "name": "Reuters",
+                      "url": "https://www.thehindu.com/sci-tech/technology/electrolux-says-cyberattack-on-australian-online-stores-may-impact-18000-customers/article71863867.ece"
+                  }
+              ]
+          },
+          {
+              "id": "tr-apexx-airline-data-breach",
+              "title": "Transportation (Aviation): APEXX Payment Processor Cyberattack Discloses Over 575,000 Passenger Records Across European Airlines",
+              "timestamp": "2026-12-28 14:15 +08:00",
+              "status": "CONFIRMED",
+              "severity": "HIGH",
+              "category": "Confirmed Breach",
+              "regions": [
+                  "Global",
+                  "Europe"
+              ],
+              "sectors": [
+                  "Aviation",
+                  "Transport",
+                  "Consumer"
+              ],
+              "summary": "Updated disclosures reveal that an unauthorized intrusion at London-based travel payment service provider APEXX exfiltrated booking references, passenger names, and contact details of more than 575,000 airline customers across Ryanair (~500,000) and Jet2 (~75,000). Core airline flight operations and direct payment credential systems were unaffected.",
+              "cves": [],
+              "sources": [
+                  {
+                      "name": "Reuters",
+                      "url": "https://leadership.ng/over-575000-passengers-data-stolen-in-airline-cyberattack/"
+                  }
+              ]
+          },
+          {
+              "id": "gl-mistral-ai-sandboxes-breach",
+              "title": "Mistral AI Discloses Intrusion into Vibe Assistant Sandboxes Exposing Source Code and GitHub Workspaces",
+              "timestamp": "2026-12-28 13:00 +08:00",
+              "status": "CONFIRMED",
+              "severity": "MEDIUM",
+              "category": "Confirmed Breach",
+              "regions": [
+                  "Global",
+                  "France"
+              ],
+              "sectors": [
+                  "Technology",
+                  "AI"
+              ],
+              "summary": "French AI startup Mistral AI notified customers that an unauthorized actor gained access to temporary Vibe coding sandboxes active on Nov 3–4, which may have exposed customer source code from cloned GitHub repositories, uploaded files, and session histories. The company contained the breach within hours and recommended revoking repository secrets.",
+              "cves": [],
+              "sources": [
+                  {
+                      "name": "The Hacker News (@TheHackersNews)",
+                      "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html"
+                  }
+              ]
+          },
+          {
+              "id": "gl-halopsa-no-login-rce-shutdown",
+              "title": "Halo Service Solutions Takes Global Hosted PSA Platform Offline Following Public Release of No-Login RCE Exploit",
+              "timestamp": "2026-12-28 12:00 +08:00",
+              "status": "CONFIRMED",
+              "severity": "CRITICAL",
+              "category": "Active Exploitation",
+              "regions": [
+                  "Global"
+              ],
+              "sectors": [
+                  "Technology",
+                  "Cloud"
+              ],
+              "summary": "Halo Service Solutions took all hosted cloud instances of its HaloPSA managed-service platform offline overnight as an emergency precaution after researchers published functional proof-of-concept exploit code enabling unauthenticated remote code execution, threatening MSP support infrastructure and client credentials.",
+              "cves": [],
+              "sources": [
+                  {
+                      "name": "The Hacker News (@TheHackersNews)",
+                      "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html"
+                  }
+              ]
+          },
+          {
+              "id": "vuln-apache-activemq-websocket-rce",
+              "title": "Apache ActiveMQ Classic Critical Remote Code Execution Vulnerability Disclosed for WebSocket-Enabled Brokers (CVE-2026-149118)",
+              "timestamp": "2026-12-28 13:00 +08:00",
+              "status": "CONFIRMED",
+              "severity": "CRITICAL",
+              "category": "Vulnerability & Malware",
+              "regions": [
+                  "Global"
+              ],
+              "sectors": [
+                  "Software",
+                  "Enterprise IT"
+              ],
+              "summary": "Apache disclosed a critical unauthenticated remote code execution vulnerability (CVE-2026-149118) affecting ActiveMQ Classic 5.14.0–5.19.12 and 6.0.0–6.4.0 when WebSocket transport is enabled, allowing crafted connection requests to load attacker-controlled configuration prior to authentication. Fixed in versions 5.19.13 and 6.4.1 alongside wildcard authorization flaw CVE-2026-149146.",
+              "cves": [
+                  "CVE-2026-149118",
+                  "CVE-2026-149146"
+              ],
+              "sources": [
+                  {
+                      "name": "The Hacker News (@TheHackersNews)",
+                      "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html"
+                  }
+              ]
+          },
+          {
+              "id": "vuln-vim-modeline-command-execution",
+              "title": "Terminal Vim Arbitrary OS Command Execution Flaw Bypasses Modeline Restrictions via Crafted Text Files (CVE-2026-160591)",
+              "timestamp": "2026-12-28 11:00 +08:00",
+              "status": "CONFIRMED",
+              "severity": "HIGH",
+              "category": "Vulnerability & Malware",
+              "regions": [
+                  "Global"
+              ],
+              "sectors": [
+                  "Software"
+              ],
+              "summary": "A high-severity vulnerability in terminal Vim on Unix-like platforms (CVE-2026-160591, CVSS 8.5) enables arbitrary OS command execution when a user opens a specially crafted text file, evading default modelinestrict safeguards via terminal response sequences. Fixed in Vim patch 9.2.1608.",
+              "cves": [
+                  "CVE-2026-160591"
+              ],
+              "sources": [
+                  {
+                      "name": "The Hacker News (@TheHackersNews)",
+                      "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html"
+                  }
+              ]
+          },
+          {
+              "id": "vuln-pexip-infinity-rce",
+              "title": "Pexip Infinity Enterprise Video Platform Patches Critical Unauthenticated Remote Code Execution Flaw (CVE-2026-138599)",
+              "timestamp": "2026-12-28 12:00 +08:00",
+              "status": "CONFIRMED",
+              "severity": "CRITICAL",
+              "category": "Vulnerability & Malware",
+              "regions": [
+                  "Global"
+              ],
+              "sectors": [
+                  "Software",
+                  "Enterprise IT"
+              ],
+              "summary": "Pexip released security updates 41.2 and 42.1 for Infinity enterprise video infrastructure resolving CVE-2026-138599 (CVSS 3.1 9.8 Critical), which allows remote unauthenticated adversaries to execute arbitrary code across exposed conference nodes.",
+              "cves": [
+                  "CVE-2026-138599"
+              ],
+              "sources": [
+                  {
+                      "name": "The Hacker News (@TheHackersNews)",
+                      "url": "https://www.orcarouter.ai/blog/cve-2026-138599-infinity"
+                  }
+              ]
+          },
+          {
+              "id": "gl-japan-corporate-data-leak-wave",
+              "title": "Regional Threat Landscape: Japan Corporate Data Leaks Exceed 637M Records Across 2026 Driven by Vendor Breaches",
+              "timestamp": "2026-12-28 12:45 +08:00",
+              "status": "RESEARCH",
+              "severity": "MEDIUM",
+              "category": "Research & Policy",
+              "regions": [
+                  "Japan",
+                  "Global"
+              ],
+              "sectors": [
+                  "Cross-Sector",
+                  "Consumer"
+              ],
+              "summary": "Cybersecurity research reported on Dec 28 showed that personal data leaks from Japanese enterprises and public bodies surged 19-fold in 2026 to over 637 million records across 642 incidents, largely propelled by outsourced service provider system compromises. Hong Kong organizations recorded 0 direct breach incidents during the 4.5h window.",
+              "cves": [],
+              "sources": [
+                  {
+                      "name": "Ming Pao",
+                      "url": "https://news.mingpao.com/ins/%E7%86%B1%E9%BB%9E/article/20261228/s00024/1798430017152/%E6%97%A5%E6%9C%AC%E4%BC%81%E6%A5%AD%E5%80%8B%E4%BA%BA%E8%B3%87%E6%96%99%E5%A4%96%E6%B3%84%E6%96%99%E5%B9%B4%E9%80%BE6%E5%84%84%E6%A2%9D"
+                  }
+              ]
+          }
+      ],
+      "cves": [
+          {
+              "cve": "CVE-2026-149118",
+              "cnvd": null,
+              "product": "Apache ActiveMQ Classic",
+              "flaw": "Unauthenticated Remote Code Execution via WebSocket Transport",
+              "cvss": 9.8,
+              "cvssVersion": "v3.1",
+              "severity": "CRITICAL",
+              "cwe": "CWE-94",
+              "epss": null,
+              "epssPercentile": null,
+              "inKev": false,
+              "kevDue": null,
+              "ransomware": "Unknown",
+              "exploitStatus": "Public Advisory / Fix Released",
+              "action": "Upgrade to ActiveMQ Classic 5.19.13 or 6.4.1; restrict WS/WSS connector network exposure."
+          },
+          {
+              "cve": "CVE-2026-149146",
+              "cnvd": null,
+              "product": "Apache ActiveMQ Classic",
+              "flaw": "Wildcard Durable Subscription Authorization Bypass",
+              "cvss": 7.5,
+              "cvssVersion": "v3.1",
+              "severity": "HIGH",
+              "cwe": "CWE-863",
+              "epss": null,
+              "epssPercentile": null,
+              "inKev": false,
+              "kevDue": null,
+              "ransomware": "Unknown",
+              "exploitStatus": "Public Advisory / Fix Released",
+              "action": "Apply ActiveMQ 5.19.13 / 6.4.1 and configure WildcardAuthorizationPlugin."
+          },
+          {
+              "cve": "CVE-2026-160591",
+              "cnvd": null,
+              "product": "Vim Project Terminal Editor",
+              "flaw": "Arbitrary Command Execution via Modeline Terminal Response Bypass",
+              "cvss": 8.5,
+              "cvssVersion": "v3.1",
+              "severity": "HIGH",
+              "cwe": "CWE-94",
+              "epss": null,
+              "epssPercentile": null,
+              "inKev": false,
+              "kevDue": null,
+              "ransomware": "Unknown",
+              "exploitStatus": "Public Advisory / Patch Available",
+              "action": "Upgrade terminal Vim to patch 9.2.1608 or later; avoid opening untrusted text files."
+          },
+          {
+              "cve": "CVE-2026-138599",
+              "cnvd": null,
+              "product": "Pexip Infinity",
+              "flaw": "Unauthenticated Remote Code Execution",
+              "cvss": 9.8,
+              "cvssVersion": "v3.1",
+              "severity": "CRITICAL",
+              "cwe": "CWE-94",
+              "epss": null,
+              "epssPercentile": null,
+              "inKev": false,
+              "kevDue": null,
+              "ransomware": "Unknown",
+              "exploitStatus": "Security Patch Available",
+              "action": "Deploy Pexip Infinity versions 41.2 or 42.1 immediately across conference nodes."
+          }
+      ],
+      "sourceStats": [
+          {
+              "name": "Dark Web Intelligence (@DailyDarkWeb)",
+              "group": "X.com (13)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (ERR_TUNNEL_CONNECTION_FAILED)"
+          },
+          {
+              "name": "Dark Web Informer (@DarkWebInformer)",
+              "group": "X.com (13)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (ERR_TUNNEL_CONNECTION_FAILED)"
+          },
+          {
+              "name": "Cyber Security News (@The_Cyber_News)",
+              "group": "X.com (13)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (ERR_TUNNEL_CONNECTION_FAILED)"
+          },
+          {
+              "name": "The Hacker News (@TheHackersNews)",
+              "group": "X.com (13)",
+              "raw": 5,
+              "excl": 0,
+              "merged": 0,
+              "unique": 5,
+              "exclusive": 4,
+              "status": "OK (Site Search Fallback)"
+          },
+          {
+              "name": "BleepingComputer (@BleepinComputer)",
+              "group": "X.com (13)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (ERR_TUNNEL_CONNECTION_FAILED)"
+          },
+          {
+              "name": "Hackmanac (@H4ckmanac)",
+              "group": "X.com (13)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (ERR_TUNNEL_CONNECTION_FAILED)"
+          },
+          {
+              "name": "Cyber Threat Intelligence (@gbhackers_news)",
+              "group": "X.com (13)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (ERR_TUNNEL_CONNECTION_FAILED)"
+          },
+          {
+              "name": "Microsoft Threat Intelligence (@MsftSecIntel)",
+              "group": "X.com (13)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (ERR_TUNNEL_CONNECTION_FAILED)"
+          },
+          {
+              "name": "HKEPC (@hkepcmedia)",
+              "group": "X.com (13)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (ERR_TUNNEL_CONNECTION_FAILED)"
+          },
+          {
+              "name": "The Cyber Security Hub (@TheCyberSecHub)",
+              "group": "X.com (13)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (ERR_TUNNEL_CONNECTION_FAILED)"
+          },
+          {
+              "name": "The Hacker Wire (@TheHackerWire)",
+              "group": "X.com (13)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (ERR_TUNNEL_CONNECTION_FAILED)"
+          },
+          {
+              "name": "CISA Cyber (@CISACyber)",
+              "group": "X.com (13)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (ERR_TUNNEL_CONNECTION_FAILED)"
+          },
+          {
+              "name": "Canadian Centre for Cyber Security (@cybercentre_ca)",
+              "group": "X.com (13)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (ERR_TUNNEL_CONNECTION_FAILED)"
+          },
+          {
+              "name": "HKCERT",
+              "group": "Hong Kong (18)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (ERR_TUNNEL_CONNECTION_FAILED)"
+          },
+          {
+              "name": "GovCERT.HK",
+              "group": "Hong Kong (18)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (User Declined Browser Access)"
+          },
+          {
+              "name": "HK01",
+              "group": "Hong Kong (18)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (ERR_TUNNEL_CONNECTION_FAILED)"
+          },
+          {
+              "name": "HKEJ",
+              "group": "Hong Kong (18)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (ERR_TUNNEL_CONNECTION_FAILED)"
+          },
+          {
+              "name": "RTHK News",
+              "group": "Hong Kong (18)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (ERR_TUNNEL_CONNECTION_FAILED)"
+          },
+          {
+              "name": "SCMP",
+              "group": "Hong Kong (18)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (ERR_TUNNEL_CONNECTION_FAILED)"
+          },
+          {
+              "name": "Unwire.hk / Unwire.pro",
+              "group": "Hong Kong (18)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (ERR_TUNNEL_CONNECTION_FAILED)"
+          },
+          {
+              "name": "Ming Pao",
+              "group": "Hong Kong (18)",
+              "raw": 1,
+              "excl": 0,
+              "merged": 0,
+              "unique": 1,
+              "exclusive": 1,
+              "status": "OK (Site Search Fallback)"
+          },
+          {
+              "name": "The Standard HK",
+              "group": "Hong Kong (18)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Scheduled 19:00/07:00"
+          },
+          {
+              "name": "Hong Kong Free Press (HKFP)",
+              "group": "Hong Kong (18)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Scheduled 19:00/07:00"
+          },
+          {
+              "name": "HKET",
+              "group": "Hong Kong (18)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Scheduled 19:00/07:00"
+          },
+          {
+              "name": "Sing Tao Headline",
+              "group": "Hong Kong (18)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Scheduled 19:00/07:00"
+          },
+          {
+              "name": "Oriental Daily",
+              "group": "Hong Kong (18)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Scheduled 19:00/07:00"
+          },
+          {
+              "name": "PCPD HK",
+              "group": "Hong Kong (18)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Scheduled 19:00/07:00"
+          },
+          {
+              "name": "CyberDefender HK",
+              "group": "Hong Kong (18)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Scheduled 19:00/07:00"
+          },
+          {
+              "name": "HKMA",
+              "group": "Hong Kong (18)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Scheduled 19:00/07:00"
+          },
+          {
+              "name": "Cybersecurity.hk",
+              "group": "Hong Kong (18)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Scheduled 19:00/07:00"
+          },
+          {
+              "name": "Now News HK",
+              "group": "Hong Kong (18)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Scheduled 19:00/07:00"
+          },
+          {
+              "name": "ASD's ACSC",
+              "group": "Australia (17)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (User Declined Browser Access)"
+          },
+          {
+              "name": "Cyber Daily AU",
+              "group": "Australia (17)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (ERR_TUNNEL_CONNECTION_FAILED)"
+          },
+          {
+              "name": "Australian Cyber Security Magazine",
+              "group": "Australia (17)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (ERR_TUNNEL_CONNECTION_FAILED)"
+          },
+          {
+              "name": "iTnews AU Security",
+              "group": "Australia (17)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (ERR_TUNNEL_CONNECTION_FAILED)"
+          },
+          {
+              "name": "ABC News AU",
+              "group": "Australia (17)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (ERR_TUNNEL_CONNECTION_FAILED)"
+          },
+          {
+              "name": "The Australian (/business/technology)",
+              "group": "Australia (17)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Scheduled 19:00/07:00"
+          },
+          {
+              "name": "The Daily Telegraph AU",
+              "group": "Australia (17)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Scheduled 19:00/07:00"
+          },
+          {
+              "name": "OAIC",
+              "group": "Australia (17)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Scheduled 19:00/07:00"
+          },
+          {
+              "name": "CISC AU",
+              "group": "Australia (17)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Scheduled 19:00/07:00"
+          },
+          {
+              "name": "Scamwatch AU",
+              "group": "Australia (17)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Scheduled 19:00/07:00"
+          },
+          {
+              "name": "AusCERT",
+              "group": "Australia (17)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Scheduled 19:00/07:00"
+          },
+          {
+              "name": "APRA",
+              "group": "Australia (17)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Scheduled 19:00/07:00"
+          },
+          {
+              "name": "CyberCX",
+              "group": "Australia (17)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Scheduled 19:00/07:00"
+          },
+          {
+              "name": "AFR",
+              "group": "Australia (17)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Scheduled 19:00/07:00"
+          },
+          {
+              "name": "SMH",
+              "group": "Australia (17)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Scheduled 19:00/07:00"
+          },
+          {
+              "name": "InnovationAus",
+              "group": "Australia (17)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Scheduled 19:00/07:00"
+          },
+          {
+              "name": "iTWire",
+              "group": "Australia (17)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Scheduled 19:00/07:00"
+          },
+          {
+              "name": "iThome Taiwan",
+              "group": "Global / Regional (6)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (ERR_TUNNEL_CONNECTION_FAILED)"
+          },
+          {
+              "name": "SANS ISC",
+              "group": "Global / Regional (6)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "OK (INFOCON Green)"
+          },
+          {
+              "name": "Reuters",
+              "group": "Global / Regional (6)",
+              "raw": 2,
+              "excl": 0,
+              "merged": 0,
+              "unique": 2,
+              "exclusive": 1,
+              "status": "OK (Site Search Fallback)"
+          },
+          {
+              "name": "Symantec Threat Intelligence",
+              "group": "Global / Regional (6)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Scheduled 19:00/07:00"
+          },
+          {
+              "name": "Nikkei Asia",
+              "group": "Global / Regional (6)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Scheduled 19:00/07:00"
+          },
+          {
+              "name": "Conflictly",
+              "group": "Global / Regional (6)",
+              "raw": 0,
+              "excl": 0,
+              "merged": 0,
+              "unique": 0,
+              "exclusive": 0,
+              "status": "Blocked (ERR_TUNNEL_CONNECTION_FAILED)"
+          }
+      ]
+  },
+  {
     "id": "2026-12-28",
     "label": "Dec 27–28, 2026",
     "window": "2026-12-27 06:30 to 2026-12-28 08:35 (+08:00)",

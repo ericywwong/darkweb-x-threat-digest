@@ -45,6 +45,8 @@ FEEDS = [
      "https://darkwebinformer.com/rss/", None),
     ("dailydarkweb", "Dark Web Intelligence (dailydarkweb.net; fallback @DailyDarkWeb)", "x_mirror",
      "https://dailydarkweb.net/feed/", None),
+    ("cybersecuritynews", "Cyber Security News (cybersecuritynews.com; fallback @The_Cyber_News)", "x_mirror",
+     "https://cybersecuritynews.com/feed/", None),
     ("thehackernews", "The Hacker News (RSS mirror of @TheHackersNews)", "x_mirror",
      "https://feeds.feedburner.com/TheHackersNews", None),
     ("bleepingcomputer", "BleepingComputer (RSS mirror of @BleepinComputer)", "x_mirror",

@@ -1,25 +1,1689 @@
 // Auto-generated / updated by darkweb-x-threat-digest pipeline
 export const DIGEST_ARCHIVES = [
   {
-    "id": "2026-12-29-live",
-    "label": "Dec 28, 2026 (1700 Live)",
-    "window": "2026-12-28 06:00 to 2026-12-28 17:15 (+08:00)",
-    "edition": "LIVE ROLLING EDITION (1700)",
+    "id": "2026-12-29",
+    "label": "Dec 28–29, 2026",
+    "window": "2026-12-28 06:00 to 2026-12-29 07:31 (+08:00)",
+    "edition": "COMPLETE EDITION",
     "sansInfocon": "GREEN",
+    "cybercxAuLevel": "BLOCKED (CF 403)",
     "totals": {
-      "raw": 1668,
-      "excluded": 1572,
-      "merged": 24,
-      "unique": 72,
-      "hk": 2,
-      "au": 5,
+      "raw": 2642,
+      "excluded": 2402,
+      "merged": 103,
+      "unique": 137,
+      "hk": 7,
+      "au": 6,
       "transportDirect": 0,
-      "transportAdjacent": 1,
-      "cves": 16,
-      "inKev": 1
+      "transportAdjacent": 2,
+      "cves": 33,
+      "inKev": 4
     },
-    "enrichmentSummary": "1700 Live 54-source hybrid collection (06:00–17:15 +08:00). 72 unique incidents (2 HK, 5 AU, 0 Transportation Direct, 1 Adjacent). 16 CVEs enriched via FIRST.org EPSS, CISA KEV (1 KEV), and NVD 2.0. Blocked/degraded: CyberCX (CF 403), InnovationAus (CF 403), BleepingComputer web/RSS (CF 403; checked @BleepinComputer fallback), Conflictly (Edge Functions error); paywalled leads only for HKEJ/HKET/SCMP/The Australian/Daily Telegraph AU/AFR/SMH/Nikkei Asia.",
+    "enrichmentSummary": "Complete 54-source 24-hour hybrid merge (17:00 + 07:00 batches). 137 unique incidents (7 HK, 6 AU, 0 Transportation Direct, 2 Adjacent). 33 CVEs enriched via FIRST.org EPSS, CISA KEV (4 KEVs), CVE.org CNA/ADP, and NVD 2.0 (CNVD not queried). Blocked/gated: BleepingComputer web/RSS (CF 403; covered via @BleepinComputer), CyberCX (CF 403), InnovationAus (CF 403), Reuters article bodies (HTTP 401; section feed OK), The Australian / Daily Telegraph / AFR / SMH / Nikkei Asia / SCMP / HKEJ / HKET (paywalled leads only).",
     "incidents": [
+      {
+        "id": "hk-sfc-brokerages-iis-patched",
+        "title": "Hong Kong: SFC Confirms All Local Brokerages Installed IIS Security Patches Before Christmas After HK$35.82M Hack",
+        "timestamp": "2026-12-28 21:25 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Hong Kong"
+        ],
+        "sectors": [
+          "Financial",
+          "Securities"
+        ],
+        "summary": "Following a December cyberattack compromising Hong Kong brokerage client accounts for HK$35.82M in unauthorized trades, Hong Kong’s Securities and Futures Commission (SFC) confirmed all licensed brokerages deployed mandated Microsoft IIS security patches before Christmas Eve with no online trading suspensions.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ming Pao",
+            "url": "https://finance.mingpao.com/fin/instantf/20261228/1798448904232/%e8%ad%89%e7%9b%a3%e6%9c%83-%e5%85%a8%e9%83%a8%e5%88%b8%e5%95%86%e5%b7%b2%e6%96%bc%e5%b9%b3%e5%ae%89%e5%a4%9c%e5%89%8d%e5%ae%89%e8%a3%9diis%e4%bf%ae%e8%a3%9c%e7%a8%8b%e5%bc%8f-%e6%9c%aa%e7%99%bc%e7%8f%be%e5%9b%a0%e7%84%a1%e6%b3%95%e9%83%a8%e7%bd%b2%e8%80%8c%e6%9a%ab%e5%81%9c%e7%b6%b2%e4%b8%8a%e4%ba%a4%e6%98%93%e6%9c%8d%e5%8b%99"
+          },
+          {
+            "name": "HK01",
+            "url": "https://www.hk01.com/%E8%B2%A1%E7%B6%93%E5%BF%AB%E8%A8%8A/60426642/%E8%AD%89%E7%9B%A3%E6%9C%83-%E5%85%A8%E6%B8%AF%E5%88%B8%E5%95%86%E5%B9%B3%E5%AE%89%E5%A4%9C%E5%89%8D%E5%B7%B2%E5%AE%8C%E6%88%90iis%E4%BF%AE%E8%A3%9C-%E7%B6%B2%E4%B8%8A%E4%BA%A4%E6%98%93%E5%A6%82%E5%B8%B8"
+          },
+          {
+            "name": "The Standard HK",
+            "url": "https://www.thestandard.com.hk/finance/article/352520/Hong-Kong-brokerages-install-IIS-security-patches-on-time-after-HK3582-mln-hack-SFC-says"
+          },
+          {
+            "name": "Sing Tao Headline",
+            "url": "https://www.stheadline.com/realtime-finance/3652727/%E6%9C%AC%E6%B8%AF%E5%88%B8%E5%95%86%E6%93%9A%E5%A0%B1%E5%B7%B2%E5%85%A8%E9%83%A8%E5%AE%89%E8%A3%9DIIS%E5%AE%89%E5%85%A8%E4%BF%AE%E8%A3%9C%E7%A8%8B%E5%BC%8F-%E8%AD%89%E7%9B%A3%E6%9C%AA%E7%99%BC%E7%8F%BE%E7%84%A1%E6%B3%95%E9%83%A8%E7%BD%B2%E8%80%8C%E6%9A%AB%E5%81%9C%E7%B6%B2%E4%B8%8A%E4%BA%A4%E6%98%93"
+          }
+        ]
+      },
+      {
+        "id": "hk-stanchart-banking-outage-dec28",
+        "title": "Hong Kong / Regional: Standard Chartered Online & Mobile Banking Hit by Second Technical Outage This Month (Unrelated to Cyber)",
+        "timestamp": "2026-12-28 23:33 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Hong Kong",
+          "Singapore",
+          "Malaysia"
+        ],
+        "sectors": [
+          "Financial",
+          "Banking"
+        ],
+        "summary": "Standard Chartered online and mobile banking services experienced disruptions starting ~15:00 HKT on Dec 28 across Hong Kong, Singapore, Malaysia, and parts of Asia/Africa—the bank’s second digital banking outage in December—with most services gradually restored and preliminary investigation finding no link to cybersecurity.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "RTHK News",
+            "url": "https://news.rthk.hk/rthk/ch/component/k2/1883151-20261228.htm"
+          },
+          {
+            "name": "Ming Pao",
+            "url": "https://finance.mingpao.com/fin/instantf/20261228/1798459059592/%e6%b8%a3%e6%89%93-%e7%b6%b2%e9%8a%80%e6%89%8b%e6%a9%9f%e9%8a%80%e8%a1%8c%e9%83%a8%e4%bb%bd%e6%9c%8d%e5%8b%99%e5%8f%97%e5%bd%b1%e9%9f%bf-%e4%b8%8d%e6%b6%89%e7%b6%b2%e7%b5%a1%e5%ae%89%e5%85%a8%e4%ba%8b%e6%95%85"
+          },
+          {
+            "name": "HKEJ",
+            "url": "https://www.hkej.com/instantnews/hongkong/article/4601486/%E6%B8%A3%E6%89%93%E7%B6%B2%E9%8A%80%E5%9C%A8%E4%BA%9E%E6%B4%B2%E5%80%8B%E5%88%A5%E5%B8%82%E5%A0%B4%E6%9B%BE%E7%9F%AD%E6%9A%AB%E5%8F%97%E9%98%BB"
+          },
+          {
+            "name": "SCMP",
+            "url": "https://www.scmp.com/news/hong-kong/society/article/3379591/standard-chartered-apologises-online-banking-service-disruptions-hong-kong"
+          },
+          {
+            "name": "The Standard HK",
+            "url": "https://www.thestandard.com.hk/news/article/352501/Standard-Chartered-HK-reports-disruption-to-online-banking-services-no-link-to-cybersecurity"
+          },
+          {
+            "name": "HKET",
+            "url": "https://inews.hket.com/article/4247347/"
+          },
+          {
+            "name": "Oriental Daily",
+            "url": "https://hk.on.cc/hk/finance/index.html"
+          },
+          {
+            "name": "Now News HK",
+            "url": "https://news.now.com/home/local/player?newsId=674818"
+          },
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/world/asia-pacific/standard-chartered-hit-by-second-online-banking-outage-this-month-across-asia-2026-12-28/"
+          }
+        ]
+      },
+      {
+        "id": "hk-hkma-discount-window-bank-payment-delay",
+        "title": "Hong Kong: HKMA Injects HK$35.31B via Discount Window After Payment Operation Delay at Individual Bank Affects RTGS Flows",
+        "timestamp": "2026-12-29 01:26 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Hong Kong"
+        ],
+        "sectors": [
+          "Financial",
+          "Banking"
+        ],
+        "summary": "The Hong Kong Monetary Authority (HKMA) injected HK$35.309 billion via its discount window on Dec 28—at least a seven-year high—after operational payment delays at an individual bank affected interbank RTGS fund flows while the RTGS core system continued operating normally.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "HK01",
+            "url": "https://www.hk01.com/%E8%B2%A1%E7%B6%93%E5%BF%AB%E8%A8%8A/60426715/%E9%87%91%E7%AE%A1%E5%B1%80%E7%B6%93%E8%B2%BC%E7%8F%BE%E7%AA%97%E5%90%91%E9%8A%80%E8%A1%8C%E6%8A%95%E6%94%BE353%E5%84%84%E5%85%83-%E6%8C%87%E5%80%8B%E5%88%A5%E9%8A%80%E8%A1%8C%E6%94%AF%E4%BB%98%E9%81%8B%E4%BD%9C%E5%BB%B6%E7%B7%A9"
+          },
+          {
+            "name": "Sing Tao Headline",
+            "url": "https://www.stheadline.com/realtime-finance/3652825/%E9%87%91%E7%AE%A1%E5%B1%80%E7%B6%93%E8%B2%BC%E7%8F%BE%E7%AA%97%E5%90%91%E9%8A%80%E8%A1%8C%E6%8A%95%E6%94%BE353%E5%84%84-%E7%99%BC%E8%A8%80%E4%BA%BA%E5%80%8B%E5%88%A5%E9%8A%80%E8%A1%8C%E6%94%AF%E4%BB%98%E9%81%8B%E4%BD%9C%E5%BB%B6%E7%B7%A9"
+          },
+          {
+            "name": "Oriental Daily",
+            "url": "https://hk.on.cc/hk/finance/index.html"
+          }
+        ]
+      },
+      {
+        "id": "hk-pcpd-vtc-data-breach-mou",
+        "title": "Hong Kong: PCPD & VTC Sign MoU to Develop Data Breach Prevention & AI Governance Training Courses",
+        "timestamp": "2026-12-28 19:08 +08:00",
+        "status": "ADVISORY",
+        "severity": "LOW",
+        "category": "Research & Policy",
+        "regions": [
+          "Hong Kong"
+        ],
+        "sectors": [
+          "Government",
+          "Education"
+        ],
+        "summary": "Amid rising AI-enabled cyberattacks, Hong Kong’s Privacy Commissioner for Personal Data (PCPD) and the Vocational Training Council (VTC) signed an MoU to jointly develop professional certificate programs on data security, data breach prevention, and AI governance.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ming Pao",
+            "url": "https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261228/s00001/1798456139885/%e7%a7%81%e9%9a%b1%e5%85%ac%e7%bd%b2%e8%88%87%e8%81%b7%e8%a8%93%e5%b1%80%e7%b0%bd%e5%82%99%e5%bf%98%e9%8c%84-%e9%96%8b%e7%99%bc%e9%a0%90%e9%98%b2%e8%b3%87%e6%96%99%e5%a4%96%e6%b3%84%e7%9b%b8%e9%97%9c%e8%aa%b2%e7%a8%8b"
+          }
+        ]
+      },
+      {
+        "id": "hk-pqc-2030-countdown-hket",
+        "title": "Hong Kong: Post-Quantum Cryptography Transition Guidance Urges HK Enterprises to Prepare for 2027 Risk Assessments",
+        "timestamp": "2026-12-28 19:48 +08:00",
+        "status": "ADVISORY",
+        "severity": "LOW",
+        "category": "Research & Policy",
+        "regions": [
+          "Hong Kong"
+        ],
+        "sectors": [
+          "Financial",
+          "Enterprise"
+        ],
+        "summary": "HKET reported on accelerating post-quantum cryptography (PQC) transition timelines ahead of 2030, outlining a four-step cryptographic inventory and migration roadmap for Hong Kong enterprises facing 2027 regulatory risk assessments.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "HKET",
+            "url": "https://inews.hket.com/article/4247389/"
+          }
+        ]
+      },
+      {
+        "id": "au-abc-critical-infra-cyber-preparedness",
+        "title": "Australia: Experts Warn Australia Risks Falling Behind UK on Critical Infrastructure Cyberattack Defenses",
+        "timestamp": "2026-12-29 03:15 +08:00",
+        "status": "RESEARCH",
+        "severity": "MEDIUM",
+        "category": "Research & Policy",
+        "regions": [
+          "Australia",
+          "United Kingdom"
+        ],
+        "sectors": [
+          "Government",
+          "Critical Infrastructure"
+        ],
+        "summary": "ABC News Australia reported that as the UK accelerates defenses against growing cyberattacks on critical national infrastructure, Australian security experts warn Australia risks falling behind on critical-system resilience.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "ABC News AU",
+            "url": "https://www.abc.net.au/news/2026-12-29/uk-races-to-defend-from-increasing-cyber-attack-threat/107532358"
+          }
+        ]
+      },
+      {
+        "id": "kr-customs-traveller-declaration-860k",
+        "title": "South Korea: Suspected AI-Powered Cyberattack on Customs Online Traveller Declaration System Exposes 860,000 Travellers",
+        "timestamp": "2026-12-28 19:46 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "South Korea"
+        ],
+        "sectors": [
+          "Government",
+          "Travel / Customs (Adjacent)"
+        ],
+        "summary": "South Korea’s customs agency disclosed its online traveller declaration system was breached in a suspected AI-powered cyberattack, exposing personal travel and customs declaration records of ~860,000 travellers.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "The Hacker Wire (thehackerwire.com)",
+            "url": "https://www.thehackerwire.com/suspected-ai-powered-cyberattack-on-south-korea-customs-exposes-data-of-860000-travellers/"
+          },
+          {
+            "name": "iThome Taiwan",
+            "url": "https://www.ithome.com.tw/news/181707"
+          }
+        ]
+      },
+      {
+        "id": "de-phoenix-contact-ransomware-prep",
+        "title": "Germany: Phoenix Contact Confirms Dec 26 Cyberattack With Ransomware Preparation & Data Theft; IT Systems Shut Down",
+        "timestamp": "2026-12-29 07:03 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Germany",
+          "Europe"
+        ],
+        "sectors": [
+          "Industrial",
+          "Manufacturing"
+        ],
+        "summary": "German industrial automation manufacturer Phoenix Contact confirmed a Dec 26 cyberattack exhibiting ransomware-preparation patterns and data theft, forcing a precautionary IT shutdown affecting business operations throughout the coming week.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137685809209696478"
+          }
+        ]
+      },
+      {
+        "id": "jp-my-number-portal-300k-breach",
+        "title": "Japan: Digital Agency Suspends My Number Portal Online Services After Breach Exposing ~300,000 Individuals’ Application Data",
+        "timestamp": "2026-12-29 06:55 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Japan"
+        ],
+        "sectors": [
+          "Government"
+        ],
+        "summary": "Japan’s Digital Agency disclosed unauthorized external access flagged Dec 19 to electronic application systems linked to Mynaportal (My Number Portal), potentially exposing ~300,000 individuals’ names/addresses, ~9,000 My Numbers, and ~11,000 bank account numbers, forcing online moving/passport application suspensions until Jan 2027.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "BleepingComputer (@BleepinComputer)",
+            "url": "https://x.com/BleepinComputer/status/2137682853353624018"
+          },
+          {
+            "name": "The Cyber Security Hub (@TheCyberSecHub)",
+            "url": "https://x.com/TheCyberSecHub/status/2137683892845101065"
+          }
+        ]
+      },
+      {
+        "id": "gl-frappe-cloud-artex-breach",
+        "title": "Global: Frappe Cloud Suffers Automated ARTEX AI Attack Stealing Credentials, GitHub Tokens & Keys Across Thousands of Sites",
+        "timestamp": "2026-12-29 06:20 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Global",
+          "India",
+          "United States"
+        ],
+        "sectors": [
+          "Cloud",
+          "SaaS",
+          "Technology"
+        ],
+        "summary": "Frappe disclosed two incidents: a Dec 23 automated attack using modified ARTEX AI agents compromised internal systems and thousands of Frappe Cloud customer sites—stealing API keys, GitHub tokens, and site encryption keys—followed by a Dec 26 Linux kernel privilege escalation compromise of its f4-virginia server.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137675149683958098"
+          }
+        ]
+      },
+      {
+        "id": "mt-bank-of-valletta-breach",
+        "title": "Malta: Bank of Valletta Suspends Online & Mobile Banking After Incident Affecting Customer Data Confidentiality",
+        "timestamp": "2026-12-29 05:59 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Malta",
+          "Europe"
+        ],
+        "sectors": [
+          "Financial",
+          "Banking"
+        ],
+        "summary": "Bank of Valletta suspended internet and mobile banking following suspicious Dec 27 activity, confirming customer information confidentiality was affected while finding no unauthorized transactions or PIN/password access so far.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137669876554641800"
+          }
+        ]
+      },
+      {
+        "id": "jp-grant-thornton-taiyo-cloud-breach",
+        "title": "Japan: Grant Thornton Taiyo Discloses Audit Client File Leak via External Identity Federation Credentials",
+        "timestamp": "2026-12-29 03:41 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Japan"
+        ],
+        "sectors": [
+          "Financial",
+          "Professional Services"
+        ],
+        "summary": "Japanese audit firm Grant Thornton Taiyo LLC disclosed that attackers used credentials stolen from an external organization’s identity federation platform on Dec 12–13 to access its cloud store and download audited companies’ files and personal data.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137634945023766835"
+          }
+        ]
+      },
+      {
+        "id": "de-ccc-40c3-ticketing-hijack",
+        "title": "Germany: Chaos Computer Club Ticketing System Hijacked to Send Fake 40C3 Security Warnings to 5,144 Emails",
+        "timestamp": "2026-12-29 01:35 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Germany",
+          "Europe"
+        ],
+        "sectors": [
+          "Technology",
+          "Events"
+        ],
+        "summary": "An attacker hijacked a Chaos Computer Club (CCC) ticketing system to send spoofed security warnings to 5,144 attendee email addresses urging recipients to avoid the 40th Chaos Communication Congress (40C3) in Hamburg.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Informer (darkwebinformer.com)",
+            "url": "https://darkwebinformer.com/chaos-computer-club-system-hijacked-to-send-fake-40c3-warnings/"
+          }
+        ]
+      },
+      {
+        "id": "gl-leaked-cx-325k-db-breach",
+        "title": "Global: Breach-Lookup Service leaked[.]cx Confirms Database Copied Amid 3.45 GB Dump of 325,296 Users",
+        "timestamp": "2026-12-28 20:48 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cybercrime",
+          "Web Infrastructure"
+        ],
+        "summary": "leaked[.]cx confirmed its database was copied Dec 26–27 and forced password resets alongside a $10 crypto registration gate after forum user \"Liz\" leaked a claimed 3.45 GB SQL dump covering 325,296 users.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137531019930595331"
+          }
+        ]
+      },
+      {
+        "id": "in-rajasthan-gov-websites-outage",
+        "title": "India: Multiple Rajasthan State Government Portals Remain Offline Four Days After Suspected Ransomware Threat",
+        "timestamp": "2026-12-28 20:01 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Confirmed Breach",
+        "regions": [
+          "India"
+        ],
+        "sectors": [
+          "Government"
+        ],
+        "summary": "Several Rajasthan state government portals—including General Administration, Panchayati Raj, State Election Commission, and Social Justice—remained offline for a fourth consecutive day after a precautionary shutdown over a suspected ransomware threat.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137519426844963292"
+          }
+        ]
+      },
+      {
+        "id": "ru-rosstat-october-attack-delay",
+        "title": "Russia: State Statistics Agency Rosstat Delays Key Economic Data Release Again After October Cyberattack",
+        "timestamp": "2026-12-28 22:14 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Russia"
+        ],
+        "sectors": [
+          "Government",
+          "Financial"
+        ],
+        "summary": "Russia’s federal statistics agency Rosstat delayed publication of key economic data once again due to ongoing operational recovery from an October 2026 cyberattack.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/technology/rosstat-delays-key-economic-data-publication-again-after-october-cyberattack-2026-12-28/"
+          }
+        ]
+      },
+      {
+        "id": "vuln-cisa-kev-movabletype-rocket-sonicwall",
+        "title": "CISA KEV: Adds Exploited Six Apart Movable Type (CVE-2026-139968), Rocket TE Web (CVE-2026-155261) & SonicWall SMA1000 (CVE-2026-152654)",
+        "timestamp": "2026-12-29 06:41 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "United States",
+          "Global"
+        ],
+        "sectors": [
+          "Government",
+          "Enterprise",
+          "Technology"
+        ],
+        "summary": "CISA added three actively exploited vulnerabilities to the KEV Catalog with a Dec 31, 2026 remediation deadline: Six Apart Movable Type Perl code injection CVE-2026-139968 (CVSS 9.8, EPSS 2.23%), Rocket TE Web missing-auth WebSocket TCP proxy CVE-2026-155261 (CVSS 7.2, EPSS 0.58%), and SonicWall SMA1000 REST API auth bypass CVE-2026-152654 (CVSS 9.8, EPSS 1.99%).",
+        "cves": [
+          "CVE-2026-139968",
+          "CVE-2026-155261",
+          "CVE-2026-152654"
+        ],
+        "sources": [
+          {
+            "name": "CISA Cyber (cisa.gov)",
+            "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137680479130464727"
+          }
+        ]
+      },
+      {
+        "id": "vuln-react2shell-litellm-1m-key",
+        "title": "Attackers Exploit React2Shell to Steal LiteLLM Master Keys & Mint $1M Virtual AI Keys",
+        "timestamp": "2026-12-29 00:57 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global",
+          "Turkey"
+        ],
+        "sectors": [
+          "Technology",
+          "AI",
+          "Cloud"
+        ],
+        "summary": "Lupovis detailed attackers exploiting React2Shell against an exposed company to steal its LiteLLM master key and mint a $1M-budget virtual AI provider key, alongside secondary attacks harvesting AI/cloud secrets.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Informer (darkwebinformer.com)",
+            "url": "https://darkwebinformer.com/hackers-use-react2shell-to-steal-litellm-and-ai-provider-keys/"
+          },
+          {
+            "name": "The Hacker News (thehackernews.com)",
+            "url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html"
+          },
+          {
+            "name": "The Cyber Security Hub (@TheCyberSecHub)",
+            "url": "https://x.com/TheCyberSecHub/status/2137588898360680587"
+          }
+        ]
+      },
+      {
+        "id": "vuln-pypi-adalflow-9-backdoored",
+        "title": "Supply Chain: Threat Actors Push Nine Backdoored PyPI Releases of Python Library adalflow With Persistent Stealer",
+        "timestamp": "2026-12-29 00:35 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Technology",
+          "Open Source",
+          "AI"
+        ],
+        "summary": "StepSecurity uncovered nine malicious releases of Python AI library adalflow (1.1.5+) pushed to PyPI over two hours on Dec 24, embedding a credential stealer engineered to survive package uninstallation.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "The Hacker News (thehackernews.com)",
+            "url": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html"
+          },
+          {
+            "name": "The Cyber Security Hub (@TheCyberSecHub)",
+            "url": "https://x.com/TheCyberSecHub/status/2137588256095248427"
+          }
+        ]
+      },
+      {
+        "id": "vuln-npm-cryraster-crybound-rat",
+        "title": "Supply Chain: CryRaster Campaign Hides 64 MB CryBound RAT Windows Installer Inside npm Package SVG Logo",
+        "timestamp": "2026-12-29 00:33 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Technology",
+          "Open Source"
+        ],
+        "summary": "SafeDep exposed the CryRaster malware campaign split across three seemingly benign npm packages that conceal a 64 MB Windows installer for the CryBound RAT inside an SVG logo asset.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "The Hacker News (thehackernews.com)",
+            "url": "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html"
+          },
+          {
+            "name": "The Cyber Security Hub (@TheCyberSecHub)",
+            "url": "https://x.com/TheCyberSecHub/status/2137587642569207930"
+          }
+        ]
+      },
+      {
+        "id": "vuln-apple-macos-lpe-pocs-2026",
+        "title": "Apple macOS: \"Apple Altitude Zero\" PoC Exploits Published for Two Patched Root Privilege Escalation Flaws (CVE-2026-112445, CVE-2026-113917)",
+        "timestamp": "2026-12-29 01:31 +08:00",
+        "status": "ADVISORY",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Technology",
+          "Enterprise"
+        ],
+        "summary": "Researcher Maher Azzouzi published PoC exploits for two macOS root privilege-escalation flaws fixed in Dec 14 updates (macOS 27.3 / Tahoe 26.7.4 / Sequoia 15.8.4): CVE-2026-112445 (CVSS 7.8, uscwoap console root shell) and CVE-2026-113917 (CVSS 7.8, MetricMeasurement sandbox escape).",
+        "cves": [
+          "CVE-2026-112445",
+          "CVE-2026-113917"
+        ],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137602273714835839"
+          }
+        ]
+      },
+      {
+        "id": "vuln-apple-tls-boringssl-cve-2026-114015",
+        "title": "Apple Patches Critical BoringSSL TLS Certificate Validation Flaw (CVE-2026-114015) Enabling Traffic Interception & AirDrop Zero-Click",
+        "timestamp": "2026-12-28 18:01 +08:00",
+        "status": "ADVISORY",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Technology",
+          "Mobile"
+        ],
+        "summary": "Apple patched a years-old BoringSSL certificate validation flaw (CVE-2026-114015, CVSS 8.1, CWE-295, EPSS 1.53%) across iOS/iPadOS 27.3.1, macOS, and HomePod that allowed MitM traffic interception and zero-click AirDrop identity spoofing.",
+        "cves": [
+          "CVE-2026-114015"
+        ],
+        "sources": [
+          {
+            "name": "The Cyber Security Hub (@TheCyberSecHub)",
+            "url": "https://x.com/TheCyberSecHub/status/2137489120146419919"
+          }
+        ]
+      },
+      {
+        "id": "vuln-starlink-dishy-rce-40c3",
+        "title": "SpaceX Starlink Dishy Terminal: Researchers Demo Chained Local-Network Root Takeover at 40C3 (Patched in Firmware 2026.02.25)",
+        "timestamp": "2026-12-29 04:42 +08:00",
+        "status": "ADVISORY",
+        "severity": "MEDIUM",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Technology",
+          "Telecom",
+          "Satellite"
+        ],
+        "summary": "TU Wien researchers demonstrated at 40C3 a chained sxtftpd memory-corruption exploit plus Linux kernel AppArmor sandbox escape granting local-network root control of Starlink Dishy terminals; SpaceX patched the issue quietly in firmware 2026.02.25.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "The Cyber Security Hub (@TheCyberSecHub)",
+            "url": "https://x.com/TheCyberSecHub/status/2137650358407364796"
+          }
+        ]
+      },
+      {
+        "id": "vuln-leed-rss-cve-2026-160697",
+        "title": "Leed RSS Reader (< 1.16.1) Unauthenticated Plugin Install RCE (CVE-2026-160697, CVSS 9.3)",
+        "timestamp": "2026-12-29 01:10 +08:00",
+        "status": "ADVISORY",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Technology",
+          "Open Source"
+        ],
+        "summary": "LeedRSS/Leed before 1.16.1 omits authentication in action.php installPlugin (CVE-2026-160697, CVSS 4.0: 9.3, CWE-306, EPSS 1.11%), allowing unauthenticated remote attackers to install arbitrary plugin archives and execute server code.",
+        "cves": [
+          "CVE-2026-160697"
+        ],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137596980532580851"
+          }
+        ]
+      },
+      {
+        "id": "vuln-wing-ftp-cve-2026-149663",
+        "title": "Wing FTP Server (< 8.2.7) Lua Session-File Code Injection Grants Root Execution (CVE-2026-149663, CVSS 9.4)",
+        "timestamp": "2026-12-28 23:23 +08:00",
+        "status": "ADVISORY",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Enterprise",
+          "Software"
+        ],
+        "summary": "CERT Polska disclosed CVE-2026-149663 (CVSS 4.0: 9.4, CWE-94) in Wing FTP Server prior to 8.2.7, allowing non-admin service accounts to swap Lua session files and execute arbitrary commands as root.",
+        "cves": [
+          "CVE-2026-149663"
+        ],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137570057043525788"
+          }
+        ]
+      },
+      {
+        "id": "vuln-hestiacp-cve-2026-154146-154143",
+        "title": "HestiaCP (<= 1.10.5) Two Critical Command Injection Flaws Let Panel Users Execute Root Commands (CVE-2026-154146, CVE-2026-154143)",
+        "timestamp": "2026-12-28 18:51 +08:00",
+        "status": "ADVISORY",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Web Infrastructure",
+          "Cloud"
+        ],
+        "summary": "Two critical OS command injection flaws in HestiaCP <= 1.10.5—CVE-2026-154146 (custom document root, CVSS 9.4/9.9 CNA, EPSS 3.48%) and CVE-2026-154143 (web domain proxy extensions, CVSS 9.4/9.9 CNA, EPSS 3.55%)—let low-privileged panel users execute root commands with public exploit details; fixed in 1.10.6+.",
+        "cves": [
+          "CVE-2026-154146",
+          "CVE-2026-154143"
+        ],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137501726416470356"
+          }
+        ]
+      },
+      {
+        "id": "vuln-cloverworm-fake-teams-1900",
+        "title": "North Korea: Cloverworm (BlueNoroff / APT38) Uses Fake Teams & Zoom Calls to Compromise 1,900+ Victims & Steal ~2 TB",
+        "timestamp": "2026-12-28 21:57 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Crypto",
+          "Financial",
+          "Technology"
+        ],
+        "summary": "Symantec’s Threat Hunter Team detailed North Korean group Cloverworm (BlueNoroff / APT38) deploying fake Microsoft Teams and Zoom meetings across 24+ countries to infect 1,900+ victims and exfiltrate nearly 2 TB of crypto wallet files and credentials.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Cyber Threat Intelligence (gbhackers.com)",
+            "url": "https://gbhackers.com/fake-microsoft-teams-calls/"
+          },
+          {
+            "name": "Cyber Security News (cybersecuritynews.com)",
+            "url": "https://cybersecuritynews.com/fake-teams-meetings/"
+          }
+        ]
+      },
+      {
+        "id": "vuln-caravancrawler-ai-uzbekistan",
+        "title": "Uzbekistan: CaravanCrawler AI Agents Scan 9,378 Hosts & Compromise 37 Gov, Telecom & Finance Systems in 16 Hours",
+        "timestamp": "2026-12-28 21:54 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Uzbekistan",
+          "Global"
+        ],
+        "sectors": [
+          "Government",
+          "Financial",
+          "Telecom"
+        ],
+        "summary": "Operators tracked as CaravanCrawler ran an open-source penetration-testing framework driven by AI agents against Uzbekistan’s entire public IP space over 16 hours, scanning 9,378 hosts and logging access to 37 government, financial, and telecom systems while leaving logs exposed.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Cyber Threat Intelligence (gbhackers.com)",
+            "url": "https://gbhackers.com/caravancrawler-ai-agents/"
+          },
+          {
+            "name": "Cyber Security News (cybersecuritynews.com)",
+            "url": "https://cybersecuritynews.com/ai-hacking-agents/"
+          }
+        ]
+      },
+      {
+        "id": "vuln-silverfox-valleyrat-belarus",
+        "title": "Belarus: Silver Fox Expands ValleyRAT Backdoor Campaign via Telegram Purchase-Order Phishing Lures",
+        "timestamp": "2026-12-28 21:07 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Belarus",
+          "Asia"
+        ],
+        "sectors": [
+          "Enterprise",
+          "Technology"
+        ],
+        "summary": "Silver Fox APT expanded operations into Belarus via Telegram phishing messages carrying malicious Windows shortcut ZIP lures disguised as urgent purchase orders to deploy the ValleyRAT backdoor.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Cyber Threat Intelligence (gbhackers.com)",
+            "url": "https://gbhackers.com/valleyrat-malware-campaign/"
+          },
+          {
+            "name": "Cyber Security News (cybersecuritynews.com)",
+            "url": "https://cybersecuritynews.com/silver-fox-hackers-2/"
+          }
+        ]
+      },
+      {
+        "id": "vuln-coreservices-android-rat",
+        "title": "Mobile Malware: CoreServices.apk Android RAT Disguised as File Manager Spies on Cameras & Steals SMS Codes",
+        "timestamp": "2026-12-28 20:38 +08:00",
+        "status": "ADVISORY",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Mobile",
+          "Consumer"
+        ],
+        "summary": "Researchers identified CoreServices.apk, a previously undocumented Android RAT posing as a File Manager utility capable of front/rear camera spying, screen monitoring, and SMS OTP theft.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Cyber Threat Intelligence (gbhackers.com)",
+            "url": "https://gbhackers.com/coreservices-android-rat/"
+          },
+          {
+            "name": "Cyber Security News (cybersecuritynews.com)",
+            "url": "https://cybersecuritynews.com/new-android-malware-disguised-as-file-manager/"
+          }
+        ]
+      },
+      {
+        "id": "vuln-linux-tcp-rce-debian9",
+        "title": "Linux Kernel: Researchers Chain Older TCP Kernel Flaws for Unauthenticated Remote Root RCE on Legacy Debian 9.1 Servers",
+        "timestamp": "2026-12-28 21:33 +08:00",
+        "status": "RESEARCH",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Technology",
+          "Web Infrastructure"
+        ],
+        "summary": "Researcher Hyunwoo Kim demonstrated chaining two previously patched Linux kernel TCP flaws to obtain unauthenticated remote root execution against legacy Debian 9.1 Stretch servers running a standard Nginx listener.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Cyber Security News (@The_Cyber_News)",
+            "url": "https://x.com/The_Cyber_News/status/2137542487698993350"
+          },
+          {
+            "name": "Cyber Security News (cybersecuritynews.com)",
+            "url": "https://cybersecuritynews.com/linux-tcp-rce-exploit/"
+          }
+        ]
+      },
+      {
+        "id": "vuln-sshpiper-cve-2026-160651",
+        "title": "sshpiper (< 1.6.4) Kubernetes SSH Proxy Authentication Bypass (CVE-2026-160651, CVSS 10.0)",
+        "timestamp": "2026-12-28 18:30 +08:00",
+        "status": "ADVISORY",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cloud",
+          "Enterprise"
+        ],
+        "summary": "tg123/sshpiper prior to 1.6.4 contains a critical authentication bypass (CVE-2026-160651, CVSS 4.0: 10.0, CWE-287, EPSS 1.30%) permitting unauthenticated SSH access.",
+        "cves": [
+          "CVE-2026-160651"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (thehackerwire.com)",
+            "url": "https://www.thehackerwire.com/cve-2026-160651-the-kubernetes-authentication-bypass-critical-severity/"
+          }
+        ]
+      },
+      {
+        "id": "vuln-rdiffweb-cve-2026-160913",
+        "title": "ikus-soft rdiffweb Improper Link Following Enables Arbitrary Host Takeover (CVE-2026-160913, CVSS 9.9)",
+        "timestamp": "2026-12-29 05:30 +08:00",
+        "status": "ADVISORY",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Enterprise",
+          "Software"
+        ],
+        "summary": "ikus-soft rdiffweb suffers from improper symlink/link resolution before file access (CVE-2026-160913, CVSS 3.1: 9.9, CWE-59) enabling severe data compromise or host takeover.",
+        "cves": [
+          "CVE-2026-160913"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (thehackerwire.com)",
+            "url": "https://www.thehackerwire.com/cve-2026-160913-improper-link-resolution-before-file-access-link/"
+          }
+        ]
+      },
+      {
+        "id": "vuln-arkeep-cve-2026-161178",
+        "title": "Arkeep (0.6.0) Self-Hosted Backup Manager OS Command Injection (CVE-2026-161178, CVSS 9.9)",
+        "timestamp": "2026-12-29 03:45 +08:00",
+        "status": "ADVISORY",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Enterprise",
+          "Software"
+        ],
+        "summary": "Arkeep self-hosted backup manager 0.6.0 contains a critical OS command injection vulnerability (CVE-2026-161178, CVSS 3.1: 9.9, CWE-78) permitting remote host compromise.",
+        "cves": [
+          "CVE-2026-161178"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (thehackerwire.com)",
+            "url": "https://www.thehackerwire.com/cve-2026-161178-version-0-6-0-os-command-injection-critical-severity/"
+          }
+        ]
+      },
+      {
+        "id": "vuln-borgbackup-cve-2026-161180",
+        "title": "Borg Backup Server Privilege Escalation Enables Root RCE via Plan Injection (CVE-2026-161180, CVSS 9.9)",
+        "timestamp": "2026-12-29 03:15 +08:00",
+        "status": "ADVISORY",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Enterprise",
+          "Software"
+        ],
+        "summary": "Borg Backup Server (marcpope/borgbackupserver) contains an argument/plan injection flaw (CVE-2026-161180, CVSS 3.1: 9.9, CWE-88) enabling privilege escalation and root RCE.",
+        "cves": [
+          "CVE-2026-161180"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (thehackerwire.com)",
+            "url": "https://www.thehackerwire.com/cve-2026-161180-borg-backup-server-privilege-escalation-enables-root-rce/"
+          }
+        ]
+      },
+      {
+        "id": "vuln-sogo-cve-2026-160954",
+        "title": "Alinto SOGo (2.0.0 < 5.12.13) Unauthenticated SQL Injection Permits Session Hijacking (CVE-2026-160954, CVSS 9.3)",
+        "timestamp": "2026-12-29 01:30 +08:00",
+        "status": "ADVISORY",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Enterprise",
+          "Software"
+        ],
+        "summary": "Alinto SOGo 2.0.0 before 5.12.13 contains an unauthenticated SQL injection in GCSSessionsFolder.m (CVE-2026-160954, CVSS 4.0: 9.3, CWE-89) permitting session hijacking.",
+        "cves": [
+          "CVE-2026-160954"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (thehackerwire.com)",
+            "url": "https://www.thehackerwire.com/cve-2026-160954-sogo-unauthenticated-sql-injection-in-gcssessionsfolder-m/"
+          }
+        ]
+      },
+      {
+        "id": "vuln-little-backup-box-cve-2026-160872",
+        "title": "Little Backup Box (<= 1.0.0) Unauthenticated Command Injection Yields Root (CVE-2026-160872, CVSS 9.3)",
+        "timestamp": "2026-12-29 01:00 +08:00",
+        "status": "ADVISORY",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Hardware",
+          "Open Source"
+        ],
+        "summary": "outdoorbits Little Backup Box through 1.0.0 contains an unauthenticated OS command injection vulnerability (CVE-2026-160872, CVSS 4.0: 9.3, CWE-78) yielding root execution.",
+        "cves": [
+          "CVE-2026-160872"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (thehackerwire.com)",
+            "url": "https://www.thehackerwire.com/cve-2026-160872-little-backup-box-unauthenticated-command-injection-yields/"
+          }
+        ]
+      },
+      {
+        "id": "vuln-pexip-infinity-cve-2026-138599",
+        "title": "Pexip Infinity (< 41.2 / 42.0) Critical Memory Corruption Vulnerability (CVE-2026-138599, CVSS 9.8)",
+        "timestamp": "2026-12-28 20:45 +08:00",
+        "status": "ADVISORY",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Enterprise",
+          "Communications"
+        ],
+        "summary": "Pexip Infinity before 41.2 (plus 42.0) is affected by a critical out-of-bounds write vulnerability (CVE-2026-138599, CVSS 3.1: 9.8, CWE-787, EPSS 0.84%) allowing remote compromise.",
+        "cves": [
+          "CVE-2026-138599"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (thehackerwire.com)",
+            "url": "https://www.thehackerwire.com/cve-2026-138599-pexip-infinity-before-41-2-plus-42-0-is-affected/"
+          }
+        ]
+      },
+      {
+        "id": "claim-gentlemen-amd-ransomware",
+        "title": "Unverified Claim: The Gentlemen Ransomware Group Lists Advanced Micro Devices (AMD)",
+        "timestamp": "2026-12-29 04:25 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Semiconductors",
+          "Technology"
+        ],
+        "summary": "The Gentlemen ransomware group added US chipmaker AMD to its extortion leak site on Dec 28 without specifying stolen data volume, data types, or proof samples. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137646181375181067"
+          }
+        ]
+      },
+      {
+        "id": "claim-coindesk-3m-newsletter",
+        "title": "Unverified Claim: Actor Offers ~3M Alleged CoinDesk Newsletter Subscriber Emails & Names for Sale",
+        "timestamp": "2026-12-29 04:07 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Media",
+          "Crypto"
+        ],
+        "summary": "A newly registered forum account advertised ~3 million email addresses and names allegedly from CoinDesk newsletter subscribers, marketed for wallet-drainer phishing without raw sample rows. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137641557863915587"
+          }
+        ]
+      },
+      {
+        "id": "claim-lending-bee-sg-15k",
+        "title": "Unverified Claim: \"Kaelen48\" Offers 15,968 Alleged Lending Bee Singapore Borrower Records (NRIC & IRAS Income)",
+        "timestamp": "2026-12-29 05:20 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Singapore"
+        ],
+        "sectors": [
+          "Financial",
+          "FinTech"
+        ],
+        "summary": "Forum seller \"Kaelen48\" offered 15,968 borrower profiles, 26,790 IRAS Notice of Assessment income records, and 23,759 loan records allegedly from licensed Singapore moneylender Lending Bee Pte Ltd. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137659895277408305"
+          }
+        ]
+      },
+      {
+        "id": "claim-zenklub-br-17k-patients",
+        "title": "Unverified Claim: Actor Offers 17,090 Alleged Zenklub Brazil Mental-Health Patient Records & 414K Sessions",
+        "timestamp": "2026-12-29 05:16 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Brazil"
+        ],
+        "sectors": [
+          "Healthcare"
+        ],
+        "summary": "A forum seller advertised 17,090 patient profiles (14,059 CPF tax numbers) and 414,783 therapy session records allegedly from Brazilian platform Zenklub. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137658946789748830"
+          }
+        ]
+      },
+      {
+        "id": "claim-ooca-th-27k-patients",
+        "title": "Unverified Claim: \"Brevik42\" Offers 27,844 Alleged Ooca Thailand Mental-Health Accounts & Medical Profiles",
+        "timestamp": "2026-12-29 05:12 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Thailand"
+        ],
+        "sectors": [
+          "Healthcare"
+        ],
+        "summary": "Actor \"Brevik42\" claimed to sell 27,844 user accounts and 24,033 medical profiles allegedly scraped or taken from Thai mental-health platform Ooca. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137657914085052816"
+          }
+        ]
+      },
+      {
+        "id": "claim-gerpro-br-4m7-legal",
+        "title": "Unverified Claim: Actor Offers Alleged 16.71 GiB GERPRO Brazil Legal Database (4.74M Parties & 18M Documents)",
+        "timestamp": "2026-12-29 03:20 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Brazil"
+        ],
+        "sectors": [
+          "Legal",
+          "Enterprise"
+        ],
+        "summary": "Seller advertised an alleged 16.71 GiB database dump of Brazilian legal platform GERPRO covering 4,739,935 party records (CPF/CNPJ), 3.94M cases, and 15,980 user accounts across 237 firms. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137629702923903255"
+          }
+        ]
+      },
+      {
+        "id": "claim-cajamarca-pe-32k-gov",
+        "title": "Unverified Claim: Actor Offers 32,045-Record Leak Allegedly From Peru Cajamarca Regional Government",
+        "timestamp": "2026-12-29 03:16 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Peru"
+        ],
+        "sectors": [
+          "Government"
+        ],
+        "summary": "Forum seller offered a 12.2 MB CSV (32,045 records, 26,776 DNI national IDs) attributed to Peru’s Gobierno Regional de Cajamarca citizen-procedure platform. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137628698140623333"
+          }
+        ]
+      },
+      {
+        "id": "claim-bayshore-ca-111k-health",
+        "title": "Unverified Claim: Actor Offers 111,808 Alleged Bayshore HealthCare (Canada) Records With SINs & System Access",
+        "timestamp": "2026-12-29 03:12 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "CRITICAL",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Canada"
+        ],
+        "sectors": [
+          "Healthcare"
+        ],
+        "summary": "Forum seller offered 111,808 records (SINs, health numbers, payroll/disability attributes) plus alleged source-system access attributed to Canadian home-care provider Bayshore HealthCare. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137627748856209510"
+          }
+        ]
+      },
+      {
+        "id": "claim-vrb-nl-128k-advisory",
+        "title": "Unverified Claim: Actor Offers 128,000+ Alleged Netherlands VRB Advisory Group SME Records",
+        "timestamp": "2026-12-29 02:12 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Netherlands",
+          "Europe"
+        ],
+        "sectors": [
+          "Financial",
+          "Professional Services"
+        ],
+        "summary": "Underground seller advertised 128,000+ contact and home-address records allegedly belonging to Dutch SME consultancy VRB Advisory Group. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137612675068965362"
+          }
+        ]
+      },
+      {
+        "id": "claim-totalenergies-fr-50k",
+        "title": "Unverified Claim: \"DBHunter\" Leaks 50,079 Alleged TotalEnergies France Records With IBANs & Social Security Numbers",
+        "timestamp": "2026-12-28 22:44 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "France",
+          "Europe"
+        ],
+        "sectors": [
+          "Energy"
+        ],
+        "summary": "Forum user \"DBHunter\" claimed a 50,079-line leak attributed to TotalEnergies listing names, DOBs, emails, IBAN/BIC, and French NIR social security numbers. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137560340426539427"
+          }
+        ]
+      },
+      {
+        "id": "claim-sfr-fr-583k-store",
+        "title": "Unverified Claim: \"DBHunter\" Claims 583,307 Customer Records Scraped From French Telecom SFR Online Store",
+        "timestamp": "2026-12-28 22:31 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "France",
+          "Europe"
+        ],
+        "sectors": [
+          "Telecom",
+          "Retail"
+        ],
+        "summary": "Forum user \"DBHunter\" claimed 583,307 customer names, emails, and mobile numbers allegedly scraped from boutique[.]sfr[.]fr. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137556935511581035"
+          }
+        ]
+      },
+      {
+        "id": "claim-indonesia-kemenag-db",
+        "title": "Unverified Claim: \"DBHunter\" Claims Database Leak From Indonesia Ministry of Religious Affairs",
+        "timestamp": "2026-12-28 22:18 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Indonesia"
+        ],
+        "sectors": [
+          "Government"
+        ],
+        "summary": "Actor \"DBHunter\" claimed a database leak from Indonesia’s Ministry of Religious Affairs (Kementerian Agama) covering beneficiary and staff data without sample proof. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137553786809745503"
+          }
+        ]
+      },
+      {
+        "id": "claim-kuwait-mew-20k-staff",
+        "title": "Unverified Claim: \"DBHunter\" Claims ~20,000-Line Employee Leak From Kuwait Ministry of Electricity & Water",
+        "timestamp": "2026-12-28 22:06 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Kuwait"
+        ],
+        "sectors": [
+          "Government",
+          "Utilities"
+        ],
+        "summary": "Actor \"DBHunter\" claimed a ~20,000-line staff spreadsheet allegedly from Kuwait’s Ministry of Electricity and Water dated August 2025. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137550657892585549"
+          }
+        ]
+      },
+      {
+        "id": "claim-kamol-hospital-th-5k",
+        "title": "Unverified Claim: Actor Offers 5,032 Media Records Allegedly Harvested From Kamol Cosmetic Hospital (Thailand)",
+        "timestamp": "2026-12-28 21:50 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Thailand"
+        ],
+        "sectors": [
+          "Healthcare"
+        ],
+        "summary": "Forum seller offered 5,032 media rows ($2,000) allegedly enumerated from Bangkok-based Kamol Cosmetic Hospital’s unauthenticated WordPress REST media endpoint. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137546728051999010"
+          }
+        ]
+      },
+      {
+        "id": "claim-brazil-sus-1m-covid",
+        "title": "Unverified Claim: \"DBHunter\" Leaks 1M-Line Alleged Brazil SUS COVID-19 Vaccination Database (2021–2023)",
+        "timestamp": "2026-12-28 21:29 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Brazil"
+        ],
+        "sectors": [
+          "Healthcare",
+          "Government"
+        ],
+        "summary": "Forum user \"DBHunter\" claimed a 1M-line leak from Brazil’s national health system (SUS) COVID-19 vaccination records (CPF, DOB, addresses, lot numbers). Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137541479790792729"
+          }
+        ]
+      },
+      {
+        "id": "claim-copasa-br-50k-water",
+        "title": "Unverified Claim: \"DBHunter\" Claims 50,000+ Records From Brazil Minas Gerais Water Utility COPASA",
+        "timestamp": "2026-12-28 21:14 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Brazil"
+        ],
+        "sectors": [
+          "Utilities"
+        ],
+        "summary": "Actor \"DBHunter\" claimed 50,000+ customer/contributor records (names, phones, CPF/CNPJ, password hashes) from Brazilian state water utility COPASA. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137537774941020168"
+          }
+        ]
+      },
+      {
+        "id": "claim-bangladesh-navy-nssd",
+        "title": "Unverified Claim: \"DBHunter\" Claims 600 MB SQL Leak From Bangladesh Navy NSSD Portal",
+        "timestamp": "2026-12-28 21:02 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Bangladesh"
+        ],
+        "sectors": [
+          "Government",
+          "Defense"
+        ],
+        "summary": "Actor \"DBHunter\" claimed a 600 MB SQL database dump from Bangladesh Navy web portal nssd[.]navy[.]mil[.]bd without publishing sample records. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137534642605445538"
+          }
+        ]
+      },
+      {
+        "id": "claim-maxpayss-in-737mb",
+        "title": "Unverified Claim: \"DBHunter\" Claims 737 MB SQL Database Leak From Indian Aadhaar Payments Platform Maxpayss",
+        "timestamp": "2026-12-28 20:40 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "India"
+        ],
+        "sectors": [
+          "Financial",
+          "FinTech"
+        ],
+        "summary": "Actor \"DBHunter\" claimed a 737 MB SQL dump from Indian Aadhaar Enabled Payment System (AEPS) platform Maxpayss showing mobile numbers, Aadhaar IDs, and transaction references. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137529242057310375"
+          }
+        ]
+      },
+      {
+        "id": "claim-visioninterim-fr-192gb",
+        "title": "Unverified Claim: Actor Sells Alleged 192 GB VisionInterim (France) Staffing Dataset With ID, Bank & Medical Files",
+        "timestamp": "2026-12-29 00:27 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "France",
+          "Europe"
+        ],
+        "sectors": [
+          "Staffing",
+          "Enterprise"
+        ],
+        "summary": "A newly created dark web forum account offered 192 GB (376,028 documents, 43,286 rows) allegedly from French staffing firm VisionInterim including SSNs, RIB/IBAN bank records, ID cards, driving licences, and medical documents. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Informer (darkwebinformer.com)",
+            "url": "https://darkwebinformer.com/vision-interim-data-breach-allegedly-exposes-192gb-of-files/"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137526103514194364"
+          }
+        ]
+      },
+      {
+        "id": "claim-black-mobile-bw-25m",
+        "title": "Unverified Claim: Actor Leaks 25.52M-Record USSD Analytics Dump Allegedly From Botswana Telecom Black Mobile",
+        "timestamp": "2026-12-28 20:14 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "CRITICAL",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Botswana",
+          "Africa"
+        ],
+        "sectors": [
+          "Telecom",
+          "FinTech"
+        ],
+        "summary": "Forum actor posted an archive claiming 25,524,688 records (customer phones, SMS logs, plaintext passwords, access tokens, insurance records) allegedly from Botswana’s Black Mobile / Black Konnect USSD platform. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137522566168187136"
+          }
+        ]
+      },
+      {
+        "id": "claim-bilis-remit-ph-8m",
+        "title": "Unverified Claim: \"DBHunter\" Offers 5 GB / 8M-Row SQL Leak Allegedly From Philippine Bilis Remit Online",
+        "timestamp": "2026-12-28 19:41 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Philippines"
+        ],
+        "sectors": [
+          "Financial",
+          "FinTech"
+        ],
+        "summary": "Actor \"DBHunter\" offered a 5 GB SQL dump (~8M rows) attributed to Philippine remittance provider Bilis Remit Online containing sender/beneficiary names, addresses, and payout partner payloads. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137514189123977462"
+          }
+        ]
+      },
+      {
+        "id": "claim-oser-ar-468k-health",
+        "title": "Unverified Claim: \"zarko\" Sells 468,428-Record Alleged Argentina Entre Ríos Public Health Fund (OSER) Dataset",
+        "timestamp": "2026-12-28 17:51 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Argentina"
+        ],
+        "sectors": [
+          "Healthcare",
+          "Government"
+        ],
+        "summary": "Actor \"zarko\" offered 468,428 records (>451,000 DNI national IDs, CUILs, home addresses) allegedly from Argentina’s Entre Ríos provincial public health fund OSER. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137486703266824645"
+          }
+        ]
+      },
+      {
+        "id": "claim-ixtapaluca-mx-305k-health",
+        "title": "Unverified Claim: \"zarko\" Sells 305,581-Record Alleged Hospital de Ixtapaluca (Mexico) Patient Database",
+        "timestamp": "2026-12-28 17:37 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Mexico"
+        ],
+        "sectors": [
+          "Healthcare"
+        ],
+        "summary": "Actor \"zarko\" advertised a 34-field, 305,581-record patient database (CURP IDs, blood types, allergies, home addresses) allegedly from Hospital de Ixtapaluca, State of Mexico. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137483069984571500"
+          }
+        ]
+      },
+      {
+        "id": "res-claroc-paperdoor-108-ai-apps",
+        "title": "AI AppSec: Claroc Research \"PaperDoor\" Study Finds 108 AI-Built Apps Exposing Israeli IDs, Passports & Fake Logins",
+        "timestamp": "2026-12-28 19:28 +08:00",
+        "status": "RESEARCH",
+        "severity": "MEDIUM",
+        "category": "Research & Policy",
+        "regions": [
+          "Israel",
+          "Global"
+        ],
+        "sectors": [
+          "Technology",
+          "AI"
+        ],
+        "summary": "Claroc Research inspected 3,410 public \"vibe-coded\" Hebrew web apps and found 108 with severe \"PaperDoor\" authorization/exposure flaws exposing national IDs, passports, and credentials.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137511071590047928"
+          }
+        ]
+      },
+      {
+        "id": "res-reuters-global-banks-cyber-priority",
+        "title": "Financial Cyber Posture: Global Banks Prioritize IT Budgets for Cyber Defenses as AI Fuels Attacks",
+        "timestamp": "2026-12-29 01:06 +08:00",
+        "status": "RESEARCH",
+        "severity": "LOW",
+        "category": "Research & Policy",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Financial",
+          "Banking"
+        ],
+        "summary": "Reuters analysis examined how global banks are redirecting technology budgets toward cyber resilience and consumer protection as AI accelerates financial-sector hacking threats.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/legal/government/global-banks-focusing-tech-resources-on-cyber-defenses-ai-fuels-hacking-threats-2026-12-28/"
+          },
+          {
+            "name": "Reuters (Consumer Impact)",
+            "url": "https://www.reuters.com/legal/government/ai-raises-cyber-risks-financial-firms-what-does-it-mean-consumers-2026-12-28/"
+          }
+        ]
+      },
+      {
+        "id": "res-ms-exchange-basic-auth-teams-ext",
+        "title": "Platform Security: Microsoft to Disable Exchange Online SMTP Basic Auth in Jan & Adds Teams Custom File-Extension Blocking",
+        "timestamp": "2026-12-28 22:46 +08:00",
+        "status": "ADVISORY",
+        "severity": "LOW",
+        "category": "Research & Policy",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Technology",
+          "Enterprise"
+        ],
+        "summary": "Microsoft reminded customers it will begin disabling SMTP basic authentication for Exchange Online by default in January and added admin controls in Microsoft Teams to block custom risky file extensions.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "BleepingComputer (@BleepinComputer)",
+            "url": "https://x.com/BleepinComputer/status/2137559754511720908"
+          },
+          {
+            "name": "The Cyber Security Hub (@TheCyberSecHub)",
+            "url": "https://x.com/TheCyberSecHub/status/2137560761644007881"
+          },
+          {
+            "name": "BleepingComputer (@BleepinComputer — Teams)",
+            "url": "https://x.com/BleepinComputer/status/2137541628042568008"
+          },
+          {
+            "name": "The Cyber Security Hub (@TheCyberSecHub — Teams)",
+            "url": "https://x.com/TheCyberSecHub/status/2137542804230594866"
+          }
+        ]
+      },
+      {
+        "id": "res-pqc-migration-guide-cc",
+        "title": "Cryptography: Post-Quantum Transition Guide Released With Audit Prompt for PQC Migration Planning",
+        "timestamp": "2026-12-28 20:54 +08:00",
+        "status": "RESEARCH",
+        "severity": "LOW",
+        "category": "Research & Policy",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Technology",
+          "Enterprise"
+        ],
+        "summary": "Cryptography Consulting LLC released a free Post-Quantum Transition Guide featuring a read-only audit prompt and companion skill to help organizations plan post-quantum cryptography migration.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Cyber Threat Intelligence (gbhackers.com)",
+            "url": "https://gbhackers.com/post-quantum-cryptography-migration-guide/"
+          },
+          {
+            "name": "Cyber Security News (cybersecuritynews.com)",
+            "url": "https://cybersecuritynews.com/post-quantum-cryptography-migration-guide/"
+          }
+        ]
+      },
       {
         "id": "hk-govcert-a26-12-57-cve-2026-126983",
         "title": "Hong Kong (GovCERT.HK A26-12-57): High Threat Alert on Microsoft Windows / SMB3 Vulnerability (CVE-2026-126983) Exploited in the Wild",
@@ -323,7 +1987,7 @@ export const DIGEST_ARCHIVES = [
       {
         "id": "fr-mistral-ai-vibe-sandbox-breach",
         "title": "France: Mistral AI Confirms November Breach of Vibe Sandboxes Exposing Customer Code, Passwords & API Keys",
-        "timestamp": "2026-12-28 13:12 +08:00",
+        "timestamp": "2026-12-29 06:01 +08:00",
         "status": "CONFIRMED",
         "severity": "HIGH",
         "category": "Confirmed Breach",
@@ -353,6 +2017,22 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Reuters",
             "url": "https://www.reuters.com/legal/government/frances-mistral-says-security-incident-hit-sandboxes-2026-12-27/"
+          },
+          {
+            "name": "Dark Web Informer (darkwebinformer.com)",
+            "url": "https://darkwebinformer.com/mistral-ai-breach-exposes-vibe-sandboxes-and-customer-secrets/"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137479526502240752"
+          },
+          {
+            "name": "BleepingComputer (@BleepinComputer)",
+            "url": "https://x.com/BleepinComputer/status/2137576358616191409"
+          },
+          {
+            "name": "The Cyber Security Hub (@TheCyberSecHub)",
+            "url": "https://x.com/TheCyberSecHub/status/2137577520124010695"
           }
         ]
       },
@@ -452,8 +2132,8 @@ export const DIGEST_ARCHIVES = [
       },
       {
         "id": "gl-blackboard-lms-offline-incident",
-        "title": "Global: Blackboard Takes Blackboard LMS SaaS Offline Globally While Investigating Security Incident",
-        "timestamp": "2026-12-28 10:19 +08:00",
+        "title": "Global: Blackboard Traces LMS Breach to SSO Configuration Issue & Begins Phased Service Restoration",
+        "timestamp": "2026-12-29 05:39 +08:00",
         "status": "CONFIRMED",
         "severity": "MEDIUM",
         "category": "Confirmed Breach",
@@ -464,12 +2144,24 @@ export const DIGEST_ARCHIVES = [
           "Education",
           "EdTech"
         ],
-        "summary": "Blackboard took its SaaS Blackboard LMS platform offline globally on Dec 26 as a precaution while investigating an active security incident; the company has not yet confirmed whether customer data was accessed.",
+        "summary": "Blackboard confirmed the Dec 26 security incident behind its worldwide Blackboard LMS outage involved unauthorized access to a limited number of customer environments via a single sign-on (SSO) configuration issue. The company rotated credentials, notified impacted institutions, mandated signed SAML responses/assertions, and began 24–36 hour service restoration.",
         "cves": [],
         "sources": [
           {
             "name": "Dark Web Intelligence (@DailyDarkWeb)",
             "url": "https://x.com/DailyDarkWeb/status/2137372863585722726"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137584196809892039"
+          },
+          {
+            "name": "BleepingComputer (@BleepinComputer)",
+            "url": "https://x.com/BleepinComputer/status/2137664376261759106"
+          },
+          {
+            "name": "The Cyber Security Hub (@TheCyberSecHub)",
+            "url": "https://x.com/TheCyberSecHub/status/2137664887820345788"
           }
         ]
       },
@@ -503,7 +2195,7 @@ export const DIGEST_ARCHIVES = [
       {
         "id": "us-coinbase-80m-exploit-ithome",
         "title": "United States: Coinbase Dec 25 Deposit-Bug Exploit Analysis Flags $80M+ Corporate Crypto Theft",
-        "timestamp": "2026-12-28 10:12 +08:00",
+        "timestamp": "2026-12-29 02:35 +08:00",
         "status": "CONFIRMED",
         "severity": "HIGH",
         "category": "Confirmed Breach",
@@ -520,13 +2212,17 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "iThome Taiwan",
             "url": "https://www.ithome.com.tw/news/181689"
+          },
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/legal/government/coinbase-says-hackers-exploited-bug-steal-corporate-cash-2026-12-26/"
           }
         ]
       },
       {
         "id": "kr-samsung-vendor-cloud-breach",
         "title": "South Korea: Hackers Breached Samsung Electronics Cloud Systems via Vendor Infiltration, Lawmaker Says",
-        "timestamp": "2026-12-28 10:05 +08:00",
+        "timestamp": "2026-12-29 04:34 +08:00",
         "status": "CONFIRMED",
         "severity": "HIGH",
         "category": "Confirmed Breach",
@@ -537,12 +2233,24 @@ export const DIGEST_ARCHIVES = [
           "Technology",
           "Manufacturing"
         ],
-        "summary": "South Korean lawmaker Kim Hyung-yun, citing the national cybersecurity agency, stated hackers infiltrated a Samsung Electronics third-party vendor to compromise Samsung’s cloud systems and leak employee personal information.",
+        "summary": "South Korean lawmaker Kim Hyung-yun disclosed hackers infiltrated a Samsung Electronics supplier source-code repository to steal an access certificate and breach Samsung semiconductor cloud systems, exposing 1,625 records (975 mobile numbers, 145 employee names, 642 office phone numbers) and downloading internal documents.",
         "cves": [],
         "sources": [
           {
             "name": "Reuters",
             "url": "https://www.reuters.com/legal/government/hackers-breached-samsung-electronics-systems-by-infiltrating-vendor-mp-says-2026-12-28/"
+          },
+          {
+            "name": "Dark Web Informer (darkwebinformer.com)",
+            "url": "https://darkwebinformer.com/samsung-employee-data-stolen-after-hackers-breach-vendor/"
+          },
+          {
+            "name": "Cyber Security News (cybersecuritynews.com)",
+            "url": "https://cybersecuritynews.com/samsung-chip-cloud-breach/"
+          },
+          {
+            "name": "Cyber Security News (@The_Cyber_News)",
+            "url": "https://x.com/The_Cyber_News/status/2137480469386326173"
           }
         ]
       },
@@ -595,7 +2303,7 @@ export const DIGEST_ARCHIVES = [
       {
         "id": "vuln-vim-modeline-cve-2026-160591",
         "title": "Vim Modeline Vulnerability (CVE-2026-160591, CVSS 8.5) Executes OS Commands on File Open Despite Strict Checks",
-        "timestamp": "2026-12-28 15:10 +08:00",
+        "timestamp": "2026-12-28 23:50 +08:00",
         "status": "ADVISORY",
         "severity": "HIGH",
         "category": "Vulnerability & Malware",
@@ -634,6 +2342,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Dark Web Intelligence (@DailyDarkWeb)",
             "url": "https://x.com/DailyDarkWeb/status/2137467222213681482"
+          },
+          {
+            "name": "HKEPC (hkepc.com)",
+            "url": "https://www.hkepc.com/27587/%E6%96%87%E5%AD%97%E7%B7%A8%E8%BC%AF%E5%99%A8_VIM_%E7%88%86%E5%87%BA%E9%AB%98%E5%8D%B1%E6%BC%8F%E6%B4%9E_%E7%AE%A1%E7%90%86%E5%93%A1%E9%96%8B%E5%95%9F%E7%89%B9%E8%A3%BD%E6%96%87%E5%AD%97%E6%AA%94%E6%A1%88___%E9%BB%91%E5%AE%A2%E5%8F%AF%E5%8F%96%E5%BE%97%E6%8E%A7%E5%88%B6%E6%AC%8A"
           }
         ]
       },
@@ -668,7 +2380,7 @@ export const DIGEST_ARCHIVES = [
       {
         "id": "vuln-cacti-nginx-phpfpm-admin-bypass",
         "title": "Unpatched Critical Cacti Flaw (GHSA-qpc4-4j9q-wc9g, CVSS 9.8) Enables Unauthenticated Admin Creation on Nginx/PHP-FPM",
-        "timestamp": "2026-12-28 14:09 +08:00",
+        "timestamp": "2026-12-29 00:47 +08:00",
         "status": "ADVISORY",
         "severity": "CRITICAL",
         "category": "Vulnerability & Malware",
@@ -693,13 +2405,17 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "The Hacker News (thehackernews.com)",
             "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137591383061889121"
           }
         ]
       },
       {
         "id": "vuln-us-gov-artex-cve-2026-142748",
         "title": "United States: ARTEX AI Attack Framework Used Against 51 Federal Agencies & Defense Suppliers (CVE-2026-142748, CISA KEV)",
-        "timestamp": "2026-12-28 13:12 +08:00",
+        "timestamp": "2026-12-29 04:46 +08:00",
         "status": "CONFIRMED",
         "severity": "CRITICAL",
         "category": "Vulnerability & Malware",
@@ -710,7 +2426,7 @@ export const DIGEST_ARCHIVES = [
           "Government",
           "Defense"
         ],
-        "summary": "SOCRadar analysis of five exposed hacker servers revealed 51 U.S. government entities and defense suppliers were targeted by the open-source AI framework ARTEX (including impersonating a USAF colonel and exploiting CISA KEV-listed .NET Framework RCE CVE-2026-142748, CVSS 9.8, EPSS 99.84%).",
+        "summary": "SOCRadar analysis of five exposed hacker servers revealed 51 U.S. government entities and defense suppliers were targeted by the open-source AI framework ARTEX (including impersonating a USAF colonel and exploiting CISA KEV-listed .NET Framework RCE CVE-2026-142748, CVSS 9.8, EPSS 99.84%). Separate Dec 28 internet-wide telemetry snapshot tracked by Daily Dark Web shows 45.0% (106,558 of 236,880 measurable IIS + classic ASP.NET builds) remain unpatched against NemesIIS (CVE-2026-142748).",
         "cves": [
           "CVE-2026-142748"
         ],
@@ -718,6 +2434,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "iThome Taiwan",
             "url": "https://www.ithome.com.tw/news/181703"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137651429447974970"
           }
         ]
       },
@@ -761,7 +2481,7 @@ export const DIGEST_ARCHIVES = [
       {
         "id": "vuln-halopsa-halo2shell-offline",
         "title": "HaloPSA Takes Hosted Cloud Offline After Public \"Halo2Shell\" Unauthenticated RCE Exploit Chain (CVSS 9.8)",
-        "timestamp": "2026-12-28 13:07 +08:00",
+        "timestamp": "2026-12-29 04:03 +08:00",
         "status": "CONFIRMED",
         "severity": "CRITICAL",
         "category": "Vulnerability & Malware",
@@ -772,7 +2492,7 @@ export const DIGEST_ARCHIVES = [
           "Technology",
           "MSP"
         ],
-        "summary": "Halo Service Solutions took its entire hosted HaloPSA cloud platform offline two hours after a working unauthenticated exploit chain (\"Halo2Shell\", CVSS 9.8, no CVE yet) targeting /api/tickets and wkhtmltoimage went public on GitHub; self-hosted MSP operators were urged to isolate servers immediately.",
+        "summary": "Halo Service Solutions took its entire hosted HaloPSA cloud platform offline two hours after a working unauthenticated exploit chain (\"Halo2Shell\", CVSS 9.8, no CVE yet) targeting /api/tickets and wkhtmltoimage went public on GitHub; self-hosted MSP operators were urged to isolate servers immediately. HaloPSA additionally urged self-hosted MSP operators to take unpatched servers offline amid active zero-day exploitation.",
         "cves": [],
         "sources": [
           {
@@ -790,6 +2510,14 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Cyber Security News (cybersecuritynews.com)",
             "url": "https://cybersecuritynews.com/halo2shell-zero-day-exploit/"
+          },
+          {
+            "name": "BleepingComputer (@BleepinComputer)",
+            "url": "https://x.com/BleepinComputer/status/2137639693185397092"
+          },
+          {
+            "name": "The Cyber Security Hub (@TheCyberSecHub)",
+            "url": "https://x.com/TheCyberSecHub/status/2137640567907787128"
           }
         ]
       },
@@ -1075,7 +2803,7 @@ export const DIGEST_ARCHIVES = [
       {
         "id": "res-google-gemini-crypto-guardrails-update",
         "title": "AI Security: Google DeepMind Updates Gemini Carbon & Neon Safeguards to Block AI-Assisted Encryption Breaking",
-        "timestamp": "2026-12-28 14:47 +08:00",
+        "timestamp": "2026-12-29 00:30 +08:00",
         "status": "ADVISORY",
         "severity": "LOW",
         "category": "Research & Policy",
@@ -1100,13 +2828,21 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "HKEJ",
             "url": "https://www.hkej.com/instantnews/international/article/4600952/%E8%B0%B7%E6%AD%8C%E5%8A%A0%E8%A3%9DGemini%E5%AE%89%E5%85%A8%E6%8E%AA%E6%96%BD+%E9%98%B2%E8%A2%AB%E7%94%A8%E6%96%BC%E7%A0%B4%E8%A7%A3%E5%AF%86%E7%A2%BC"
+          },
+          {
+            "name": "The Hacker News (thehackernews.com)",
+            "url": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html"
+          },
+          {
+            "name": "The Cyber Security Hub (@TheCyberSecHub)",
+            "url": "https://x.com/TheCyberSecHub/status/2137587011968250189"
           }
         ]
       },
       {
         "id": "res-anthropic-claude-desktop-offline-queries",
         "title": "AI Security: Anthropic Confirms Claude Desktop Offline System Queries Were Anti-Abuse Test, Now Disabled",
-        "timestamp": "2026-12-28 14:19 +08:00",
+        "timestamp": "2026-12-29 03:01 +08:00",
         "status": "ADVISORY",
         "severity": "LOW",
         "category": "Research & Policy",
@@ -1117,19 +2853,39 @@ export const DIGEST_ARCHIVES = [
           "Technology",
           "AI"
         ],
-        "summary": "Following user reports that Claude Desktop executed 153 local system queries while offline, Anthropic confirmed the behaviour was part of an anti-abuse prevention test and announced the mechanism has been shut down.",
+        "summary": "Anthropic stripped the encrypted \"umber-finch\" WebAssembly device-fingerprinting probe from Claude Desktop 20.3155.2 after researcher backlash revealed it scanned Windows hardware IDs, Defender/BitLocker status, and input activity; Anthropic said it was an anti-abuse test while DDW documented remaining telemetry across Desktop, CLI, and Android.",
         "cves": [],
         "sources": [
           {
             "name": "HKET",
             "url": "https://inews.hket.com/article/4247126/claude-desktop-umber-finch-anthropic-abuse-prevention-test"
+          },
+          {
+            "name": "Cyber Security News (@The_Cyber_News)",
+            "url": "https://x.com/The_Cyber_News/status/2137497661175714209"
+          },
+          {
+            "name": "Cyber Security News (cybersecuritynews.com)",
+            "url": "https://cybersecuritynews.com/claude-desktop-device-check/"
+          },
+          {
+            "name": "BleepingComputer (@BleepinComputer)",
+            "url": "https://x.com/BleepinComputer/status/2137570306826834363"
+          },
+          {
+            "name": "The Cyber Security Hub (@TheCyberSecHub)",
+            "url": "https://x.com/TheCyberSecHub/status/2137570891588587874"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137564820534874387"
           }
         ]
       },
       {
         "id": "res-amazon-ai-health-assistant-prompt-leak",
         "title": "AI Security: Researchers Manipulate Amazon AI Health Assistant Into Revealing Its Own Code Vulnerabilities",
-        "timestamp": "2026-12-28 13:35 +08:00",
+        "timestamp": "2026-12-28 17:42 +08:00",
         "status": "RESEARCH",
         "severity": "MEDIUM",
         "category": "Research & Policy",
@@ -1141,12 +2897,16 @@ export const DIGEST_ARCHIVES = [
           "Healthcare",
           "AI"
         ],
-        "summary": "Financial Times reported researchers tricked Amazon’s AI health assistant into enumerating internal code bugs and errors that could potentially be exploited by attackers.",
+        "summary": "Rein Security researchers bypassed safeguards in Amazon Health AI via simple English prompts claiming operator permissions, causing it to leak code descriptions and list potential exploitable flaws; Amazon has patched the issue.",
         "cves": [],
         "sources": [
           {
             "name": "The Cyber Security Hub (@TheCyberSecHub)",
             "url": "https://x.com/TheCyberSecHub/status/2137422133563433408"
+          },
+          {
+            "name": "HKET",
+            "url": "https://inews.hket.com/article/4247323/%E7%B6%B2%E7%B5%A1%E5%AE%89%E5%85%A8%EF%BD%9C%E4%BA%9E%E9%A6%AC%E9%81%9CAI%E9%86%AB%E7%99%82%E5%8A%A9%E7%90%86%E8%A2%AB%E9%A8%99%E7%B9%9E%E9%81%8E%E5%AE%89%E5%85%A8%E6%8E%AA%E6%96%BD%E3%80%80%E8%87%AA%E6%9B%9D%E6%BD%9B%E5%9C%A8%E6%BC%8F%E6%B4%9E?mtc=20023"
           }
         ]
       },
@@ -1176,7 +2936,7 @@ export const DIGEST_ARCHIVES = [
       {
         "id": "cn-scmp-ai-payment-links-ransomware",
         "title": "China: Enterprises Scramble to Disconnect Bank Payment Links Amid AI-Enabled Attacks & University Ransomware",
-        "timestamp": "2026-12-28 17:07 +08:00",
+        "timestamp": "2026-12-28 18:30 +08:00",
         "status": "CONFIRMED",
         "severity": "HIGH",
         "category": "Confirmed Breach",
@@ -1188,19 +2948,23 @@ export const DIGEST_ARCHIVES = [
           "Education",
           "Enterprise"
         ],
-        "summary": "SCMP reported (paywalled lead) that direct payment links between Chinese companies and banks have emerged as a vulnerability targeted in AI-enabled payment attacks, while ransomware has also struck universities.",
+        "summary": "SCMP and HKET reported that direct payment links between Chinese enterprises and banks have been targeted in AI-enabled payment attacks, prompting mainland banks to tighten corporate direct-link controls (dual authorization, night/large-transfer limits) while Chinese universities also faced ransomware.",
         "cves": [],
         "sources": [
           {
             "name": "SCMP",
             "url": "https://www.scmp.com/economy/policy/article/3379536/unplug-internet-chinese-firms-scramble-halt-cyberattacks-bank-payment-links?module=top_story&pgtype=section"
+          },
+          {
+            "name": "HKET",
+            "url": "https://inews.hket.com/article/4247358/"
           }
         ]
       },
       {
         "id": "gl-springer-nature-snapp-outage",
         "title": "Global: Springer Nature Shuts Down Nature, SpringerLink & SNAPP Submission Systems After Cyber Incident",
-        "timestamp": "2026-12-28 16:12 +08:00",
+        "timestamp": "2026-12-29 00:00 +08:00",
         "status": "CONFIRMED",
         "severity": "HIGH",
         "category": "Confirmed Breach",
@@ -1217,13 +2981,25 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "iThome Taiwan",
             "url": "https://www.ithome.com.tw/news/181715"
+          },
+          {
+            "name": "Dark Web Informer (darkwebinformer.com)",
+            "url": "https://darkwebinformer.com/springer-nature-takes-journal-sites-offline-after-cyberattack/"
+          },
+          {
+            "name": "BleepingComputer (@BleepinComputer)",
+            "url": "https://x.com/BleepinComputer/status/2137524953750585568"
+          },
+          {
+            "name": "The Cyber Security Hub (@TheCyberSecHub)",
+            "url": "https://x.com/TheCyberSecHub/status/2137525024773083303"
           }
         ]
       },
       {
         "id": "uk-vodafone-25k-bank-details-breach",
         "title": "United Kingdom: Vodafone UK Confirms Dec 22 Breach Affecting <25,000 Customers With Banking Details at Risk",
-        "timestamp": "2026-12-28 10:47 +08:00",
+        "timestamp": "2026-12-29 00:47 +08:00",
         "status": "CONFIRMED",
         "severity": "HIGH",
         "category": "Confirmed Breach",
@@ -1240,6 +3016,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Cyber Security News (cybersecuritynews.com)",
             "url": "https://cybersecuritynews.com/vodafone-uk-data-breach/"
+          },
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/business/media-telecom/vodafone-hit-by-cyberattack-before-christmas-times-reports-2026-12-27/"
           }
         ]
       },
@@ -1269,7 +3049,7 @@ export const DIGEST_ARCHIVES = [
       {
         "id": "vuln-mercury-max1500g-cve-2026-160603",
         "title": "Mercury MAX1500G dms Component OS Command Injection (CVE-2026-160603, CVSS 10.0) Enables Remote Takeover",
-        "timestamp": "2026-12-28 16:15 +08:00",
+        "timestamp": "2026-12-28 23:44 +08:00",
         "status": "ADVISORY",
         "severity": "CRITICAL",
         "category": "Vulnerability & Malware",
@@ -1280,7 +3060,7 @@ export const DIGEST_ARCHIVES = [
           "Networking",
           "IoT"
         ],
-        "summary": "Critical OS command injection flaw (CVE-2026-160603, CVSS 4.0: 10.0, CWE-77) in the dms component of Mercury MAX1500G networking devices enables unauthenticated remote takeover.",
+        "summary": "Critical OS command injection flaw (CVE-2026-160603, CVSS 4.0: 10.0, CWE-77) in the dms component of Mercury MAX1500G networking devices enables unauthenticated remote takeover. VulDB notes no firmware fix is available and the vendor remains unresponsive.",
         "cves": [
           "CVE-2026-160603"
         ],
@@ -1288,6 +3068,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "The Hacker Wire (thehackerwire.com)",
             "url": "https://www.thehackerwire.com/cve-2026-160603-mercury-max1500g-dms-component-os-command-injection-enables/"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2137575339349995709"
           }
         ]
       },
@@ -1373,7 +3157,7 @@ export const DIGEST_ARCHIVES = [
       {
         "id": "vuln-amcastealer-chrome-abe-bypass",
         "title": "AmcaStealer Electron Infostealer Bypasses Chrome App-Bound Encryption (ABE) to Steal Credentials & Cookies",
-        "timestamp": "2026-12-28 13:28 +08:00",
+        "timestamp": "2026-12-28 18:51 +08:00",
         "status": "ADVISORY",
         "severity": "HIGH",
         "category": "Vulnerability & Malware",
@@ -1390,13 +3174,17 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Cyber Threat Intelligence (gbhackers.com)",
             "url": "https://gbhackers.com/amcastealer-malware/"
+          },
+          {
+            "name": "Cyber Security News (cybersecuritynews.com)",
+            "url": "https://cybersecuritynews.com/new-windows-malware/"
           }
         ]
       },
       {
         "id": "vuln-hyflock-ransomware-mexico-energy",
         "title": "Mexico: HYFLOCK Ransomware Tooling Exposed on Intrusion Server Targeting Energy Regulators (CNIH & SENER)",
-        "timestamp": "2026-12-28 13:05 +08:00",
+        "timestamp": "2026-12-28 17:46 +08:00",
         "status": "CONFIRMED",
         "severity": "HIGH",
         "category": "Vulnerability & Malware",
@@ -1413,6 +3201,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Cyber Threat Intelligence (gbhackers.com)",
             "url": "https://gbhackers.com/hyflock-ransomware-2/"
+          },
+          {
+            "name": "Cyber Security News (cybersecuritynews.com)",
+            "url": "https://cybersecuritynews.com/hyflock-ransomware-targets/"
           }
         ]
       },
@@ -1730,7 +3522,7 @@ export const DIGEST_ARCHIVES = [
       {
         "id": "res-chinese-banks-2027-cyber-spend",
         "title": "China: Major State-Owned Banks Plan 2027 Cybersecurity Spending Boost & Encryption Overhaul Amid AI Hacking Fears",
-        "timestamp": "2026-12-28 16:50 +08:00",
+        "timestamp": "2026-12-28 20:00 +08:00",
         "status": "RESEARCH",
         "severity": "MEDIUM",
         "category": "Research & Policy",
@@ -1751,6 +3543,14 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "The Standard HK",
             "url": "https://www.thestandard.com.hk/innovation/article/352489/Chinese-banks-to-raise-cybersecurity-spending-in-2027-as-AI-hacking-fears-mount-sources-say"
+          },
+          {
+            "name": "Ming Pao",
+            "url": "https://finance.mingpao.com/fin/instantf/20261228/1798455646572/%e4%b8%89%e5%85%a7%e5%9c%b0%e5%9c%8b%e7%87%9f%e9%8a%80%e8%a1%8c%e6%8f%90%e5%8d%87%e7%b6%b2%e5%ae%89%e9%96%8b%e6%94%af10-%e8%87%b315"
+          },
+          {
+            "name": "Now News HK",
+            "url": "https://news.now.com/home/finance/player?newsId=674827"
           }
         ]
       },
@@ -1780,7 +3580,7 @@ export const DIGEST_ARCHIVES = [
       {
         "id": "res-wordfence-q3-2026-wp-flaws",
         "title": "Wordfence Q3 2026 Report Catalogs 3,739 WordPress Flaws (+80.4%), Including 401 High-Threat Vulnerabilities",
-        "timestamp": "2026-12-28 15:13 +08:00",
+        "timestamp": "2026-12-28 20:07 +08:00",
         "status": "RESEARCH",
         "severity": "MEDIUM",
         "category": "Research & Policy",
@@ -1791,12 +3591,16 @@ export const DIGEST_ARCHIVES = [
           "Web Infrastructure",
           "Technology"
         ],
-        "summary": "Wordfence’s Q3 2026 Threat Intelligence Report recorded 3,739 newly disclosed WordPress ecosystem vulnerabilities (up 80.4% QoQ), with high-threat flaws surging 120.3% to 401.",
+        "summary": "Wordfence’s Q3 2026 Threat Intelligence Report recorded 3,739 newly disclosed WordPress ecosystem vulnerabilities (up 80.4% QoQ), with high-threat flaws surging 120.3% to 401. Cyber Security News added that Wordfence blocked or logged 15 billion WordPress attack requests in Q3 2026 (+44.3% QoQ) and found malware on ~606,000 infected sites.",
         "cves": [],
         "sources": [
           {
             "name": "Cyber Threat Intelligence (gbhackers.com)",
             "url": "https://gbhackers.com/wordpress-vulnerability-landscape/"
+          },
+          {
+            "name": "Cyber Security News (cybersecuritynews.com)",
+            "url": "https://cybersecuritynews.com/hackers-target-wordpress-websites/"
           }
         ]
       },
@@ -1849,10 +3653,64 @@ export const DIGEST_ARCHIVES = [
     ],
     "cves": [
       {
+        "cve": "CVE-2026-139968",
+        "cnvd": null,
+        "product": "Six Apart Movable Type (>= 5.1, incl. EOL)",
+        "flaw": "Listing Framework Perl code injection enabling unauthenticated RCE",
+        "cvss": 9.8,
+        "cvssVersion": "CVSS 3.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-94",
+        "epss": 2.23,
+        "epssPercentile": 83.8,
+        "inKev": true,
+        "kevDue": "2026-12-31",
+        "ransomware": "Unknown",
+        "exploitStatus": "CISA KEV (Added Dec 28 / Actively Exploited)",
+        "isZeroDay": true,
+        "action": "Upgrade to 9.3.3 / 9.0.13 / 8.8.9 before Dec 31 KEV due date."
+      },
+      {
+        "cve": "CVE-2026-152654",
+        "cnvd": null,
+        "product": "SonicWall SMA 1000 Series (12.4.x)",
+        "flaw": "Management console REST API authentication bypass",
+        "cvss": 9.8,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-288",
+        "epss": 1.99,
+        "epssPercentile": 81.9,
+        "inKev": true,
+        "kevDue": "2026-12-31",
+        "ransomware": "Unknown",
+        "exploitStatus": "CISA KEV (Added Dec 28 / Actively Exploited)",
+        "isZeroDay": true,
+        "action": "Apply SonicWall SMA1000 hotfix immediately before Dec 31 KEV due date."
+      },
+      {
+        "cve": "CVE-2026-155261",
+        "cnvd": null,
+        "product": "Rocket Software RTE Web (< 10.3.1.5)",
+        "flaw": "Missing authentication allowing unauthenticated WebSocket TCP proxy into internal networks",
+        "cvss": 7.2,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "HIGH",
+        "cwe": "CWE-306",
+        "epss": 0.58,
+        "epssPercentile": 49.3,
+        "inKev": true,
+        "kevDue": "2026-12-31",
+        "ransomware": "Unknown",
+        "exploitStatus": "CISA KEV (Added Dec 28 / Actively Exploited)",
+        "isZeroDay": true,
+        "action": "Upgrade RTE Web & WDM to 10.3.1.5 before Dec 31 and rotate mainframe credentials."
+      },
+      {
         "cve": "CVE-2026-142748",
         "cnvd": null,
-        "product": "Microsoft .NET Framework (Abused by ARTEX)",
-        "flaw": "Code injection allowing unauthorized remote execution over a network",
+        "product": "Microsoft .NET Framework (NemesIIS / ARTEX)",
+        "flaw": "Code injection allowing unauthenticated RCE on IIS + classic ASP.NET (45% builds still unpatched)",
         "cvss": 9.8,
         "cvssVersion": "CVSS 3.1",
         "severity": "CRITICAL",
@@ -1863,7 +3721,8 @@ export const DIGEST_ARCHIVES = [
         "kevDue": "2026-12-12",
         "ransomware": "Known",
         "exploitStatus": "CISA KEV (EPSS 99.84% / Known Ransomware)",
-        "action": "Apply MSRC mitigations & BOD 26-04 triage immediately."
+        "isZeroDay": true,
+        "action": "Apply MSRC update, reboot IIS hosts, rotate machine keys & check w3wp.exe."
       },
       {
         "cve": "CVE-2026-13403",
@@ -1879,7 +3738,8 @@ export const DIGEST_ARCHIVES = [
         "inKev": false,
         "kevDue": null,
         "ransomware": "Unknown",
-        "exploitStatus": "Actively Exploited (EU KEV)",
+        "exploitStatus": "Actively Exploited Zero-Day (EU KEV)",
+        "isZeroDay": true,
         "action": "Disconnect HX-DMZ appliances and apply Trellix zero-day patches."
       },
       {
@@ -1892,11 +3752,12 @@ export const DIGEST_ARCHIVES = [
         "severity": "CRITICAL",
         "cwe": "CWE-288",
         "epss": 0.8,
-        "epssPercentile": 58.3,
+        "epssPercentile": 58.4,
         "inKev": false,
         "kevDue": null,
         "ransomware": "Unknown",
-        "exploitStatus": "Actively Exploited (EU KEV)",
+        "exploitStatus": "Actively Exploited Zero-Day (EU KEV)",
+        "isZeroDay": true,
         "action": "Disconnect HX-DMZ appliances and apply Trellix zero-day patches."
       },
       {
@@ -1913,8 +3774,135 @@ export const DIGEST_ARCHIVES = [
         "inKev": false,
         "kevDue": null,
         "ransomware": "Unknown",
-        "exploitStatus": "Actively Exploited (EU KEV)",
+        "exploitStatus": "Actively Exploited Zero-Day (EU KEV)",
+        "isZeroDay": true,
         "action": "Disconnect HX-DMZ appliances and apply Trellix zero-day patches."
+      },
+      {
+        "cve": "CVE-2026-126983",
+        "cnvd": null,
+        "product": "Windows 11 (23H2–26H2) / Server 2022–2025 / Samba SMB3",
+        "flaw": "GovCERT A26-12-57 (MSRC ADV260003) & Samba SMB3 AES-128-GMAC nonce reuse flaw",
+        "cvss": 7.4,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "HIGH",
+        "cwe": "CWE-323",
+        "epss": 1.24,
+        "epssPercentile": 71,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Exploited in Wild + PoC (GovCERT)",
+        "isZeroDay": true,
+        "action": "Apply Windows Update / ADV260003 and Samba security patches immediately."
+      },
+      {
+        "cve": "CVE-2026-160603",
+        "cnvd": null,
+        "product": "Mercury MAX1500G (dms component)",
+        "flaw": "OS command injection enabling unauthenticated remote takeover (no vendor fix)",
+        "cvss": 10,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-78",
+        "epss": 2.82,
+        "epssPercentile": 87.4,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Unpatched Zero-Day (Vendor Unresponsive)",
+        "isZeroDay": true,
+        "action": "Isolate /bin/dms management interface from untrusted networks immediately."
+      },
+      {
+        "cve": "CVE-2026-160651",
+        "cnvd": null,
+        "product": "tg123/sshpiper (< 1.6.4)",
+        "flaw": "Kubernetes SSH proxy authentication bypass",
+        "cvss": 10,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-287",
+        "epss": 1.3,
+        "epssPercentile": 72.1,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Patched (v1.6.4)",
+        "isZeroDay": false,
+        "action": "Upgrade sshpiper to >= 1.6.4 and audit SSH proxy logs."
+      },
+      {
+        "cve": "CVE-2026-160317",
+        "cnvd": null,
+        "product": "Tektronix Series DPO (SFP Daemon)",
+        "flaw": "OS command injection in SFP daemon enabling remote instrument takeover",
+        "cvss": 10,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-78",
+        "epss": 2.72,
+        "epssPercentile": 86.9,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Advisory / Remote Takeover",
+        "isZeroDay": false,
+        "action": "Isolate lab instruments from untrusted networks and patch firmware."
+      },
+      {
+        "cve": "CVE-2026-160913",
+        "cnvd": null,
+        "product": "ikus-soft rdiffweb",
+        "flaw": "Improper link following before file access enabling host takeover",
+        "cvss": 9.9,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-59",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Critical Advisory (CVSS 9.9)",
+        "isZeroDay": false,
+        "action": "Update rdiffweb and restrict web interface exposure."
+      },
+      {
+        "cve": "CVE-2026-161178",
+        "cnvd": null,
+        "product": "Arkeep (0.6.0)",
+        "flaw": "Self-hosted backup manager OS command injection",
+        "cvss": 9.9,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-78",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Critical Advisory (CVSS 9.9)",
+        "isZeroDay": false,
+        "action": "Upgrade arkeep beyond 0.6.0 and restrict management access."
+      },
+      {
+        "cve": "CVE-2026-161180",
+        "cnvd": null,
+        "product": "Borg Backup Server",
+        "flaw": "Argument/plan injection privilege escalation enabling root RCE",
+        "cvss": 9.9,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-88",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Critical Advisory (CVSS 9.9)",
+        "isZeroDay": false,
+        "action": "Upgrade Borg Backup Server and restrict backup-plan privileges."
       },
       {
         "cve": "CVE-2026-155101",
@@ -1931,7 +3919,44 @@ export const DIGEST_ARCHIVES = [
         "kevDue": null,
         "ransomware": "Unknown",
         "exploitStatus": "High EPSS (8.83% / P95.5)",
+        "isZeroDay": false,
         "action": "Patch Ops Manager immediately and restrict self-registration."
+      },
+      {
+        "cve": "CVE-2026-138599",
+        "cnvd": null,
+        "product": "Pexip Infinity (< 41.2 / 42.0)",
+        "flaw": "Out-of-bounds write enabling remote compromise",
+        "cvss": 9.8,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-787",
+        "epss": 0.84,
+        "epssPercentile": 59.8,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Patched (41.2 / 42.1+)",
+        "isZeroDay": false,
+        "action": "Upgrade Pexip Infinity to >= 41.2 or patched 42.x release."
+      },
+      {
+        "cve": "CVE-2026-160690",
+        "cnvd": null,
+        "product": "Geode Server (0.36.0 < 0.61.2)",
+        "flaw": "Cross-application OAuth token confusion enabling account takeover",
+        "cvss": 9.6,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-346",
+        "epss": 0.36,
+        "epssPercentile": 30.6,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Patched (v0.61.2)",
+        "isZeroDay": false,
+        "action": "Upgrade geode-sdk/server to >= 0.61.2 and rotate active OAuth tokens."
       },
       {
         "cve": "CVE-2026-159120",
@@ -1948,109 +3973,116 @@ export const DIGEST_ARCHIVES = [
         "kevDue": null,
         "ransomware": "Unknown",
         "exploitStatus": "Patched",
+        "isZeroDay": false,
         "action": "Patch Ops Manager and audit accounts lacking local passwords."
       },
       {
-        "cve": "CVE-2026-149118",
+        "cve": "CVE-2026-154146",
         "cnvd": null,
-        "product": "Apache ActiveMQ Classic (WS/WSS)",
-        "flaw": "Unrestricted transport-factory selection during WebSocket subprotocol negotiation (RCE)",
-        "cvss": null,
-        "cvssVersion": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "cwe": "CWE-470",
-        "epss": null,
-        "epssPercentile": null,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Advisory / Unauth RCE",
-        "action": "Upgrade ActiveMQ Classic and verify broker transport-factory configs."
-      },
-      {
-        "cve": "CVE-2026-160591",
-        "cnvd": null,
-        "product": "Vim (< 9.2.1608)",
-        "flaw": "Terminal key-code injection via modeline/sandbox executing OS commands on file open",
-        "cvss": 8.5,
-        "cvssVersion": "CVSS 4.0",
-        "severity": "HIGH",
-        "cwe": "CWE-78",
-        "epss": null,
-        "epssPercentile": null,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Patched (v9.2.1608)",
-        "action": "Upgrade Vim to >= 9.2.1608 across developer and admin hosts."
-      },
-      {
-        "cve": "CVE-2026-126983",
-        "cnvd": null,
-        "product": "Windows 11 (23H2–26H2) / Server 2022–2025 / Samba SMB3",
-        "flaw": "GovCERT A26-12-57 (MSRC ADV260003) & NVD SMB3 AES-128-GMAC nonce reuse flaw",
-        "cvss": 7.4,
-        "cvssVersion": "CVSS 3.1",
-        "severity": "HIGH",
-        "cwe": "CWE-323",
-        "epss": 1.24,
-        "epssPercentile": 71,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Exploited in Wild + PoC (GovCERT)",
-        "action": "Apply Windows Update / ADV260003 and Samba security patches immediately."
-      },
-      {
-        "cve": "CVE-2026-160603",
-        "cnvd": null,
-        "product": "Mercury MAX1500G (dms component)",
-        "flaw": "OS command injection enabling unauthenticated remote device takeover",
-        "cvss": 10,
-        "cvssVersion": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "cwe": "CWE-77",
-        "epss": null,
-        "epssPercentile": null,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Advisory / Unauth RCE",
-        "action": "Restrict management access & apply Mercury firmware updates."
-      },
-      {
-        "cve": "CVE-2026-160317",
-        "cnvd": null,
-        "product": "Tektronix Series DPO (SFP Daemon)",
-        "flaw": "OS command injection in SFP daemon enabling remote instrument takeover",
-        "cvss": 10,
-        "cvssVersion": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "cwe": "CWE-77",
-        "epss": null,
-        "epssPercentile": null,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Advisory / Remote Takeover",
-        "action": "Isolate lab instruments from untrusted networks and patch firmware."
-      },
-      {
-        "cve": "CVE-2026-160690",
-        "cnvd": null,
-        "product": "Geode Server (0.36.0 < 0.61.2)",
-        "flaw": "Cross-application OAuth token confusion enabling account takeover",
+        "product": "HestiaCP (<= 1.10.5)",
+        "flaw": "OS command injection in custom document root enabling root execution by panel user",
         "cvss": 9.4,
         "cvssVersion": "CVSS 4.0",
         "severity": "CRITICAL",
-        "cwe": "CWE-346",
+        "cwe": "CWE-78",
+        "epss": 3.48,
+        "epssPercentile": 89.8,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public PoC (EPSS 3.48%)",
+        "isZeroDay": false,
+        "action": "Upgrade HestiaCP to >= 1.10.6 (latest 1.10.11) immediately."
+      },
+      {
+        "cve": "CVE-2026-154143",
+        "cnvd": null,
+        "product": "HestiaCP (<= 1.10.5)",
+        "flaw": "OS command injection in Web Domain Proxy extensions enabling root execution",
+        "cvss": 9.4,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-78",
+        "epss": 3.55,
+        "epssPercentile": 90,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public PoC (EPSS 3.55%)",
+        "isZeroDay": false,
+        "action": "Upgrade HestiaCP to >= 1.10.6 (latest 1.10.11) immediately."
+      },
+      {
+        "cve": "CVE-2026-149663",
+        "cnvd": null,
+        "product": "Wing FTP Server (< 8.2.7)",
+        "flaw": "Lua session-file code injection letting low-privilege accounts run commands as root",
+        "cvss": 9.4,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-94",
         "epss": null,
         "epssPercentile": null,
         "inKev": false,
         "kevDue": null,
         "ransomware": "Unknown",
-        "exploitStatus": "Patched (v0.61.2)",
-        "action": "Upgrade geode-sdk/server to >= 0.61.2 and rotate active OAuth tokens."
+        "exploitStatus": "Patched (v8.2.7)",
+        "isZeroDay": false,
+        "action": "Upgrade Wing FTP Server to >= 8.2.7 and audit session folders."
+      },
+      {
+        "cve": "CVE-2026-160464",
+        "cnvd": null,
+        "product": "GL.iNet Diagnostic API",
+        "flaw": "OS command injection enabling remote router takeover",
+        "cvss": 9.4,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-78",
+        "epss": 2.32,
+        "epssPercentile": 84.5,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Advisory / RCE",
+        "isZeroDay": false,
+        "action": "Apply GL.iNet firmware update and disable WAN admin exposure."
+      },
+      {
+        "cve": "CVE-2026-160310",
+        "cnvd": null,
+        "product": "Easypanel",
+        "flaw": "Path traversal enabling arbitrary file access and host compromise",
+        "cvss": 9.4,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-22",
+        "epss": 0.91,
+        "epssPercentile": 61.9,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Advisory",
+        "isZeroDay": false,
+        "action": "Upgrade Easypanel and restrict control-panel network access."
+      },
+      {
+        "cve": "CVE-2026-160697",
+        "cnvd": null,
+        "product": "Leed RSS Reader (< 1.16.1)",
+        "flaw": "Unauthenticated plugin installation enabling RCE",
+        "cvss": 9.3,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-306",
+        "epss": 1.11,
+        "epssPercentile": 67.7,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Patched (v1.16.1)",
+        "isZeroDay": false,
+        "action": "Upgrade Leed to >= 1.16.1 immediately."
       },
       {
         "cve": "CVE-2026-160675",
@@ -2061,12 +4093,13 @@ export const DIGEST_ARCHIVES = [
         "cvssVersion": "CVSS 4.0",
         "severity": "CRITICAL",
         "cwe": "CWE-620",
-        "epss": null,
-        "epssPercentile": null,
+        "epss": 0.74,
+        "epssPercentile": 56.5,
         "inKev": false,
         "kevDue": null,
         "ransomware": "Unknown",
         "exploitStatus": "Patched (v24.5.19)",
+        "isZeroDay": false,
         "action": "Upgrade Magic to >= 24.5.19 immediately."
       },
       {
@@ -2078,99 +4111,192 @@ export const DIGEST_ARCHIVES = [
         "cvssVersion": "CVSS 4.0",
         "severity": "CRITICAL",
         "cwe": "CWE-306",
+        "epss": 1.03,
+        "epssPercentile": 65.5,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Patched (v8.1.1)",
+        "isZeroDay": false,
+        "action": "Upgrade PaperCut SMTP to >= 8.1.1 and restrict network access."
+      },
+      {
+        "cve": "CVE-2026-160954",
+        "cnvd": null,
+        "product": "Alinto SOGo (2.0.0 < 5.12.13)",
+        "flaw": "Unauthenticated SQL injection in GCSSessionsFolder.m permitting session hijacking",
+        "cvss": 9.3,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-89",
         "epss": null,
         "epssPercentile": null,
         "inKev": false,
         "kevDue": null,
         "ransomware": "Unknown",
-        "exploitStatus": "Patched (v8.1.1)",
-        "action": "Upgrade PaperCut SMTP to >= 8.1.1 and restrict network access."
+        "exploitStatus": "Patched (v5.12.13)",
+        "isZeroDay": false,
+        "action": "Upgrade SOGo to >= 5.12.13 immediately."
       },
       {
-        "cve": "CVE-2026-160464",
+        "cve": "CVE-2026-160872",
         "cnvd": null,
-        "product": "GL.iNet Diagnostic API",
-        "flaw": "OS command injection enabling remote router takeover",
-        "cvss": 8.6,
+        "product": "Little Backup Box (<= 1.0.0)",
+        "flaw": "Unauthenticated OS command injection yielding root execution",
+        "cvss": 9.3,
         "cvssVersion": "CVSS 4.0",
-        "severity": "HIGH",
-        "cwe": "CWE-77",
+        "severity": "CRITICAL",
+        "cwe": "CWE-78",
         "epss": null,
         "epssPercentile": null,
         "inKev": false,
         "kevDue": null,
         "ransomware": "Unknown",
         "exploitStatus": "Advisory / RCE",
-        "action": "Apply GL.iNet firmware update and disable WAN admin exposure."
+        "isZeroDay": false,
+        "action": "Isolate Little Backup Box instances and apply updates."
       },
       {
-        "cve": "CVE-2026-160310",
+        "cve": "CVE-2026-149118",
         "cnvd": null,
-        "product": "Easypanel",
-        "flaw": "Path traversal enabling arbitrary file access and host compromise",
-        "cvss": 8.6,
-        "cvssVersion": "CVSS 4.0",
-        "severity": "HIGH",
-        "cwe": "CWE-22",
-        "epss": null,
-        "epssPercentile": null,
+        "product": "Apache ActiveMQ Classic (WS/WSS)",
+        "flaw": "Unrestricted transport-factory selection during WebSocket subprotocol negotiation (RCE)",
+        "cvss": null,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-470",
+        "epss": 1.75,
+        "epssPercentile": 79.2,
         "inKev": false,
         "kevDue": null,
         "ransomware": "Unknown",
-        "exploitStatus": "Advisory",
-        "action": "Upgrade Easypanel and restrict control-panel network access."
+        "exploitStatus": "Patched (5.19.13 / 6.4.1)",
+        "isZeroDay": false,
+        "action": "Upgrade ActiveMQ Classic to 5.19.13 or 6.4.1 and verify broker configs."
+      },
+      {
+        "cve": "CVE-2026-160591",
+        "cnvd": null,
+        "product": "Vim (< 9.2.1608)",
+        "flaw": "Terminal key-code injection via modeline/sandbox executing OS commands on file open",
+        "cvss": 8.5,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "HIGH",
+        "cwe": "CWE-78",
+        "epss": 0.82,
+        "epssPercentile": 59.2,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Patched (v9.2.1608)",
+        "isZeroDay": false,
+        "action": "Upgrade Vim to >= 9.2.1608 across developer and admin hosts."
+      },
+      {
+        "cve": "CVE-2026-114015",
+        "cnvd": null,
+        "product": "Apple iOS/iPadOS/macOS/HomePod (BoringSSL)",
+        "flaw": "TLS certificate validation bypass enabling MitM interception & AirDrop zero-click",
+        "cvss": 8.1,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "HIGH",
+        "cwe": "CWE-295",
+        "epss": 1.53,
+        "epssPercentile": 76.2,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Patched (iOS 27.3.1 / macOS)",
+        "isZeroDay": false,
+        "action": "Update Apple devices to iOS/iPadOS 27.3.1 and latest macOS immediately."
+      },
+      {
+        "cve": "CVE-2026-112445",
+        "cnvd": null,
+        "product": "Apple macOS (uscwoap)",
+        "flaw": "Console root privilege escalation (public \"Apple Altitude Zero\" PoC)",
+        "cvss": 7.8,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "HIGH",
+        "cwe": "CWE-269",
+        "epss": 0.26,
+        "epssPercentile": 18.8,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Patched + Public PoC",
+        "isZeroDay": false,
+        "action": "Update macOS to Golden Gate 27.2+ / Tahoe 26.7.4+ / Sequoia 15.8.4+."
+      },
+      {
+        "cve": "CVE-2026-113917",
+        "cnvd": null,
+        "product": "Apple macOS (MetricMeasurement)",
+        "flaw": "Sandbox escape to root privilege escalation (public PoC)",
+        "cvss": 7.8,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "HIGH",
+        "cwe": "CWE-863",
+        "epss": 0.17,
+        "epssPercentile": 5.5,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Patched + Public PoC",
+        "isZeroDay": false,
+        "action": "Update macOS to Golden Gate 27.3+ / Tahoe 26.7.4+ / Sequoia 15.8.4+."
       }
     ],
     "sourceStats": [
       {
         "name": "Dark Web Intelligence (@DailyDarkWeb)",
         "group": "X.com (13)",
-        "raw": 22,
-        "excl": 1,
-        "merged": 2,
-        "unique": 19,
-        "exclusive": 18,
-        "status": "OK (Fallback X.com; 1 Gated Excl.)"
+        "raw": 67,
+        "excl": 3,
+        "merged": 9,
+        "unique": 55,
+        "exclusive": 52,
+        "status": "OK (Fallback X.com; 2 Summary/Quote Excl.)"
       },
       {
         "name": "Dark Web Informer (@DarkWebInformer)",
         "group": "X.com (13)",
-        "raw": 0,
-        "excl": 0,
-        "merged": 0,
-        "unique": 0,
-        "exclusive": 0,
-        "status": "OK (0 New in Window)"
+        "raw": 15,
+        "excl": 9,
+        "merged": 5,
+        "unique": 6,
+        "exclusive": 1,
+        "status": "OK (HTTP/RSS; 9 Prior-Window Excl.)"
       },
       {
         "name": "Cyber Security News (@The_Cyber_News)",
         "group": "X.com (13)",
-        "raw": 5,
+        "raw": 16,
         "excl": 0,
-        "merged": 3,
-        "unique": 5,
-        "exclusive": 1,
+        "merged": 13,
+        "unique": 15,
+        "exclusive": 2,
         "status": "OK (Fallback X.com + Web)"
       },
       {
         "name": "The Hacker News (@TheHackersNews)",
         "group": "X.com (13)",
-        "raw": 5,
-        "excl": 0,
-        "merged": 4,
-        "unique": 5,
+        "raw": 55,
+        "excl": 45,
+        "merged": 5,
+        "unique": 10,
         "exclusive": 0,
-        "status": "OK (HTTP/RSS + X.com)"
+        "status": "OK (HTTP/RSS; 45 Prior/Recap Excl.)"
       },
       {
         "name": "BleepingComputer (@BleepinComputer)",
         "group": "X.com (13)",
-        "raw": 0,
-        "excl": 0,
-        "merged": 0,
-        "unique": 0,
+        "raw": 9,
+        "excl": 1,
+        "merged": 7,
+        "unique": 8,
         "exclusive": 0,
-        "status": "OK Fallback X.com (Web/RSS Blocked CF 403)"
+        "status": "OK Fallback X.com (Web/RSS CF 403; 1 Promo Excl.)"
       },
       {
         "name": "Hackmanac (@H4ckmanac)",
@@ -2185,12 +4311,12 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "Cyber Threat Intelligence (@gbhackers_news)",
         "group": "X.com (13)",
-        "raw": 10,
-        "excl": 6,
-        "merged": 1,
-        "unique": 4,
+        "raw": 20,
+        "excl": 11,
+        "merged": 5,
+        "unique": 9,
         "exclusive": 3,
-        "status": "OK (HTTP/RSS; 6 Listicles Excl.)"
+        "status": "OK (HTTP/RSS; 5 Prior-Window Excl.)"
       },
       {
         "name": "Microsoft Threat Intelligence (@MsftSecIntel)",
@@ -2205,42 +4331,42 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "HKEPC (@hkepcmedia)",
         "group": "X.com (13)",
-        "raw": 5,
-        "excl": 5,
-        "merged": 0,
-        "unique": 0,
+        "raw": 15,
+        "excl": 14,
+        "merged": 1,
+        "unique": 1,
         "exclusive": 0,
-        "status": "OK (5 Off-Topic Excl.)"
+        "status": "OK (HTTP/RSS)"
       },
       {
         "name": "The Cyber Security Hub (@TheCyberSecHub)",
         "group": "X.com (13)",
-        "raw": 6,
-        "excl": 0,
-        "merged": 1,
-        "unique": 6,
-        "exclusive": 1,
-        "status": "OK"
+        "raw": 31,
+        "excl": 3,
+        "merged": 17,
+        "unique": 28,
+        "exclusive": 3,
+        "status": "OK (22 In-Window; 3 M&A/Recap/Link Excl.)"
       },
       {
         "name": "The Hacker Wire (@TheHackerWire)",
         "group": "X.com (13)",
-        "raw": 7,
-        "excl": 0,
+        "raw": 17,
+        "excl": 2,
         "merged": 0,
-        "unique": 7,
-        "exclusive": 7,
-        "status": "OK (HTTP/RSS)"
+        "unique": 15,
+        "exclusive": 14,
+        "status": "OK (HTTP/RSS; 2 Prior-Window Excl.)"
       },
       {
         "name": "CISA Cyber (@CISACyber)",
         "group": "X.com (13)",
-        "raw": 0,
-        "excl": 0,
+        "raw": 30,
+        "excl": 29,
         "merged": 0,
-        "unique": 0,
+        "unique": 1,
         "exclusive": 0,
-        "status": "OK (0 New in Window)"
+        "status": "OK (HTTP/RSS; 3 KEVs Added Dec 28)"
       },
       {
         "name": "Canadian Centre for Cyber Security (@cybercentre_ca)",
@@ -2275,42 +4401,42 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "HK01",
         "group": "Hong Kong (18)",
-        "raw": 35,
-        "excl": 35,
-        "merged": 0,
-        "unique": 0,
+        "raw": 70,
+        "excl": 68,
+        "merged": 2,
+        "unique": 2,
         "exclusive": 0,
-        "status": "OK (0 New in Window)"
+        "status": "OK"
       },
       {
         "name": "HKEJ",
         "group": "Hong Kong (18)",
-        "raw": 60,
-        "excl": 58,
-        "merged": 2,
-        "unique": 2,
+        "raw": 115,
+        "excl": 112,
+        "merged": 3,
+        "unique": 3,
         "exclusive": 0,
         "status": "OK (Paywalled Columns; Leads Visible)"
       },
       {
         "name": "RTHK News",
         "group": "Hong Kong (18)",
-        "raw": 40,
-        "excl": 40,
-        "merged": 0,
-        "unique": 0,
+        "raw": 80,
+        "excl": 79,
+        "merged": 1,
+        "unique": 1,
         "exclusive": 0,
-        "status": "OK (HTTP/RSS; 0 Cyber in Window)"
+        "status": "OK (HTTP/RSS)"
       },
       {
         "name": "SCMP",
         "group": "Hong Kong (18)",
-        "raw": 40,
-        "excl": 39,
-        "merged": 0,
-        "unique": 1,
+        "raw": 75,
+        "excl": 72,
+        "merged": 1,
+        "unique": 2,
         "exclusive": 1,
-        "status": "OK (Paywalled Lead Only)"
+        "status": "OK (Paywalled Leads Only)"
       },
       {
         "name": "Unwire.hk / Unwire.pro",
@@ -2325,20 +4451,20 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "Ming Pao",
         "group": "Hong Kong (18)",
-        "raw": 216,
-        "excl": 215,
-        "merged": 0,
-        "unique": 1,
-        "exclusive": 1,
+        "raw": 445,
+        "excl": 440,
+        "merged": 3,
+        "unique": 5,
+        "exclusive": 2,
         "status": "OK (HTTP/RSS)"
       },
       {
         "name": "The Standard HK",
         "group": "Hong Kong (18)",
-        "raw": 45,
-        "excl": 42,
-        "merged": 2,
-        "unique": 3,
+        "raw": 85,
+        "excl": 80,
+        "merged": 4,
+        "unique": 5,
         "exclusive": 0,
         "status": "OK"
       },
@@ -2355,30 +4481,30 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "HKET",
         "group": "Hong Kong (18)",
-        "raw": 100,
-        "excl": 95,
-        "merged": 1,
-        "unique": 5,
-        "exclusive": 2,
-        "status": "OK (Leads Visible)"
+        "raw": 180,
+        "excl": 170,
+        "merged": 5,
+        "unique": 10,
+        "exclusive": 3,
+        "status": "OK (Paywalled Leads Visible)"
       },
       {
         "name": "Sing Tao Headline",
         "group": "Hong Kong (18)",
-        "raw": 45,
-        "excl": 44,
-        "merged": 1,
-        "unique": 1,
+        "raw": 90,
+        "excl": 87,
+        "merged": 3,
+        "unique": 3,
         "exclusive": 0,
         "status": "OK"
       },
       {
         "name": "Oriental Daily",
         "group": "Hong Kong (18)",
-        "raw": 65,
-        "excl": 63,
-        "merged": 2,
-        "unique": 2,
+        "raw": 125,
+        "excl": 121,
+        "merged": 4,
+        "unique": 4,
         "exclusive": 0,
         "status": "OK"
       },
@@ -2425,12 +4551,12 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "Now News HK",
         "group": "Hong Kong (18)",
-        "raw": 60,
-        "excl": 60,
-        "merged": 0,
-        "unique": 0,
+        "raw": 105,
+        "excl": 102,
+        "merged": 3,
+        "unique": 3,
         "exclusive": 0,
-        "status": "OK (0 New Cyber in Window)"
+        "status": "OK"
       },
       {
         "name": "ASD's ACSC",
@@ -2475,22 +4601,22 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "ABC News AU",
         "group": "Australia (17)",
-        "raw": 25,
-        "excl": 23,
+        "raw": 50,
+        "excl": 47,
         "merged": 2,
-        "unique": 2,
-        "exclusive": 0,
+        "unique": 3,
+        "exclusive": 1,
         "status": "OK (HTTP/RSS)"
       },
       {
         "name": "The Australian (/business/technology)",
         "group": "Australia (17)",
-        "raw": 20,
-        "excl": 18,
+        "raw": 40,
+        "excl": 38,
         "merged": 0,
         "unique": 2,
         "exclusive": 1,
-        "status": "OK (Paywalled Leads Only)"
+        "status": "Paywalled (Articles Hard-Gated)"
       },
       {
         "name": "The Daily Telegraph AU",
@@ -2605,12 +4731,12 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "iThome Taiwan",
         "group": "Global / Regional (6)",
-        "raw": 30,
-        "excl": 12,
-        "merged": 1,
-        "unique": 18,
+        "raw": 60,
+        "excl": 41,
+        "merged": 2,
+        "unique": 19,
         "exclusive": 17,
-        "status": "OK (HTTP/RSS; 18 In-Window)"
+        "status": "OK (HTTP/RSS)"
       },
       {
         "name": "SANS ISC",
@@ -2620,17 +4746,17 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (HTTP/RSS; INFOCON Green)"
+        "status": "OK (HTTP/RSS + Web; INFOCON Green)"
       },
       {
         "name": "Reuters",
         "group": "Global / Regional (6)",
-        "raw": 13,
-        "excl": 6,
-        "merged": 3,
-        "unique": 6,
-        "exclusive": 3,
-        "status": "OK"
+        "raw": 33,
+        "excl": 18,
+        "merged": 9,
+        "unique": 14,
+        "exclusive": 5,
+        "status": "OK (Section Feed 200; Articles 401)"
       },
       {
         "name": "Symantec Threat Intelligence",

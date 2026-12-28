@@ -41,6 +41,8 @@ CYBER_KEYWORDS_ZH = [
 
 FEEDS = [
     # Official blog/news feeds mirroring X.com news accounts
+    ("darkwebinformer", "Dark Web Informer (darkwebinformer.com; fallback @DarkWebInformer)", "x_mirror",
+     "https://darkwebinformer.com/rss/", None),
     ("dailydarkweb", "Dark Web Intelligence (dailydarkweb.net; fallback @DailyDarkWeb)", "x_mirror",
      "https://dailydarkweb.net/feed/", None),
     ("thehackernews", "The Hacker News (RSS mirror of @TheHackersNews)", "x_mirror",

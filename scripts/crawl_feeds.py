@@ -49,6 +49,10 @@ FEEDS = [
      "https://gbhackers.com/feed/", None),
     ("msftsecblog", "Microsoft Security Blog (RSS mirror of @MsftSecIntel)", "x_mirror",
      "https://www.microsoft.com/en-us/security/blog/feed/", None),
+    ("thehackerwire", "The Hacker Wire (RSS mirror of @TheHackerWire)", "x_mirror",
+     "https://thehackerwire.com/feed/", None),
+    ("cccs", "Canadian Centre for Cyber Security (Atom mirror of @cybercentre_ca)", "x_mirror",
+     "https://www.cyber.gc.ca/api/cccs/rss/v1/get?feed=alerts_advisories&lang=en", None),
 
     # Hong Kong web sources
     ("hkcert", "HKCERT", "hk",

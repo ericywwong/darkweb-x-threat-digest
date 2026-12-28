@@ -31,6 +31,17 @@ function getStatusClass(status) {
   }
 }
 
+function getSourceStatusClass(status) {
+  const s = String(status || '').toLowerCase();
+  if (s.includes('block') || s.includes('error') || s.includes('403') || s.includes('401') || s.includes('567')) {
+    return 'pill-red';
+  }
+  if (s.includes('partial') || s.includes('paywall') || s.includes('cap') || s.includes('gate') || s.includes('holiday')) {
+    return 'pill-amber';
+  }
+  return 'pill-green';
+}
+
 function isHkIncident(item) {
   return (item.regions || []).includes('Hong Kong');
 }
@@ -41,7 +52,12 @@ function isAuIncident(item) {
 
 function isTransportIncident(item) {
   return (item.sectors || []).some(
-    (s) => s.toLowerCase().includes('transport') || s === 'Rail' || s === 'Logistics' || s === 'Maritime'
+    (s) =>
+      s.toLowerCase().includes('transport') ||
+      s.toLowerCase().includes('aviation') ||
+      s === 'Rail' ||
+      s === 'Logistics' ||
+      s === 'Maritime'
   );
 }
 
@@ -360,6 +376,19 @@ export default function App() {
           </span>
         </div>
 
+        {digest.executiveTakeaways && digest.executiveTakeaways.length > 0 && (
+          <section className="takeaways-box">
+            <div className="takeaways-head">Executive Takeaways &amp; Priority Actions</div>
+            <ul className="takeaways-list">
+              {digest.executiveTakeaways.map((t, idx) => (
+                <li key={idx}>
+                  <strong>{t.label}:</strong> {t.text}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {/* Navigation Toolbar */}
         <div className="toolbar">
           <div className="nav-tabs">
@@ -478,81 +507,99 @@ export default function App() {
 
         {/* TAB 2: CVE / EPSS / KEV / CNVD */}
         {activeTab === 'cves' && (
-          <div className="table-wrap">
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th>CVE / CNVD ID</th>
-                  <th>Product &amp; Flaw</th>
-                  <th>CVSS / CWE</th>
-                  <th>EPSS (30d / %ile)</th>
-                  <th>CISA KEV &amp; Exploitation</th>
-                  <th>Recommended Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredCves.map((c) => (
-                  <tr key={c.cve} className={c.inKev ? 'row-kev' : ''}>
-                    <td className="mono" style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>
-                      <div>{c.cve}</div>
-                      {c.cnvd && (
-                        <a href={c.cnvdUrl} target="_blank" rel="noreferrer" style={{ fontSize: 11.5 }}>
-                          {c.cnvd}
-                        </a>
-                      )}
-                    </td>
-                    <td>
-                      <strong>{c.product}</strong>
-                      <div style={{ color: 'var(--text-muted)', fontSize: 12.5 }}>{c.flaw}</div>
-                    </td>
-                    <td style={{ whiteSpace: 'nowrap' }}>
-                      <strong style={{ color: c.cvss >= 9 ? '#ef4444' : c.cvss >= 7 ? '#f59e0b' : 'var(--text)' }}>
-                        {c.cvss ? `${c.cvss.toFixed(1)} ${c.severity}` : c.severity}
-                      </strong>
-                      <div style={{ fontSize: 11.5, color: 'var(--text-dim)' }}>
-                        {c.cvssVersion} &bull; {c.cwe || 'N/A'}
-                      </div>
-                    </td>
-                    <td>
-                      {c.epss !== null ? (
-                        <>
-                          <strong style={{ color: c.epss >= 50 ? '#ef4444' : 'var(--text)' }}>
-                            {c.epss.toFixed(2)}%
-                          </strong>
-                          <div style={{ fontSize: 11, color: 'var(--text-dim)' }}>
-                            {c.epssPercentile}th %ile
-                          </div>
-                          <div className="epss-bar-track">
-                            <div
-                              className={`epss-bar-fill ${c.epss >= 50 ? 'high' : ''}`}
-                              style={{ width: `${Math.max(4, Math.min(100, c.epss))}%` }}
-                            />
-                          </div>
-                        </>
-                      ) : (
-                        <span style={{ color: 'var(--text-dim)', fontSize: 12 }}>
-                          {c.cve && c.cve.startsWith('CVE-') ? 'Pending 07:00' : 'N/A (No CVE)'}
-                        </span>
-                      )}
-                    </td>
-                    <td>
-                      {c.inKev ? (
-                        <>
-                          <span className="status-pill pill-red">IN KEV</span>
-                          <div style={{ fontSize: 11.5, marginTop: 4 }}>
-                            Due: <strong>{c.kevDue}</strong> &bull; Ransomware: <strong>{c.ransomware}</strong>
-                          </div>
-                        </>
-                      ) : (
-                        <span className="status-pill pill-amber">{c.exploitStatus}</span>
-                      )}
-                    </td>
-                    <td style={{ fontSize: 12.5, color: 'var(--text-muted)' }}>{c.action}</td>
+          <>
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>CVE / CNVD ID</th>
+                    <th>Product &amp; Flaw</th>
+                    <th>CVSS / CWE</th>
+                    <th>EPSS (30d / %ile)</th>
+                    <th>CISA KEV &amp; Exploitation</th>
+                    <th>Recommended Action</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {filteredCves.map((c) => (
+                    <tr key={c.cve} className={c.inKev ? 'row-kev' : ''}>
+                      <td className="mono" style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>
+                        <div>{c.cve}</div>
+                        {c.cnvd && (
+                          <a href={c.cnvdUrl} target="_blank" rel="noreferrer" style={{ fontSize: 11.5 }}>
+                            {c.cnvd}
+                          </a>
+                        )}
+                      </td>
+                      <td>
+                        <strong>{c.product}</strong>
+                        <div style={{ color: 'var(--text-muted)', fontSize: 12.5 }}>{c.flaw}</div>
+                      </td>
+                      <td style={{ whiteSpace: 'nowrap' }}>
+                        <strong style={{ color: c.cvss >= 9 ? '#ef4444' : c.cvss >= 7 ? '#f59e0b' : 'var(--text)' }}>
+                          {c.cvss ? `${c.cvss.toFixed(1)} ${c.severity}` : c.severity}
+                        </strong>
+                        <div style={{ fontSize: 11.5, color: 'var(--text-dim)' }}>
+                          {c.cvssVersion} &bull; {c.cwe || 'N/A'}
+                        </div>
+                      </td>
+                      <td>
+                        {c.epss !== null ? (
+                          <>
+                            <strong style={{ color: c.epss >= 50 ? '#ef4444' : 'var(--text)' }}>
+                              {c.epss.toFixed(2)}%
+                            </strong>
+                            <div style={{ fontSize: 11, color: 'var(--text-dim)' }}>
+                              {c.epssPercentile}th %ile
+                            </div>
+                            <div className="epss-bar-track">
+                              <div
+                                className={`epss-bar-fill ${c.epss >= 50 ? 'high' : ''}`}
+                                style={{ width: `${Math.max(4, Math.min(100, c.epss))}%` }}
+                              />
+                            </div>
+                          </>
+                        ) : (
+                          <span style={{ color: 'var(--text-dim)', fontSize: 12 }}>
+                            {c.cve && c.cve.startsWith('CVE-') ? 'Pending 07:00' : 'N/A (No CVE)'}
+                          </span>
+                        )}
+                      </td>
+                      <td>
+                        {c.inKev ? (
+                          <>
+                            <span className="status-pill pill-red">IN KEV</span>
+                            <div style={{ fontSize: 11.5, marginTop: 4 }}>
+                              Due: <strong>{c.kevDue}</strong> &bull; Ransomware: <strong>{c.ransomware}</strong>
+                            </div>
+                          </>
+                        ) : (
+                          <span className="status-pill pill-amber">{c.exploitStatus}</span>
+                        )}
+                      </td>
+                      <td style={{ fontSize: 12.5, color: 'var(--text-muted)' }}>{c.action}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {digest.unassignedZeroDays && digest.unassignedZeroDays.length > 0 && (
+              <section className="zeroday-box">
+                <div className="zeroday-head">
+                  Active Zero-Days / Unassigned CVEs ({digest.unassignedZeroDays.length})
+                </div>
+                <ul className="takeaways-list">
+                  {digest.unassignedZeroDays.map((z, idx) => (
+                    <li key={idx}>
+                      <span className="status-pill pill-red" style={{ marginRight: 6 }}>ZERO-DAY</span>
+                      <strong>{z.name}</strong> — {z.summary}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </>
         )}
 
         {/* TAB 3: CYBER INTELLIGENCE STAT BY SOURCE */}
@@ -609,7 +656,7 @@ export default function App() {
                                 <strong>{s.unique}</strong> ({s.exclusive})
                               </td>
                               <td>
-                                <span className="status-pill pill-green">{s.status}</span>
+                                <span className={`status-pill ${getSourceStatusClass(s.status)}`}>{s.status}</span>
                               </td>
                             </tr>
                           ))}

@@ -155,7 +155,6 @@ export default function App() {
           window: `${raw.window_start_local || raw.window_start_hkt || ''} to ${raw.window_end_local || raw.window_end_hkt || ''}`,
           edition: `IMPORTED BATCH (${raw.batch_id || file.name})`,
           sansInfocon: String(raw.sans_isc_infocon || 'GREEN').toUpperCase(),
-          cybercxAuLevel: raw.cybercx_au_threat_level || 'SEVERE',
           totals: {
             raw: raw.raw_item_count || raw.total_raw_items || items.length,
             excluded: raw.excluded_noise_count || 0,
@@ -218,11 +217,6 @@ export default function App() {
               <span>
                 <strong>SANS ISC INFOCON:</strong>{' '}
                 <span className="status-pill pill-green">{digest.sansInfocon}</span>
-              </span>
-              <span>|</span>
-              <span>
-                <strong>CyberCX AU Threat Level:</strong>{' '}
-                <span className="status-pill pill-red">{digest.cybercxAuLevel}</span>
               </span>
             </div>
           </div>

@@ -61,6 +61,8 @@ FEEDS = [
      "https://www.cyber.gc.ca/api/cccs/rss/v1/get?feed=alerts_advisories&lang=en", None),
 
     # Hong Kong web sources
+    ("hkepc", "HKEPC (hkepc.com; fallback @hkepcmedia)", "hk",
+     "https://www.hkepc.com/rss", CYBER_KEYWORDS_ZH + CYBER_KEYWORDS_EN),
     ("hkcert", "HKCERT", "hk",
      "https://www.hkcert.org/getrss/security-bulletin", None),
     ("govcert", "GovCERT.HK", "hk",

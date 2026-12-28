@@ -56,7 +56,7 @@ Automates collecting recent threat intelligence and cybersecurity incidents from
 4. **The Hacker News** — `https://thehackernews.com/` (primary via RSS `https://feeds.feedburner.com/TheHackersNews`; fallback: `@TheHackersNews` `https://x.com/TheHackersNews`)
 5. **BleepingComputer** — `https://www.bleepingcomputer.com/` (primary via RSS `https://www.bleepingcomputer.com/feed/` or built-in browser; fallback: `@BleepinComputer` `https://x.com/BleepinComputer`)
 6. **Hackmanac** — `https://hackmanac.com/` (primary via built-in browser; fallback: `@H4ckmanac` `https://x.com/H4ckmanac`)
-7. **Cyber Threat Intelligence** — `@gbhackers_news` (`https://x.com/gbhackers_news`)
+7. **Cyber Threat Intelligence** — `https://gbhackers.com/` (primary via RSS `https://gbhackers.com/feed/`; fallback: `@gbhackers_news` `https://x.com/gbhackers_news`)
 8. **Microsoft Threat Intelligence** — `@MsftSecIntel` (`https://x.com/MsftSecIntel`)
 9. **HKEPC** — `@hkepcmedia` (`https://x.com/hkepcmedia`) (Hong Kong tech/cybersecurity news — filter for cybersecurity, data breaches, vulnerabilities, and major IT/system outages)
 10. **The Cyber Security Hub™** — `@TheCyberSecHub` (`https://x.com/TheCyberSecHub`)
@@ -125,7 +125,7 @@ Default collection window: **past 24 hours** from current local time (or **past 
 When running on the automated schedule:
 - **Incremental Fast-Source Collection, Merge/Deduplicate & Live Dashboard Publish (`11:00`, `15:00`, `23:00`, `03:00` — `0 3,11,15,23 * * *` — NO Email):** Collect the past **4.5 hours** across the **30 high-frequency sources** using `scripts/crawl_feeds.py` + **2 concurrent built-in browser collectors** (Collector A + Collector B), save `batch_<HHMM>.json`, **merge and deduplicate all cached batches** for the current cycle, and push the updated `<YYYY-MM-DD>-live` entry in `web/src/data/digests.js` to GitHub after verifying `npm.cmd run build`.
 - **Evening Full 54-Source Collection, Merge/Deduplicate & Live Dashboard Publish (`19:00` — `0 19 * * *` — NO Email):** Run `scripts/crawl_feeds.py` + **all 3 collectors** — Collector A (past 4.5h), Collector B (past 4.5h), and **Collector C (24 slow-moving/institutional web sources, past 12.5h)** — save `batch_1900.json`, merge & deduplicate all cached batches, and push to GitHub.
-  - **Collector A — X.com (7 primary + RSS/web-primary fallbacks, every 4h):** `@gbhackers_news`, `@MsftSecIntel`, `@hkepcmedia`, `@TheCyberSecHub`, `@TheHackerWire`, `@CISACyber`, `@cybercentre_ca` (check `@DarkWebInformer`, `@DailyDarkWeb`, `@The_Cyber_News`, `@TheHackersNews`, `@BleepinComputer`, or `@H4ckmanac` on X.com only as fallback if their primary site/RSS fails).
+  - **Collector A — X.com (6 primary + RSS/web-primary fallbacks, every 4h):** `@MsftSecIntel`, `@hkepcmedia`, `@TheCyberSecHub`, `@TheHackerWire`, `@CISACyber`, `@cybercentre_ca` (check `@DarkWebInformer`, `@DailyDarkWeb`, `@The_Cyber_News`, `@TheHackersNews`, `@BleepinComputer`, `@H4ckmanac`, or `@gbhackers_news` on X.com only as fallback if their primary site/RSS fails).
   - **Collector B — High-frequency web (17, every 4h):** HKCERT, GovCERT.HK (`/en/`), HK01, HKEJ, RTHK, SCMP, Unwire.hk, Ming Pao, ACSC, Cyber Daily, ACSM, iTnews, ABC News (`/news/justin`), iThome (`/rss`), SANS ISC (+ INFOCON), Reuters, Conflictly.
   - **Collector C — Slow-moving / institutional web (24, `19:00` & `07:00` only):** PCPD, CyberDefender, HKMA, Cybersecurity.hk, HKET, Sing Tao Headline, Oriental Daily, The Standard, HKFP, Now News, OAIC, CISC, Scamwatch, AusCERT, APRA, CyberCX, The Australian (`/business/technology`), The Daily Telegraph, AFR, SMH, InnovationAus, iTWire, Symantec Threat Intelligence, Nikkei Asia.
   - If a source fails to load or is gated by a CAPTCHA / Cloudflare check / WAF block / paywall in the built-in browser, record it as blocked in the batch JSON and continue (never bypass, and do not fall back to desktop Chrome / `chrome-devtools` MCP).
@@ -141,7 +141,7 @@ When running on the automated schedule:
 
 ### 2. Collect X.com Posts from the Past 24 Hours
 
-For each target account (`@gbhackers_news`, `@MsftSecIntel`, `@hkepcmedia`, `@TheCyberSecHub`, `@TheHackerWire`, `@CISACyber`, and `@cybercentre_ca`; plus `@DarkWebInformer` / `@DailyDarkWeb` / `@The_Cyber_News` / `@TheHackersNews` / `@BleepinComputer` / `@H4ckmanac` only as fallback if primary `https://darkwebinformer.com/`, `https://dailydarkweb.net/`, `https://cybersecuritynews.com/`, `https://thehackernews.com/`, `https://www.bleepingcomputer.com/`, or `https://hackmanac.com/` fails) not already fully covered by its official RSS/Atom mirror in `scripts/crawl_feeds.py`:
+For each target account (`@MsftSecIntel`, `@hkepcmedia`, `@TheCyberSecHub`, `@TheHackerWire`, `@CISACyber`, and `@cybercentre_ca`; plus `@DarkWebInformer` / `@DailyDarkWeb` / `@The_Cyber_News` / `@TheHackersNews` / `@BleepinComputer` / `@H4ckmanac` / `@gbhackers_news` only as fallback if primary `https://darkwebinformer.com/`, `https://dailydarkweb.net/`, `https://cybersecuritynews.com/`, `https://thehackernews.com/`, `https://www.bleepingcomputer.com/`, `https://hackmanac.com/`, or `https://gbhackers.com/` fails) not already fully covered by its official RSS/Atom mirror in `scripts/crawl_feeds.py`:
 
 1. Open the account's profile and inspect the **Posts** tab chronologically.
 2. Skip pinned posts if they are older than the 24-hour cutoff.

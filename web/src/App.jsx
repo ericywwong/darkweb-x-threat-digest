@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ShieldAlert,
   Globe,
@@ -9,7 +9,6 @@ import {
   ExternalLink,
   Sun,
   Moon,
-  Upload,
   CheckCircle2,
   AlertTriangle,
   Radio,
@@ -94,8 +93,6 @@ export default function App() {
   const [sourceGroupFilter, setSourceGroupFilter] = useState('ALL');
   const [query, setQuery] = useState('');
   const [theme, setTheme] = useState('dark');
-  const [importNotice, setImportNotice] = useState('');
-  const fileInputRef = useRef(null);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -164,80 +161,6 @@ export default function App() {
     return Array.from(groups.entries());
   }, [digest, sourceGroupFilter, query]);
 
-  function handleImportJson(e) {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const raw = JSON.parse(String(reader.result));
-        const items = (raw.items || []).map((it, idx) => ({
-          id: `imp-${idx}`,
-          title: it.title || 'Untitled item',
-          timestamp: it.timestamp_local || it.timestamp || '',
-          status: String(it.confirmation || it.status || 'CONFIRMED').toUpperCase().includes('UNVERIFIED')
-            ? 'UNVERIFIED'
-            : 'CONFIRMED',
-          severity: (it.cves && it.cves.length > 0) ? 'CRITICAL' : 'HIGH',
-          category: (it.cves && it.cves.length > 0) ? 'Vulnerability & Malware' : 'Imported Batch',
-          regions: (it.tags || it.region_sector || ['Global']),
-          sectors: (it.tags || it.region_sector || []),
-          summary: it.summary || '',
-          cves: it.cves || [],
-          sources: it.url ? [{ name: it.source || 'Source', url: it.url }] : [],
-        }));
-        const uniqueCves = Array.from(new Set(items.flatMap((i) => i.cves)));
-        const importedArchive = {
-          id: `imported-${Date.now()}`,
-          label: `Imported: ${file.name} (${items.length} items)`,
-          window: `${raw.window_start_local || raw.window_start_hkt || ''} to ${raw.window_end_local || raw.window_end_hkt || ''}`,
-          edition: `IMPORTED BATCH (${raw.batch_id || file.name})`,
-          sansInfocon: String(raw.sans_isc_infocon || 'GREEN').toUpperCase(),
-          totals: {
-            raw: raw.raw_item_count || raw.total_raw_items || items.length,
-            excluded: raw.excluded_noise_count || 0,
-            merged: 0,
-            unique: items.length,
-            hk: items.filter((i) => i.regions.some((r) => /hong kong|hk/i.test(r))).length,
-            au: items.filter((i) => i.regions.some((r) => /australia|au/i.test(r))).length,
-            transportDirect: items.filter((i) => i.sectors.some((s) => /transport|rail|aviation/i.test(s))).length,
-            transportAdjacent: 0,
-            cves: uniqueCves.length,
-            inKev: 0,
-          },
-          enrichmentSummary: `Loaded locally from ${file.name}. Run the 07:00 AM digest workflow to enrich CVEs via NVD, CISA KEV, FIRST.org EPSS, and CNVD.`,
-          incidents: items,
-          cves: uniqueCves.map((c) => ({
-            cve: c,
-            cnvd: null,
-            product: 'Imported from batch JSON',
-            flaw: 'Pending 07:00 enrichment',
-            cvss: null,
-            cvssVersion: 'Pending',
-            severity: 'HIGH',
-            cwe: 'Pending',
-            epss: null,
-            epssPercentile: null,
-            inKev: false,
-            kevDue: null,
-            ransomware: 'Unknown',
-            exploitStatus: 'Pending',
-            action: 'Queued for NVD/KEV/EPSS/CNVD enrichment.',
-          })),
-          sourceStats: [],
-        };
-        setArchives((prev) => [importedArchive, ...prev]);
-        setSelectedArchiveId(importedArchive.id);
-        setActiveTab('incidents');
-        setImportNotice(`Loaded ${items.length} items from ${file.name}`);
-      } catch (err) {
-        setImportNotice(`Could not parse JSON: ${err.message}`);
-      }
-    };
-    reader.readAsText(file);
-    e.target.value = '';
-  }
-
   return (
     <div className="app-shell" data-theme={theme}>
       {/* Top Executive Header */}
@@ -276,18 +199,6 @@ export default function App() {
                 </option>
               ))}
             </select>
-
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept=".json"
-              style={{ display: 'none' }}
-              onChange={handleImportJson}
-            />
-            <button className="btn btn-primary" onClick={() => fileInputRef.current?.click()}>
-              <Upload size={15} />
-              Import Batch JSON
-            </button>
 
             <button
               className="btn"
@@ -394,7 +305,6 @@ export default function App() {
           <CheckCircle2 size={16} color="#22c55e" />
           <span>
             <strong>Enrichment &amp; Coverage:</strong> {digest.enrichmentSummary}
-            {importNotice ? ` — ${importNotice}` : ''}
           </span>
         </div>
 

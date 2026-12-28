@@ -234,11 +234,11 @@ After deduplication, vulnerability enrichment, and filtering (and before composi
    - Full Consolidated Digest (categorized compact rows with clickable source links and verification badges)
    - **Intelligence Statistics by Source** (cleanly bordered HTML table at the end of the email covering all 54 sources with distinct `Blocked` badges vs `0`)
    - **Footer with Interactive Web Dashboard Link:** `https://cyberdigestdaily.com/`
-3. Send the email to **`<recipient-email>`** (unless the user specifies another recipient):
+3. Send the email to **`<recipient-email>`** with the configured distribution list in **`--bcc`** for the daily 07:00 AM production run (unless the user specifies another recipient or test-only delivery; keep personal email addresses in the scheduled trigger / private `recipients.json` and never commit them to the public repo per `SECURITY.md`):
    - Subject format (avoid `&`, `%`, `"` on Windows): `Daily Cyber and Dark Web Threat Digest (<Date Range>)`
-   - Command: `gmail mutate send --to "<recipient-email>" --subject "Daily Cyber and Dark Web Threat Digest (<Date Range>)" --html --body-file "<scratch_path>/digest_email.html"`
+   - Command: `gmail mutate send --to "<recipient-email>" --bcc "<bcc-recipients>" --subject "Daily Cyber and Dark Web Threat Digest (<Date Range>)" --html --body-file "<scratch_path>/digest_email.html"` (omit `--bcc` for single-recipient test runs)
    - If the command is gated by policy, request the `gmail.send({"id":"*"})` permission via `ask_custom_permission` and retry.
-   - If running in unattended mode (`AGY_UNATTENDED` is set and `mutate send` is blocked), fall back to `gmail mutate create-draft` with the same recipient, subject, and `--html --body-file`, and report the draft ID.
+   - If running in unattended mode (`AGY_UNATTENDED` is set and `mutate send` is blocked), fall back to `gmail mutate create-draft` with the same `--to`, `--bcc`, `--subject`, and `--html --body-file` flags, and report the draft ID.
 
 ### 9. Update Dashboard Data & Save to GitHub (Auto-Deploy GitHub Pages)
 

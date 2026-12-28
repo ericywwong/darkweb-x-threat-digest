@@ -19,7 +19,7 @@ import json
 import sys
 from html import escape
 
-DASHBOARD_URL = "https://ericywwong.github.io/darkweb-x-threat-digest/"
+DASHBOARD_URL = "https://cyberdigestdaily.com/"
 GMAIL_WARN_BYTES = 95 * 1024
 GMAIL_CLIP_BYTES = 100 * 1024
 

@@ -57,6 +57,8 @@ FEEDS = [
      "https://www.microsoft.com/en-us/security/blog/feed/", None),
     ("thehackerwire", "The Hacker Wire (RSS mirror of @TheHackerWire)", "x_mirror",
      "https://thehackerwire.com/feed/", None),
+    ("cisa", "CISA Cyber (cisa.gov; fallback @CISACyber)", "x_mirror",
+     "https://www.cisa.gov/cybersecurity-advisories/all.xml", None),
     ("cccs", "Canadian Centre for Cyber Security (Atom mirror of @cybercentre_ca)", "x_mirror",
      "https://www.cyber.gc.ca/api/cccs/rss/v1/get?feed=alerts_advisories&lang=en", None),
 

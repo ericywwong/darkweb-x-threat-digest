@@ -51,13 +51,29 @@ function isAuIncident(item) {
 }
 
 function isTransportIncident(item) {
-  return (item.sectors || []).some(
-    (s) =>
-      s.toLowerCase().includes('transport') ||
-      s.toLowerCase().includes('aviation') ||
-      s === 'Rail' ||
-      s === 'Logistics' ||
-      s === 'Maritime'
+  return (item.sectors || []).some((s) => {
+    const low = s.toLowerCase();
+    return (
+      low.includes('transport') ||
+      low.includes('aviation') ||
+      low.includes('rail') ||
+      low.includes('logistics') ||
+      low.includes('maritime')
+    );
+  });
+}
+
+function isZeroDayIncident(item) {
+  if (item.isZeroDay) return true;
+  return /zero-day|0-day|exploited in the wild|exploited in wild/i.test(
+    `${item.title || ''} ${item.summary || ''}`
+  );
+}
+
+function isZeroDayCve(c) {
+  if (c.isZeroDay) return true;
+  return /zero-day|0-day|exploited in wild|exploited in the wild|eu kev/i.test(
+    `${c.exploitStatus || ''} ${c.action || ''} ${c.flaw || ''}`
   );
 }
 
@@ -111,6 +127,7 @@ export default function App() {
       if (regionFilter === 'TRANSPORT' && !isTransportIncident(item)) return false;
       if (statusFilter === 'CONFIRMED' && item.status !== 'CONFIRMED') return false;
       if (statusFilter === 'UNVERIFIED' && item.status !== 'UNVERIFIED') return false;
+      if (statusFilter === 'ZERO_DAY' && !isZeroDayIncident(item)) return false;
       if (q) {
         const hay = `${item.title} ${item.summary} ${(item.regions || []).join(' ')} ${(item.sectors || []).join(' ')} ${(item.cves || []).join(' ')} ${(item.sources || []).map((s) => s.name).join(' ')}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -118,6 +135,11 @@ export default function App() {
       return true;
     });
   }, [digest, regionFilter, statusFilter, query]);
+
+  const zeroDayCves = useMemo(
+    () => (digest.cves || []).filter(isZeroDayCve),
+    [digest]
+  );
 
   const filteredCves = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -449,6 +471,7 @@ export default function App() {
                 ['ALL', 'All Statuses'],
                 ['CONFIRMED', 'Confirmed Only'],
                 ['UNVERIFIED', 'Unverified Claims'],
+                ['ZERO_DAY', 'Zero-Day Only'],
               ].map(([val, label]) => (
                 <button
                   key={val}
@@ -461,8 +484,10 @@ export default function App() {
             </div>
 
             <div className="incident-grid">
-              {filteredIncidents.map((item) => (
-                <article key={item.id} className={`incident-card ${getCardAccent(item)}`}>
+              {filteredIncidents.map((item) => {
+                const zeroDay = isZeroDayIncident(item);
+                return (
+                <article key={item.id} className={`incident-card ${getCardAccent(item)} ${zeroDay ? 'is-zeroday' : ''}`}>
                   <div className="incident-top">
                     <h3 className="incident-title">{item.title}</h3>
                     <span className="incident-time mono">{item.timestamp}</span>
@@ -470,6 +495,7 @@ export default function App() {
 
                   <div className="tag-row">
                     <span className={`status-pill ${getStatusClass(item.status)}`}>{item.status}</span>
+                    {zeroDay && <span className="status-pill pill-zeroday">ZERO-DAY</span>}
                     {item.regions.map((r) => (
                       <span key={r} className="tag">{r}</span>
                     ))}
@@ -500,7 +526,8 @@ export default function App() {
                     </div>
                   )}
                 </article>
-              ))}
+                );
+              })}
             </div>
           </>
         )}
@@ -508,6 +535,28 @@ export default function App() {
         {/* TAB 2: CVE / EPSS / KEV / CNVD */}
         {activeTab === 'cves' && (
           <>
+            {(zeroDayCves.length > 0 || (digest.unassignedZeroDays && digest.unassignedZeroDays.length > 0)) && (
+              <section className="zeroday-box" style={{ marginBottom: 16 }}>
+                <div className="zeroday-head">
+                  Highlighted Zero-Day &amp; Actively Exploited Vulnerabilities ({zeroDayCves.length + (digest.unassignedZeroDays?.length || 0)})
+                </div>
+                <ul className="takeaways-list">
+                  {zeroDayCves.map((c) => (
+                    <li key={`zd-${c.cve}`}>
+                      <span className="status-pill pill-zeroday" style={{ marginRight: 6 }}>ZERO-DAY</span>
+                      <strong className="mono">{c.cve}</strong> ({c.product} &bull; CVSS {c.cvss ? c.cvss.toFixed(1) : 'N/A'}) &mdash; {c.exploitStatus}. {c.action}
+                    </li>
+                  ))}
+                  {(digest.unassignedZeroDays || []).map((z, idx) => (
+                    <li key={`uzd-${idx}`}>
+                      <span className="status-pill pill-zeroday" style={{ marginRight: 6 }}>ZERO-DAY</span>
+                      <strong>{z.name}</strong> &mdash; {z.summary}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
             <div className="table-wrap">
               <table className="data-table">
                 <thead>
@@ -521,10 +570,17 @@ export default function App() {
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredCves.map((c) => (
-                    <tr key={c.cve} className={c.inKev ? 'row-kev' : ''}>
+                  {filteredCves.map((c) => {
+                    const zeroDay = isZeroDayCve(c);
+                    return (
+                    <tr key={c.cve} className={c.inKev ? 'row-kev' : zeroDay ? 'row-zeroday' : ''}>
                       <td className="mono" style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>
                         <div>{c.cve}</div>
+                        {zeroDay && (
+                          <div style={{ marginTop: 4 }}>
+                            <span className="status-pill pill-zeroday">ZERO-DAY</span>
+                          </div>
+                        )}
                         {c.cnvd && (
                           <a href={c.cnvdUrl} target="_blank" rel="noreferrer" style={{ fontSize: 11.5 }}>
                             {c.cnvd}
@@ -579,26 +635,11 @@ export default function App() {
                       </td>
                       <td style={{ fontSize: 12.5, color: 'var(--text-muted)' }}>{c.action}</td>
                     </tr>
-                  ))}
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
-
-            {digest.unassignedZeroDays && digest.unassignedZeroDays.length > 0 && (
-              <section className="zeroday-box">
-                <div className="zeroday-head">
-                  Active Zero-Days / Unassigned CVEs ({digest.unassignedZeroDays.length})
-                </div>
-                <ul className="takeaways-list">
-                  {digest.unassignedZeroDays.map((z, idx) => (
-                    <li key={idx}>
-                      <span className="status-pill pill-red" style={{ marginRight: 6 }}>ZERO-DAY</span>
-                      <strong>{z.name}</strong> — {z.summary}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
           </>
         )}
 

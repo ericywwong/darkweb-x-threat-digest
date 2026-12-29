@@ -35,7 +35,7 @@ description: >-
   (https://cybercx.com.au), AFR (https://www.afr.com), SMH
   (https://www.smh.com.au), InnovationAus (https://www.innovationaus.com),
   iTWire (https://itwire.com), Reuters (https://www.reuters.com), Conflictly (https://www.conflictly.app/),
-  RansomLook (https://www.ransomlook.io/recent), and Ransomware.live (https://www.ransomware.live/ & https://www.ransomware.live/map/HKG), focusing on Hong Kong, Australia,
+  RansomLook (https://www.ransomlook.io/recent), and Ransomware.live (https://www.ransomware.live/, https://www.ransomware.live/map/HKG & https://www.ransomware.live/map/AUS), focusing on Hong Kong, Australia,
   and the Transportation industry, and emails the formatted HTML digest with
   per-source statistics to <recipient-email> via Gmail. Use when the user asks
   for a daily dark web / cyber threat digest, X.com + HK/AU
@@ -112,7 +112,7 @@ Automates collecting recent threat intelligence and cybersecurity incidents from
 54. **Reuters** — `https://www.reuters.com` (Global wire service — focus on `/technology/cybersecurity` and breaking global/APAC/HK/Australia/Transportation cyberattacks, state-sponsored intrusions, major data breaches, and critical-infrastructure outages; capture visible headline/lead only if gated)
 55. **Conflictly** — `https://www.conflictly.app/` (Live OSINT & geopolitical monitoring map — filtered for cyberwarfare, state-sponsored cyberattacks, critical-infrastructure/transport disruptions, and breaking cyber incidents)
 56. **RansomLook** — `https://www.ransomlook.io/recent` (Live ransomware group leak-site tracker — collect latest victim leaks from `/recent` via `https://www.ransomlook.io/rss.xml` or `/api/recent`, flagging Hong Kong, Australia, Transportation, and major enterprise victims as unverified ransomware claims)
-57. **Ransomware.live** — `https://www.ransomware.live/` & `https://www.ransomware.live/map/HKG` (Live global ransomware victim tracker with dedicated Hong Kong victim feed — collect global victims via `https://www.ransomware.live/rss.xml` and Hong Kong victims via `https://api.ransomware.live/v2/countryvictims/HK`)
+57. **Ransomware.live** — `https://www.ransomware.live/`, `https://www.ransomware.live/map/HKG` (HK), & `https://www.ransomware.live/map/AUS` (AU) (Live global ransomware victim tracker with dedicated Hong Kong & Australia victim feeds — collect global victims via `https://www.ransomware.live/rss.xml`, HK victims via `https://api.ransomware.live/v2/countryvictims/HK`, and AU victims via `https://api.ransomware.live/v2/countryvictims/AU`)
 
 ### Vulnerability Enrichment Sources (Triggered on CVE / CVSS / KEV / EPSS / CNVD)
 - **CISA KEV Catalog** — `https://www.cisa.gov/known-exploited-vulnerabilities-catalog`

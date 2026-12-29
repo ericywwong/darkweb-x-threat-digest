@@ -2,25 +2,48 @@
 export const DIGEST_ARCHIVES = [
   {
     "id": "2026-12-30-live",
-    "label": "Dec 29, 2026 (2300 Live)",
-    "window": "2026-12-29 06:30 to 2026-12-29 23:05 (+08:00)",
-    "edition": "LIVE ROLLING EDITION (2300)",
+    "label": "Dec 29–30, 2026 (0300 Live)",
+    "window": "2026-12-29 06:30 to 2026-12-30 03:00 (+08:00)",
+    "edition": "LIVE ROLLING EDITION (0300)",
     "sansInfocon": "GREEN",
     "cybercxAuLevel": "BLOCKED (CF 403 at 19:00)",
     "totals": {
-      "raw": 871,
-      "excluded": 656,
-      "merged": 110,
-      "unique": 105,
-      "hk": 11,
+      "raw": 958,
+      "excluded": 682,
+      "merged": 147,
+      "unique": 129,
+      "hk": 12,
       "au": 10,
-      "transportDirect": 1,
+      "transportDirect": 2,
       "transportAdjacent": 0,
-      "cves": 26,
+      "cves": 38,
       "inKev": 5
     },
-    "enrichmentSummary": "2300 Live incremental fast-source hybrid collection (06:30–23:05 +08:00). 105 unique incidents (11 HK, 10 AU, 1 Transportation Direct, 0 Adjacent). 26 CVEs enriched via FIRST.org EPSS, CISA KEV (5 KEVs), and CVE.org CNA/ADP. Blocked at 23:00: BleepingComputer web (CF 403; covered via @BleepinComputer), Cyber Security News HTML frontend JS error (covered via WP-JSON API + @The_Cyber_News); CyberCX & InnovationAus remain CF 403 from 19:00 full run.",
+    "enrichmentSummary": "0300 Live incremental fast-source hybrid collection (06:30 Dec 29–03:00 Dec 30 +08:00). 129 unique incidents (12 HK, 10 AU, 2 Transportation Direct, 0 Adjacent). 38 CVEs enriched via FIRST.org EPSS, CISA KEV (5 KEVs), and CVE.org CNA/ADP. Blocked/Timeout at 03:00: BleepingComputer web (CF 403; covered via @BleepinComputer), Cyber Security News RSS (HTTP 520; covered via WP-JSON API + @The_Cyber_News), SANS ISC RSS/diary 33660 (timeout/522; INFOCON GREEN + API OK), Reuters homepage timeout (sections/articles OK); CyberCX & InnovationAus remain CF 403 from 19:00 full run.",
     "incidents": [
+      {
+        "id": "hk-admiralty-mtr-fire-alert-display-dec30",
+        "title": "Hong Kong: Admiralty MTR Station Flashes \"Station Closed\" & Fire Alert on Platform Screens While Trains Run Normally",
+        "timestamp": "2026-12-30 00:52 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Hong Kong"
+        ],
+        "sectors": [
+          "Transportation",
+          "Rail / Metro"
+        ],
+        "summary": "Platform display screens at Hong Kong's Admiralty MTR interchange flashed \"station closed\" at 23:35 HKT on Dec 29 and broadcast a fire alarm alert instructing passengers to evacuate via flashing signs, even though no alarm sounded and train services continued operating normally.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "SCMP",
+            "url": "https://www.scmp.com/news/hong-kong/transport/article/3379723/admiralty-mtr-flashes-station-closed-and-fire-alert-trains-run-normal"
+          }
+        ]
+      },
       {
         "id": "hk-stanchart-banking-restored-dec29",
         "title": "Hong Kong / Regional: Standard Chartered Restores Online & Mobile Banking; HKMA Expresses Strong Concern & Demands Report",
@@ -38,7 +61,7 @@ export const DIGEST_ARCHIVES = [
           "Financial",
           "Banking"
         ],
-        "summary": "Standard Chartered confirmed full restoration of online and mobile banking on Dec 29 after its second disruption this month across Hong Kong, Singapore, Malaysia, and Kenya (preliminary findings indicate non-cyber technical issues). HKMA stated it is \"highly concerned\" by the repeated outages and demanded a thorough investigation and prompt report. RTHK reported the interbank settlement delay prompted HKMA to inject HK$35.3B via its discount window—the largest since Sep 1998.",
+        "summary": "Standard Chartered confirmed full restoration of online and mobile banking on Dec 29 after its second disruption this month across Hong Kong, Singapore, Malaysia, and Kenya (preliminary findings indicate non-cyber technical issues). HKMA stated it is \"highly concerned\" by the repeated outages and demanded a thorough investigation and prompt report. RTHK reported the interbank settlement delay prompted HKMA to inject HK$35.3B via its discount window—the largest since Sep 1998. HKEJ daily edition (Dec 30) confirmed the Dec 28 fault delayed peer bank receivables and pushed HKMA discount window lending to a record HK$35.309B (repaid Dec 29).",
         "cves": [],
         "sources": [
           {
@@ -68,6 +91,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "RTHK News",
             "url": "https://news.rthk.hk/rthk/ch/component/k2/1883302-20261229.htm"
+          },
+          {
+            "name": "HKEJ",
+            "url": "https://www.hkej.com/dailynews/headline/article/4602589/%E6%B8%A3%E6%89%93%E6%95%85%E9%9A%9C%E5%BB%B6%E8%AA%A4%E7%B5%90%E7%AE%97+%E7%B4%AF%E5%90%8C%E6%A5%AD%E5%80%9F%E8%B2%BC%E7%8F%BE%E7%AA%97"
           }
         ]
       },
@@ -603,9 +630,621 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
+        "id": "global-growi-wiki-authz-bypass-cve-2026-158844",
+        "title": "GROWI Open-Source Wiki Authorization Bypass (CVE-2026-158844, CVSS 8.1) Lets Suspended Users Reactivate Accounts",
+        "timestamp": "2026-12-30 02:12 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Web Applications",
+          "Open Source",
+          "Enterprise"
+        ],
+        "summary": "GROWI maintainers disclosed CVE-2026-158844 (GHSA-fv4h-6phg-fmv2, CVSS 3.1 8.1 / 4.0 8.6, CWE-862) affecting versions 1.0.0 through 8.0.11. The invitation activation endpoint (POST /_api/v3/invited) failed to verify \"invited\" account state, allowing authenticated suspended or restricted users to reactivate themselves and modify account details.",
+        "cves": [
+          "CVE-2026-158844"
+        ],
+        "sources": [
+          {
+            "name": "Cyber Threat Intelligence (@gbhackers_news)",
+            "url": "https://gbhackers.com/growi-security-flaw/"
+          }
+        ]
+      },
+      {
+        "id": "cve-2026-161567-magic-hyperlambda-authz",
+        "title": "CVE-2026-161567: Polterguy Magic < 24.5.10 Hyperlambda Sandbox Authorization Bypass Enables Root Token Forgery (CVSS 9.8)",
+        "timestamp": "2026-12-30 01:45 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Developer Tools",
+          "Software"
+        ],
+        "summary": "Magic prior to 24.5.10 contains an incorrect authorization flaw (CVE-2026-161567, CVSS 3.1 9.8 / 4.0 9.3, CWE-863) in its Hyperlambda whitelist sandbox because io.file.execute and execute-file slots lack pinned grants, enabling unauthenticated attackers to execute arbitrary server Hyperlambda files and exfiltrate the JWT secret.",
+        "cves": [
+          "CVE-2026-161567"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/cve-2026-161567-magic-before-24-5-10-contains-an-incorrect-authorization/"
+          }
+        ]
+      },
+      {
+        "id": "cve-2026-82515-pulumi-mcp-server-rce",
+        "title": "CVE-2026-82515: Pulumi MCP Server Unauthenticated RCE via HTTP Transport Exposure & Schema Retrieval (CVSS 9.8)",
+        "timestamp": "2026-12-29 23:30 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cloud",
+          "AI",
+          "Developer Tools"
+        ],
+        "summary": "Pulumi MCP Server (@pulumi/mcp-server 0.1.6 to < 0.3.0) binds its HTTP transport to all interfaces and issues MCP sessions without authentication while passing caller-supplied provider values to \"pulumi package get-schema\", allowing unauthenticated remote code execution (CVE-2026-82515, CVSS 3.1 9.8, CWE-306/CWE-94).",
+        "cves": [
+          "CVE-2026-82515"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/cve-2026-82515-pulumi-mcp-server-unauthenticated-rce-via-transport-exposure/"
+          }
+        ]
+      },
+      {
+        "id": "global-qemu-vhost-net-vm-escape-cve-2026-137688",
+        "title": "QEMU vhost-net VM Escape Flaw (CVE-2026-137688, CVSS 8.2) Forces VPS Power Cycles at netcup & European Hosts",
+        "timestamp": "2026-12-30 00:07 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global",
+          "Europe",
+          "Germany"
+        ],
+        "sectors": [
+          "Cloud",
+          "Virtualization",
+          "Hosting"
+        ],
+        "summary": "German VPS provider netcup and peer European hosts ordered customers to perform full server power cycles (as guest OS reboots do not reload host QEMU processes) to remediate CVE-2026-137688 (CVSS 3.1 8.2, CWE-416), a use-after-free in QEMU vhost-net enabling guest admins to escape onto the physical hypervisor.",
+        "cves": [
+          "CVE-2026-137688"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker News (@TheHackersNews)",
+            "url": "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html"
+          }
+        ]
+      },
+      {
+        "id": "ca-cccs-hitachi-ha-monitor-cve-2026-84726",
+        "title": "CCCS Control Systems Advisory (AV26-1307): Hitachi HA Monitor Option OS Command Injection (CVE-2026-84726)",
+        "timestamp": "2026-12-30 02:52 +08:00",
+        "status": "ADVISORY",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Canada",
+          "Global"
+        ],
+        "sectors": [
+          "ICS / OT",
+          "Control Systems",
+          "Enterprise"
+        ],
+        "summary": "The Canadian Centre for Cyber Security issued control-systems advisory AV26-1307 highlighting OS command injection vulnerability CVE-2026-84726 (CVSS 3.1 7.8, CWE-78) in Hitachi HA Monitor Option prior to versions 4.2.6 and 3.2.6.",
+        "cves": [
+          "CVE-2026-84726"
+        ],
+        "sources": [
+          {
+            "name": "Canadian Centre for Cyber Security (@cybercentre_ca)",
+            "url": "https://cyber.gc.ca/en/alerts-advisories/control-systems-hitachi-security-advisory-av26-1307"
+          }
+        ]
+      },
+      {
+        "id": "ca-cccs-dell-system-update-av26-1306",
+        "title": "CCCS Advisory (AV26-1306): Dell System Update (DSA-2026-553) Vulnerabilities Affect Versions Prior to 2.3.0.2",
+        "timestamp": "2026-12-30 00:14 +08:00",
+        "status": "ADVISORY",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Canada",
+          "Global"
+        ],
+        "sectors": [
+          "Enterprise",
+          "Hardware"
+        ],
+        "summary": "The Canadian Centre for Cyber Security published advisory AV26-1306 referencing Dell Security Advisory DSA-2026-553 for Dell System Update (DSU) prior to version 2.3.0.2, urging administrators to apply vendor updates.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Canadian Centre for Cyber Security (@cybercentre_ca)",
+            "url": "https://cyber.gc.ca/en/alerts-advisories/dell-security-advisory-av26-1306"
+          }
+        ]
+      },
+      {
+        "id": "ca-cccs-ibm-cpds-av26-1304",
+        "title": "CCCS Advisory (AV26-1304): IBM Cloud Pak for Data System (<= 2.0.2.1-IF4) Cumulative Security Bulletin",
+        "timestamp": "2026-12-29 23:53 +08:00",
+        "status": "ADVISORY",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Canada",
+          "Global"
+        ],
+        "sectors": [
+          "Enterprise",
+          "Cloud"
+        ],
+        "summary": "The Canadian Centre for Cyber Security issued advisory AV26-1304 covering IBM Cloud Pak for Data System (CPDS) versions <= 2.0.2.1-IF4, pointing to IBM's cumulative security update addressing multiple bundled container and runtime vulnerabilities.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Canadian Centre for Cyber Security (@cybercentre_ca)",
+            "url": "https://cyber.gc.ca/en/alerts-advisories/ibm-security-advisory-av26-1304"
+          }
+        ]
+      },
+      {
+        "id": "sg-icann-gname-phishing-breach-notice-dec30",
+        "title": "Singapore: ICANN Issues Formal Breach Notice to Registrar Gname Over Phishing & Impersonation Failures",
+        "timestamp": "2026-12-30 01:27 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Research & Policy",
+        "regions": [
+          "Singapore",
+          "Global"
+        ],
+        "sectors": [
+          "DNS / Internet Infrastructure"
+        ],
+        "summary": "ICANN issued a formal contractual breach notice (dated Dec 23, disclosed Dec 29) to Singapore-based domain registrar Gname for failing to adequately investigate and act on phishing and domain impersonation abuse reports, setting a Jan 13, 2027 remediation deadline.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Informer (@DarkWebInformer)",
+            "url": "https://darkwebinformer.com/icann-warns-registrar-gname-over-phishing-report-failures/"
+          }
+        ]
+      },
+      {
+        "id": "us-houston-isd-admin-rdp-sale-dec30",
+        "title": "Unverified Access Sale: Houston ISD Network Access Allegedly Offered for $100,000 (168.8K Students, 27K Staff)",
+        "timestamp": "2026-12-30 02:55 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Education"
+        ],
+        "summary": "A threat actor advertised alleged local administrator RDP access to the Houston Independent School District (claiming 168,800 students and 27,000 staff, naming SIS, SAP finance, and Active Directory) for $100,000. Unverified dark web access-sale listing.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Informer (@DarkWebInformer)",
+            "url": "https://darkwebinformer.com/houston-isd-network-access-allegedly-for-sale/"
+          }
+        ]
+      },
+      {
+        "id": "ar-imsa-domain-admin-rdp-sale-dec30",
+        "title": "Unverified Access Sale: Argentine Cable Maker IMSA Domain Admin RDP Access Allegedly Listed",
+        "timestamp": "2026-12-30 01:16 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Latin America",
+          "Argentina"
+        ],
+        "sectors": [
+          "Manufacturing"
+        ],
+        "summary": "A threat actor listed alleged Domain Admin RDP access to Argentine cable manufacturer IMSA (claiming $30.8M revenue and 501–1,000 staff), targeting ransomware affiliates and invoice-fraud operators. Unverified dark web claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Informer (@DarkWebInformer)",
+            "url": "https://darkwebinformer.com/imsa-network-access-allegedly-for-sale/"
+          }
+        ]
+      },
+      {
+        "id": "mx-utcv-student-breach-claim-dec30",
+        "title": "Unverified Breach Claim: Universidad Tecnológica del Centro de Veracruz (UTCV) Allegedly Exposes 3,688 Students",
+        "timestamp": "2026-12-30 00:19 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Latin America",
+          "Mexico"
+        ],
+        "sectors": [
+          "Education"
+        ],
+        "summary": "A threat actor posted an unverified database release claim linked to Universidad Tecnológica del Centro de Veracruz (UTCV) in Mexico, alleging 3,688 student records across 46 fields including names, CURP national IDs, birthdates, and emails.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Informer (@DarkWebInformer)",
+            "url": "https://darkwebinformer.com/utcv-data-breach/"
+          }
+        ]
+      },
+      {
+        "id": "ng-ujay-fintech-breach-claim-dec29",
+        "title": "Unverified Breach Claim: Nigerian Bill-Payment Platform Ujay Allegedly Exposes 35,000 User Credentials & Plaintext PINs",
+        "timestamp": "2026-12-29 23:58 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Africa",
+          "Nigeria"
+        ],
+        "sectors": [
+          "Financial",
+          "Payments"
+        ],
+        "summary": "A threat actor advertised an alleged database from Nigerian airtime and bill-payments platform Ujay claiming 35,000 users across 50 columns, including emails, phone numbers, passwords, API keys, and readable 4-digit transaction PINs. Unverified claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Informer (@DarkWebInformer)",
+            "url": "https://darkwebinformer.com/ujay-data-breach/"
+          }
+        ]
+      },
+      {
+        "id": "rw-kenstone-qilin-dec30",
+        "title": "Unverified Ransomware Claim: Qilin Lists KENSTONE (Taiwan Manufacturing)",
+        "timestamp": "2026-12-30 02:27 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Taiwan",
+          "Asia-Pacific"
+        ],
+        "sectors": [
+          "Manufacturing"
+        ],
+        "summary": "Qilin ransomware group added Taiwanese manufacturer KENSTONE (kenstone.com.tw) to its dark web leak site. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/qilin"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/S0VOU1RPTkVAcWlsaW4"
+          }
+        ]
+      },
+      {
+        "id": "rw-quinault-indian-nation-rhysida-dec30",
+        "title": "Unverified Ransomware Claim: Rhysida Lists Quinault Indian Nation (712,897 Files / 1.25 TB incl. Tribal Gaming Agency)",
+        "timestamp": "2026-12-30 02:20 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Government",
+          "Gaming"
+        ],
+        "summary": "Rhysida ransomware group listed the Quinault Indian Nation, claiming 712,897 files (1.25 TB) including 130,688 Tribal Gaming Agency files (WSGC audits, casino incident logs, licensing, and badge databases). Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/rhysida"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/UXVpbmF1bHQgSW5kaWFuIE5hdGlvbkByaHlzaWRh"
+          }
+        ]
+      },
+      {
+        "id": "rw-plombier-in-alduin-dec30",
+        "title": "Unverified Ransomware Claim: Alduin Lists PLOMBIER.IN / ORCHID NETWORK (France Multi-Tenant Web Platform)",
+        "timestamp": "2026-12-30 01:15 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Europe",
+          "France"
+        ],
+        "sectors": [
+          "Technology",
+          "Business Services"
+        ],
+        "summary": "Alduin ransomware group listed PLOMBIER.IN (ORCHID NETWORK / equipe.art), a French multi-tenant web and lead-generation platform for local trade businesses. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/alduin"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/UExPTUJJRVIuSU5AQWxkdWlu"
+          }
+        ]
+      },
+      {
+        "id": "rw-pinewood-inc-booba-dec30",
+        "title": "Unverified Ransomware Claim: Booba Team Lists Pinewood Inc (6.5 GB Claimed)",
+        "timestamp": "2026-12-30 01:15 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Consumer Services"
+        ],
+        "summary": "Booba Team ransomware group listed Pinewood Inc (pinewoodinc.com, Consumer Services), claiming 6.5 GB of stolen data. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/booba%20team"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/UGluZXdvb2QgSW5jQEJvb2JhIFByb2plY3Q"
+          }
+        ]
+      },
+      {
+        "id": "rw-dalian-bjb-infotech-shiba-dec30",
+        "title": "Unverified Ransomware Claim: Shiba Lists Dalian BJB Infotech Co. (China Software)",
+        "timestamp": "2026-12-30 00:15 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "China",
+          "Asia-Pacific"
+        ],
+        "sectors": [
+          "Software",
+          "Professional Services"
+        ],
+        "summary": "Shiba ransomware group listed Chinese software and enterprise IT firm Dalian BJB Information Technology Co., Ltd. (dbridge.com.cn). Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/shiba"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/RGFsaWFuIEJKQiBJbmZvdGVjaCBDb0BTaGliYQ"
+          }
+        ]
+      },
+      {
+        "id": "rw-southwest-water-authority-booba-dec30",
+        "title": "Unverified Ransomware Claim: Booba Team Lists Southwest Water Authority (73 GB Claimed, Utilities)",
+        "timestamp": "2026-12-30 00:15 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Utilities",
+          "Critical Infrastructure"
+        ],
+        "summary": "Booba Team ransomware group listed US water utility Southwest Water Authority (swwater.com), claiming 73 GB of exfiltrated data. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/booba%20team"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/U291dGh3ZXN0IFdhdGVyIEF1dGhvcml0eUBCb29iYSBQcm9qZWN0"
+          }
+        ]
+      },
+      {
+        "id": "rw-galax-police-dept-booba-dec30",
+        "title": "Unverified Ransomware Claim: Booba Team Lists Galax Police Dept (24 GB Claimed, Law Enforcement)",
+        "timestamp": "2026-12-30 00:15 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Law Enforcement",
+          "Government"
+        ],
+        "summary": "Booba Team ransomware group listed the Galax Police Department (Virginia, US), claiming 24 GB of stolen files. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/booba%20team"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/R2FsYXggUG9saWNlIERlcHRAQm9vYmEgUHJvamVjdA"
+          }
+        ]
+      },
+      {
+        "id": "rw-electronic-processing-services-booba-dec30",
+        "title": "Unverified Ransomware Claim: Booba Team Lists Electronic Processing Services LLC (1 GB Claimed, Finance)",
+        "timestamp": "2026-12-30 00:15 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Financial",
+          "Payments"
+        ],
+        "summary": "Booba Team ransomware group listed US payment processor Electronic Processing Services LLC (epsagain.com), claiming 1 GB of stolen data. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/booba%20team"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/RUxFQ1RST05JQyBQUk9DRVNTSU5HIFNFUlZJQ0VTIExMQ0BCb29iYSBQcm9qZWN0"
+          }
+        ]
+      },
+      {
+        "id": "rw-greenwich-house-booba-dec30",
+        "title": "Unverified Ransomware Claim: Booba Team Lists Greenwich House (35 GB Claimed, Civic/Social Org)",
+        "timestamp": "2026-12-30 00:15 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Non-Profit",
+          "Healthcare"
+        ],
+        "summary": "Booba Team ransomware group listed New York non-profit health and social services organization Greenwich House (greenwichhouse.org), claiming 35 GB of stolen data. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/booba%20team"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/R3JlZW53aWNoIEhvdXNlQEJvb2JhIFByb2plY3Q"
+          }
+        ]
+      },
+      {
+        "id": "rw-montview-presbyterian-booba-dec30",
+        "title": "Unverified Ransomware Claim: Booba Team Lists Montview Boulevard Presbyterian Church (18 GB Claimed)",
+        "timestamp": "2026-12-30 00:15 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "LOW",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Non-Profit",
+          "Religious"
+        ],
+        "summary": "Booba Team ransomware group listed Montview Boulevard Presbyterian Church (montview.org), claiming 18 GB of stolen files. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/booba%20team"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/TW9udHZpZXcgQm91bGV2YXJkIFByZXNieXRlcmlhbiBDaHVyY2hAQm9vYmEgUHJvamVjdA"
+          }
+        ]
+      },
+      {
+        "id": "rw-thegentlemen-13-claims-dec29",
+        "title": "Unverified Ransomware Claim: Thegentlemen Posts 13 Corporate Claims (TSMC, IBM, AMD, ASE, Amkor, Vishay, ams OSRAM & Others)",
+        "timestamp": "2026-12-29 23:08 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Global",
+          "Taiwan",
+          "United States",
+          "Europe"
+        ],
+        "sectors": [
+          "Semiconductors",
+          "Technology",
+          "Manufacturing"
+        ],
+        "summary": "Thegentlemen ransomware leak site published 13 rapid-fire corporate listings (23:03–23:08 +08:00) naming TSMC, IBM, AMD, Amkor Technology, ASE Technology Holding, Siliconware Precision Industries (SPIL), Vishay, ams OSRAM, Abaco Systems, Sagrada Família, Teadit North America, AGB Ingeniería, and Apunto Reformas. Flagged as unverified / possible duplicate group claims with no independent confirmation.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/VFNNQ0B0aGVnZW50bGVtZW4"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/SUJNQHRoZWdlbnRsZW1lbg"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/QWR2YW5jZWQgTWljcm8gRGV2aWNlc0B0aGVnZW50bGVtZW4"
+          }
+        ]
+      },
+      {
         "id": "global-google-gemini4-code-breach-dec29",
         "title": "Google Confirms Attackers Stole Code for Gemini 4 Hydrogen & Carbon AI Models in Holiday Cloud Breach",
-        "timestamp": "2026-12-29 23:03 +08:00",
+        "timestamp": "2026-12-30 02:53 +08:00",
         "status": "CONFIRMED",
         "severity": "HIGH",
         "category": "Confirmed Breach",
@@ -618,7 +1257,7 @@ export const DIGEST_ARCHIVES = [
           "Cloud",
           "Technology"
         ],
-        "summary": "Google confirmed that attackers exploited a vulnerability involving an employee credential over the Christmas holiday to breach a cloud testing environment and exfiltrate copies of code for its Gemini 4 Hydrogen and Gemini 4 Carbon AI models. Google is working with law enforcement on the investigation.",
+        "summary": "Google confirmed that attackers exploited a vulnerability involving an employee credential over the Christmas holiday to breach a cloud testing environment and exfiltrate copies of code for its Gemini 4 Hydrogen and Gemini 4 Carbon AI models. Google is working with law enforcement on the investigation. Alphabet disclosed the incident in an SEC filing, confirming no customer, user, or training data access, no model tampering, and no insider involvement.",
         "cves": [],
         "sources": [
           {
@@ -628,6 +1267,34 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Reuters",
             "url": "https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/"
+          },
+          {
+            "name": "Dark Web Informer (@DarkWebInformer)",
+            "url": "https://darkwebinformer.com/google-says-hacker-stole-code-from-two-gemini-4-ai-models/"
+          },
+          {
+            "name": "Cyber Security News (@The_Cyber_News)",
+            "url": "https://cybersecuritynews.com/google-gemini-hacked/"
+          },
+          {
+            "name": "Cyber Security News (@The_Cyber_News)",
+            "url": "https://x.com/The_Cyber_News/status/2137951379348222408"
+          },
+          {
+            "name": "The Hacker News (@TheHackersNews)",
+            "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html"
+          },
+          {
+            "name": "Cyber Threat Intelligence (@gbhackers_news)",
+            "url": "https://gbhackers.com/hacker-breaches-google-gemini-to-steal-two-gemini-4-ai-model-codes/"
+          },
+          {
+            "name": "HKEPC (@hkepcmedia)",
+            "url": "https://www.hkepc.com/27597/Google_%E8%AD%89%E5%AF%A6%E8%81%96%E8%AA%95%E7%AF%80%E9%81%AD%E9%BB%91%E5%AE%A2%E5%85%A5%E4%BE%B5_Gemini_4_%E5%85%A9%E6%AC%BE%E6%A8%A1%E5%9E%8B%E7%A8%8B%E5%BC%8F%E7%A2%BC%E5%89%AF%E6%9C%AC%E5%A4%96%E6%B4%A9"
+          },
+          {
+            "name": "The Cyber Security Hub (@TheCyberSecHub)",
+            "url": "https://x.com/TheCyberSecHub/status/2137965618427228330"
           }
         ]
       },
@@ -676,7 +1343,7 @@ export const DIGEST_ARCHIVES = [
           "Software",
           "Technology"
         ],
-        "summary": "Researchers uncovered an encrypted device-inspection module (\"Umber Finch\") in Anthropic's Claude Desktop client capable of querying hardware IDs, TPM keys, open ports, and AV/security posture when triggered remotely. Anthropic engineer Addy Osmani confirmed it was an account-abuse detection test and stated it has been disabled with no chat data collected. BleepingComputer reported the hidden Claude Code data collector was active on fewer than 10% of users.",
+        "summary": "Researchers uncovered an encrypted device-inspection module (\"Umber Finch\") in Anthropic's Claude Desktop client capable of querying hardware IDs, TPM keys, open ports, and AV/security posture when triggered remotely. Anthropic engineer Addy Osmani confirmed it was an account-abuse detection test and stated it has been disabled with no chat data collected. BleepingComputer reported the hidden Claude Code data collector was active on fewer than 10% of users. Anthropic confirmed it removed the Claude Desktop module and disabled similar code in its Android and iOS apps.",
         "cves": [],
         "sources": [
           {
@@ -694,6 +1361,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "BleepingComputer (@BleepinComputer)",
             "url": "https://x.com/BleepinComputer/status/2137922446741176334"
+          },
+          {
+            "name": "The Hacker News (@TheHackersNews)",
+            "url": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html"
           }
         ]
       },
@@ -754,6 +1425,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Reuters",
             "url": "https://www.reuters.com/legal/government/ai-raises-cyber-risks-financial-firms-what-does-it-mean-consumers-2026-12-28/"
+          },
+          {
+            "name": "Dark Web Informer (@DarkWebInformer)",
+            "url": "https://darkwebinformer.com/dutch-banks-take-online-services-offline-over-cyber-threats/"
           }
         ]
       },
@@ -963,6 +1638,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "The Cyber Security Hub (@TheCyberSecHub)",
             "url": "https://x.com/TheCyberSecHub/status/2137894213388021850"
+          },
+          {
+            "name": "Canadian Centre for Cyber Security (@cybercentre_ca)",
+            "url": "https://cyber.gc.ca/en/alerts-advisories/sonicwall-security-advisory-av26-1289"
           }
         ]
       },
@@ -993,6 +1672,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "The Hacker News (thehackernews.com)",
             "url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html"
+          },
+          {
+            "name": "Cyber Threat Intelligence (@gbhackers_news)",
+            "url": "https://gbhackers.com/linux-firewall-flaw/"
           }
         ]
       },
@@ -1340,6 +2023,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "iThome Taiwan",
             "url": "https://www.ithome.com.tw/news/181785"
+          },
+          {
+            "name": "BleepingComputer (@BleepinComputer)",
+            "url": "https://x.com/BleepinComputer/status/2137950035148935252"
           }
         ]
       },
@@ -1696,6 +2383,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Conflictly",
             "url": "https://www.conflictly.app/"
+          },
+          {
+            "name": "HKEJ",
+            "url": "https://www.hkej.com/dailynews/headline/article/4602592/%E5%85%A7%E4%BC%81%E8%B2%A1%E5%8B%99%E7%B3%BB%E7%B5%B1%E9%81%87%E9%A7%AD++%E7%B6%93%E9%8A%80%E4%BC%81%E7%9B%B4%E8%81%AF%E7%9B%9C%E8%B3%87%E9%87%91"
           }
         ]
       },
@@ -1979,6 +2670,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "HKET",
             "url": "https://inews.hket.com/article/4247789/"
+          },
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/world/asia-pacific/endowus-says-vendor-breach-exposed-client-data-no-sign-account-access-2026-12-29/"
           }
         ]
       },
@@ -2165,7 +2860,15 @@ export const DIGEST_ARCHIVES = [
           "Education"
         ],
         "summary": "PaperCut released versions 26.0.8 and 25.0.15 for PaperCut NG and MF print management servers addressing 7 vulnerabilities after observing attackers chaining up to 4 flaws to achieve remote code execution on internet-facing servers.",
-        "cves": [],
+        "cves": [
+          "CVE-2026-160619",
+          "CVE-2026-160620",
+          "CVE-2026-160616",
+          "CVE-2026-160617",
+          "CVE-2026-160621",
+          "CVE-2026-150054",
+          "CVE-2026-160618"
+        ],
         "sources": [
           {
             "name": "The Hacker News (thehackernews.com)",
@@ -2174,6 +2877,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "The Cyber Security Hub (@TheCyberSecHub)",
             "url": "https://x.com/TheCyberSecHub/status/2137770647887745367"
+          },
+          {
+            "name": "Canadian Centre for Cyber Security (@cybercentre_ca)",
+            "url": "https://cyber.gc.ca/en/alerts-advisories/papercut-security-advisory-av26-1305"
           }
         ]
       },
@@ -3357,17 +4064,233 @@ export const DIGEST_ARCHIVES = [
         "exploitStatus": "Vendor Advisory Published (Critical Impact on Reachable WS/WSS)",
         "isZeroDay": false,
         "action": "Upgrade Apache ActiveMQ Classic to 5.19.13 or 6.4.1 and disable unused WS/WSS connectors."
+      },
+      {
+        "cve": "CVE-2026-161567",
+        "cnvd": null,
+        "product": "Polterguy Magic < 24.5.10",
+        "flaw": "Hyperlambda whitelist sandbox lacks pinned grants on io.file.execute and execute-file slots, enabling JWT secret theft and root token forgery",
+        "cvss": 9.8,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-863",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Advisory Published (CISA ADP notes PoC)",
+        "isZeroDay": false,
+        "action": "Upgrade Polterguy Magic to version 24.5.10 or later and rotate JWT secrets."
+      },
+      {
+        "cve": "CVE-2026-82515",
+        "cnvd": null,
+        "product": "Pulumi MCP Server (@pulumi/mcp-server 0.1.6 to < 0.3.0)",
+        "flaw": "Unauthenticated HTTP transport binds all interfaces while passing caller-supplied providers to pulumi package get-schema, enabling unauthenticated RCE",
+        "cvss": 9.8,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-306",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Advisory Published (No Known Exploitation)",
+        "isZeroDay": false,
+        "action": "Upgrade @pulumi/mcp-server to 0.3.0 or later and restrict HTTP transport binding."
+      },
+      {
+        "cve": "CVE-2026-160619",
+        "cnvd": null,
+        "product": "PaperCut MF (< 26.0.8 / < 25.0.15)",
+        "flaw": "Untrusted data deserialization in device integration allows unauthenticated attackers writing a crafted file to execute code",
+        "cvss": 9.2,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-502",
+        "epss": 1.25,
+        "epssPercentile": 71.1,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Actively Chained in the Wild (PaperCut / CCCS AV26-1305)",
+        "isZeroDay": false,
+        "action": "Upgrade PaperCut MF to 26.0.8 or 25.0.15 immediately per PaperCut Dec 29 bulletin."
+      },
+      {
+        "cve": "CVE-2026-160620",
+        "cnvd": null,
+        "product": "PaperCut MF / NG (< 26.0.8 / < 25.0.15)",
+        "flaw": "Access rights derived from normalized username rather than authenticated account, enabling attacker registration normalizing to admin",
+        "cvss": 9.2,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-176",
+        "epss": 0.76,
+        "epssPercentile": 57.1,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Actively Chained in the Wild (PaperCut / CCCS AV26-1305)",
+        "isZeroDay": false,
+        "action": "Upgrade PaperCut NG/MF to 26.0.8 or 25.0.15 immediately."
+      },
+      {
+        "cve": "CVE-2026-137688",
+        "cnvd": null,
+        "product": "QEMU (vhost-net / virtio-net)",
+        "flaw": "Use-after-free in QEMU vhost-net virtqueue handling allows guest admins to trigger DoS or execute code on the physical host hypervisor",
+        "cvss": 8.2,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "HIGH",
+        "cwe": "CWE-416",
+        "epss": 0.3,
+        "epssPercentile": 24.1,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Emergency Host Patches & Forced VPS Power Cycles (netcup)",
+        "isZeroDay": false,
+        "action": "Patch host QEMU packages and perform full VM power-off/power-on cycles (reboots alone are insufficient)."
+      },
+      {
+        "cve": "CVE-2026-158844",
+        "cnvd": null,
+        "product": "GROWI (v1.0.0–v8.0.11)",
+        "flaw": "Missing authorization check in POST /_api/v3/invited lets authenticated suspended users reactivate accounts without admin approval",
+        "cvss": 8.1,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "HIGH",
+        "cwe": "CWE-862",
+        "epss": 0.29,
+        "epssPercentile": 23,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Advisory Published (GHSA-fv4h-6phg-fmv2)",
+        "isZeroDay": false,
+        "action": "Upgrade GROWI past v8.0.11 per GHSA-fv4h-6phg-fmv2 and audit suspended user activity."
+      },
+      {
+        "cve": "CVE-2026-84726",
+        "cnvd": null,
+        "product": "Hitachi HA Monitor Option (< 4.2.6 / < 3.2.6)",
+        "flaw": "OS command injection vulnerability in Hitachi HA Monitor Option control systems software",
+        "cvss": 7.8,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "HIGH",
+        "cwe": "CWE-78",
+        "epss": 0.85,
+        "epssPercentile": 60.1,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Vendor & CCCS Control Systems Advisory (AV26-1307)",
+        "isZeroDay": false,
+        "action": "Upgrade Hitachi HA Monitor Option to 4.2.6 / 3.2.6 or later per Hitachi advisory."
+      },
+      {
+        "cve": "CVE-2026-160621",
+        "cnvd": null,
+        "product": "PaperCut MF (< 26.0.8 / < 25.0.15)",
+        "flaw": "Legacy configuration upgraded from < 22.1.1 allows un-allowlisted card number conversion scripts to execute",
+        "cvss": 7.5,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "HIGH",
+        "cwe": "CWE-453",
+        "epss": 0.84,
+        "epssPercentile": 59.9,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Included in PaperCut Dec 29 Bulletin (AV26-1305)",
+        "isZeroDay": false,
+        "action": "Upgrade PaperCut MF to 26.0.8 or 25.0.15 and enforce script allowlisting."
+      },
+      {
+        "cve": "CVE-2026-160616",
+        "cnvd": null,
+        "product": "PaperCut MF / NG (< 26.0.8 / < 25.0.15)",
+        "flaw": "External API fails to enforce all permission checks, letting low-privileged users alter settings and remove security controls",
+        "cvss": 7.1,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "HIGH",
+        "cwe": "CWE-1220",
+        "epss": 0.54,
+        "epssPercentile": 46.7,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Included in PaperCut Dec 29 Bulletin (AV26-1305)",
+        "isZeroDay": false,
+        "action": "Upgrade PaperCut NG/MF to 26.0.8 or 25.0.15."
+      },
+      {
+        "cve": "CVE-2026-160617",
+        "cnvd": null,
+        "product": "PaperCut MF (< 26.0.8 / < 25.0.15)",
+        "flaw": "External API applies incomplete deny list before normalizing requested config key names, exposing restricted config values",
+        "cvss": 7.1,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "HIGH",
+        "cwe": "CWE-184",
+        "epss": 0.61,
+        "epssPercentile": 50.6,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Included in PaperCut Dec 29 Bulletin (AV26-1305)",
+        "isZeroDay": false,
+        "action": "Upgrade PaperCut MF to 26.0.8 or 25.0.15."
+      },
+      {
+        "cve": "CVE-2026-150054",
+        "cnvd": null,
+        "product": "PaperCut MF / NG (< 26.0.8 / < 25.0.15)",
+        "flaw": "Insufficient authentication token randomness combined with client-supplied authorization attributes during release station init",
+        "cvss": 6.3,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "MEDIUM",
+        "cwe": "CWE-341",
+        "epss": 0.36,
+        "epssPercentile": 31.1,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Included in PaperCut Dec 29 Bulletin (AV26-1305)",
+        "isZeroDay": false,
+        "action": "Upgrade PaperCut NG/MF to 26.0.8 or 25.0.15."
+      },
+      {
+        "cve": "CVE-2026-160618",
+        "cnvd": null,
+        "product": "PaperCut MF (< 26.0.8 / < 25.0.15)",
+        "flaw": "External API insufficiently validates destination folders for scan-to-folder jobs, allowing arbitrary file write by privileged callers",
+        "cvss": 5.9,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "MEDIUM",
+        "cwe": "CWE-73",
+        "epss": 0.61,
+        "epssPercentile": 50.8,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Included in PaperCut Dec 29 Bulletin (AV26-1305)",
+        "isZeroDay": false,
+        "action": "Upgrade PaperCut MF to 26.0.8 or 25.0.15."
       }
     ],
     "sourceStats": [
       {
         "name": "Dark Web Informer (@DarkWebInformer)",
         "group": "X.com (14)",
-        "raw": 1,
+        "raw": 8,
         "excl": 0,
-        "merged": 0,
-        "unique": 1,
-        "exclusive": 1,
+        "merged": 2,
+        "unique": 8,
+        "exclusive": 6,
         "status": "OK (HTTP/RSS)"
       },
       {
@@ -3383,30 +4306,30 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "Cyber Security News (@The_Cyber_News)",
         "group": "X.com (14)",
-        "raw": 17,
+        "raw": 18,
         "excl": 7,
-        "merged": 6,
-        "unique": 9,
+        "merged": 7,
+        "unique": 10,
         "exclusive": 4,
-        "status": "OK (WP-JSON API; Frontend JS Error; @The_Cyber_News OK)"
+        "status": "OK (WP-JSON API + @The_Cyber_News; RSS HTTP 520)"
       },
       {
         "name": "The Hacker News (@TheHackersNews)",
         "group": "X.com (14)",
-        "raw": 12,
+        "raw": 15,
         "excl": 0,
-        "merged": 11,
-        "unique": 12,
-        "exclusive": 1,
+        "merged": 13,
+        "unique": 15,
+        "exclusive": 2,
         "status": "OK (HTTP/RSS)"
       },
       {
         "name": "BleepingComputer (@BleepinComputer)",
         "group": "X.com (14)",
-        "raw": 9,
+        "raw": 10,
         "excl": 1,
-        "merged": 8,
-        "unique": 7,
+        "merged": 9,
+        "unique": 8,
         "exclusive": 0,
         "status": "BLOCKED Web (CF 403); OK via @BleepinComputer"
       },
@@ -3423,11 +4346,11 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "Cyber Threat Intelligence (@gbhackers_news)",
         "group": "X.com (14)",
-        "raw": 4,
+        "raw": 7,
         "excl": 0,
-        "merged": 4,
-        "unique": 3,
-        "exclusive": 0,
+        "merged": 6,
+        "unique": 6,
+        "exclusive": 1,
         "status": "OK (HTTP/RSS)"
       },
       {
@@ -3443,31 +4366,31 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "HKEPC (@hkepcmedia)",
         "group": "X.com (14)",
-        "raw": 0,
+        "raw": 1,
         "excl": 0,
-        "merged": 0,
-        "unique": 0,
+        "merged": 1,
+        "unique": 1,
         "exclusive": 0,
-        "status": "OK (HTTP/RSS; 0 Cyber)"
+        "status": "OK (HTTP/RSS)"
       },
       {
         "name": "The Cyber Security Hub (@TheCyberSecHub)",
         "group": "X.com (14)",
-        "raw": 19,
+        "raw": 20,
         "excl": 0,
-        "merged": 17,
-        "unique": 15,
+        "merged": 18,
+        "unique": 16,
         "exclusive": 2,
         "status": "OK (X.com)"
       },
       {
         "name": "The Hacker Wire (@TheHackerWire)",
         "group": "X.com (14)",
-        "raw": 10,
+        "raw": 12,
         "excl": 0,
         "merged": 0,
-        "unique": 10,
-        "exclusive": 10,
+        "unique": 12,
+        "exclusive": 12,
         "status": "OK (HTTP/RSS)"
       },
       {
@@ -3483,12 +4406,12 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "Canadian Centre for Cyber Security (@cybercentre_ca)",
         "group": "X.com (14)",
-        "raw": 0,
+        "raw": 5,
         "excl": 0,
-        "merged": 0,
-        "unique": 0,
-        "exclusive": 0,
-        "status": "OK (HTTP/RSS; 0 In Window)"
+        "merged": 2,
+        "unique": 5,
+        "exclusive": 3,
+        "status": "OK (HTTP/RSS)"
       },
       {
         "name": "The Darkweb News (@TheDarkwebNews)",
@@ -3503,8 +4426,8 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "HK01",
         "group": "Hong Kong (18)",
-        "raw": 186,
-        "excl": 181,
+        "raw": 193,
+        "excl": 188,
         "merged": 2,
         "unique": 5,
         "exclusive": 3,
@@ -3513,12 +4436,12 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "HKEJ",
         "group": "Hong Kong (18)",
-        "raw": 97,
-        "excl": 89,
-        "merged": 6,
-        "unique": 7,
+        "raw": 109,
+        "excl": 99,
+        "merged": 8,
+        "unique": 9,
         "exclusive": 2,
-        "status": "OK (Browser; Non-Cyber Excl.)"
+        "status": "PARTIAL / Paywalled Daily (Browser)"
       },
       {
         "name": "HKCERT",
@@ -3533,11 +4456,11 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "SCMP",
         "group": "Hong Kong (18)",
-        "raw": 91,
-        "excl": 88,
+        "raw": 100,
+        "excl": 96,
         "merged": 2,
-        "unique": 3,
-        "exclusive": 1,
+        "unique": 4,
+        "exclusive": 2,
         "status": "PARTIAL / Paywalled (Browser)"
       },
       {
@@ -3758,7 +4681,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "PARTIAL / Paywalled (Browser; 0 In Window)"
+        "status": "OK (Browser; 0 In Window)"
       },
       {
         "name": "Australian Cyber Security Magazine",
@@ -3873,12 +4796,12 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "SANS ISC",
         "group": "Global / Regional (8)",
-        "raw": 1,
-        "excl": 0,
+        "raw": 2,
+        "excl": 1,
         "merged": 0,
         "unique": 1,
         "exclusive": 1,
-        "status": "OK (HTTP/RSS + INFOCON GREEN)"
+        "status": "OK (API + INFOCON GREEN; RSS timeout)"
       },
       {
         "name": "Nikkei Asia",
@@ -3893,12 +4816,12 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "Reuters",
         "group": "Global / Regional (8)",
-        "raw": 14,
+        "raw": 15,
         "excl": 5,
-        "merged": 7,
-        "unique": 7,
+        "merged": 8,
+        "unique": 8,
         "exclusive": 2,
-        "status": "OK (Listing HTTP 401; Articles 200 in Browser)"
+        "status": "PARTIAL / Paywalled (Browser; Homepage Timeout)"
       },
       {
         "name": "Conflictly",
@@ -3913,22 +4836,22 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "RansomLook",
         "group": "Global / Regional (8)",
-        "raw": 26,
+        "raw": 36,
         "excl": 0,
-        "merged": 26,
-        "unique": 14,
+        "merged": 36,
+        "unique": 24,
         "exclusive": 0,
         "status": "OK (HTTP/RSS)"
       },
       {
         "name": "Ransomware.live (incl. map/HKG & map/AUS)",
         "group": "Global / Regional (8)",
-        "raw": 29,
+        "raw": 52,
         "excl": 0,
-        "merged": 27,
-        "unique": 16,
-        "exclusive": 2,
-        "status": "OK (HTTP/RSS + JSON API incl. AU)"
+        "merged": 49,
+        "unique": 27,
+        "exclusive": 3,
+        "status": "OK (HTTP/RSS + JSON API incl. HK/AU)"
       }
     ]
   },

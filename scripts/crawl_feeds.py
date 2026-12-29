@@ -63,6 +63,8 @@ FEEDS = [
      "https://www.cyber.gc.ca/api/cccs/rss/v1/get?feed=alerts_advisories&lang=en", None),
     ("ransomlook", "RansomLook (ransomlook.io/recent)", "global",
      "https://www.ransomlook.io/rss.xml", None),
+    ("ransomware_live", "Ransomware.live (ransomware.live & map/HKG)", "global",
+     "https://www.ransomware.live/rss.xml", None),
 
     # Hong Kong web sources
     ("hkepc", "HKEPC (hkepc.com; fallback @hkepcmedia)", "hk",

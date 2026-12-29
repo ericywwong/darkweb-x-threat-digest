@@ -190,6 +190,7 @@ a:hover {
 .pill-green { background: #15803d; color: #fff; }
 .pill-red { background: #b91c1c; color: #fff; }
 .pill-zeroday { background: #dc2626; color: #fff; box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.55); }
+.pill-ransomware { background: #991b1b; color: #fff; }
 .pill-amber { background: #b45309; color: #fff; }
 .pill-blue { background: #1d4ed8; color: #fff; }
 .pill-purple { background: #7e22ce; color: #fff; }

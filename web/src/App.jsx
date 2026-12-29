@@ -76,6 +76,14 @@ function isZeroDayCve(c) {
   );
 }
 
+const RANSOMWARE_RE = /ransomware|ransomlook|ransomware\.live|extortion|lockbit|qilin|akira|play\b|clop|blackcat|alphv|rhysida|inc ransom|dragonforce|safepay|medusa|lynx|fog\b|sinobi|n0n\b|emperador|wasp\b|mimori/i;
+
+function isRansomwareIncident(item) {
+  if (item.isRansomware || String(item.category || '').toLowerCase().includes('ransomware')) return true;
+  const hay = `${item.title || ''} ${item.summary || ''} ${(item.sources || []).map((s) => s.name).join(' ')}`;
+  return RANSOMWARE_RE.test(hay);
+}
+
 function getCardAccent(item) {
   if (isHkIncident(item)) return 'accent-hk';
   if (isTransportIncident(item)) return 'accent-tr';
@@ -137,6 +145,18 @@ export default function App() {
     () => (digest.cves || []).filter(isZeroDayCve),
     [digest]
   );
+
+  const filteredRansomware = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const base = Array.isArray(digest.ransomware)
+      ? digest.ransomware
+      : (digest.incidents || []).filter(isRansomwareIncident);
+    return base.filter((item) => {
+      if (!q) return true;
+      const hay = `${item.title} ${item.summary} ${(item.regions || []).join(' ')} ${(item.sectors || []).join(' ')} ${(item.cves || []).join(' ')} ${(item.sources || []).map((s) => s.name).join(' ')}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }, [digest, query]);
 
   const filteredCves = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -339,6 +359,13 @@ export default function App() {
               CVE / EPSS / KEV ({filteredCves.length})
             </button>
             <button
+              className={`nav-tab ${activeTab === 'ransomware' ? 'active' : ''}`}
+              onClick={() => setActiveTab('ransomware')}
+            >
+              <AlertTriangle size={15} />
+              Ransomware Victims ({filteredRansomware.length})
+            </button>
+            <button
               className={`nav-tab ${activeTab === 'sources' ? 'active' : ''}`}
               onClick={() => setActiveTab('sources')}
             >
@@ -396,6 +423,7 @@ export default function App() {
             <div className="incident-grid">
               {filteredIncidents.map((item) => {
                 const zeroDay = isZeroDayIncident(item);
+                const ransom = isRansomwareIncident(item);
                 return (
                 <article key={item.id} className={`incident-card ${getCardAccent(item)} ${zeroDay ? 'is-zeroday' : ''}`}>
                   <div className="incident-top">
@@ -406,6 +434,7 @@ export default function App() {
                   <div className="tag-row">
                     <span className={`status-pill ${getStatusClass(item.status)}`}>{item.status}</span>
                     {zeroDay && <span className="status-pill pill-zeroday">ZERO-DAY</span>}
+                    {ransom && <span className="status-pill pill-ransomware">RANSOMWARE</span>}
                     {item.regions.map((r) => (
                       <span key={r} className="tag">{r}</span>
                     ))}
@@ -553,7 +582,65 @@ export default function App() {
           </>
         )}
 
-        {/* TAB 3: CYBER INTELLIGENCE STAT BY SOURCE */}
+        {/* TAB 3: RANSOMWARE VICTIMS & LEAK-SITE ACTIVITY */}
+        {activeTab === 'ransomware' && (
+          <>
+            {filteredRansomware.length === 0 ? (
+              <div className="enrichment-strip">
+                <AlertTriangle size={16} color="#ef4444" />
+                <span>
+                  0 ransomware incidents or leak-site victim claims in this edition.
+                </span>
+              </div>
+            ) : (
+              <div className="incident-grid">
+                {filteredRansomware.map((item, idx) => (
+                  <article key={item.id || `rw-${idx}`} className="incident-card accent-hk">
+                    <div className="incident-top">
+                      <h3 className="incident-title">{item.title}</h3>
+                      <span className="incident-time mono">{item.timestamp}</span>
+                    </div>
+
+                    <div className="tag-row">
+                      <span className={`status-pill ${getStatusClass(item.status)}`}>{item.status}</span>
+                      <span className="status-pill pill-ransomware">RANSOMWARE</span>
+                      {(item.regions || []).map((r) => (
+                        <span key={r} className="tag">{r}</span>
+                      ))}
+                      {(item.sectors || []).map((s) => (
+                        <span key={s} className="tag">{s}</span>
+                      ))}
+                      {(item.cves || []).map((c) => (
+                        <span key={c} className="tag tag-cve mono">{c}</span>
+                      ))}
+                    </div>
+
+                    <p className="incident-summary">{item.summary}</p>
+
+                    {(item.sources || []).length > 0 && (
+                      <div className="sources-row">
+                        {item.sources.map((src, i) => (
+                          <a
+                            key={`${src.name}-${i}`}
+                            href={src.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="source-link"
+                          >
+                            {src.name}
+                            <ExternalLink size={11} />
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </article>
+                ))}
+              </div>
+            )}
+          </>
+        )}
+
+        {/* TAB 4: CYBER INTELLIGENCE STAT BY SOURCE */}
         {activeTab === 'sources' && (
           <>
             {digest.sourceStats.length === 0 ? (

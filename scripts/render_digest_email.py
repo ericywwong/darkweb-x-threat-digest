@@ -118,12 +118,27 @@ def render_html(data: dict) -> str:
     cat_d = data.get("cat_research_advisories", [])
     source_groups = data.get("source_groups", [])
 
+    # Ransomware section: use explicit data["ransomware"] array if provided, otherwise auto-filter
+    if "ransomware" in data:
+        ransomware_items = data.get("ransomware", [])
+    else:
+        import re as _re
+        _rw_re = _re.compile(r"ransomware|ransomlook|ransomware\.live|extortion|lockbit|qilin|akira|play\b|clop|blackcat|alphv|rhysida|inc ransom|dragonforce|safepay|medusa|lynx|fog\b|sinobi|n0n\b|emperador|wasp\b|mimori", _re.I)
+        ransomware_items = [
+            it for it in (cat_a + cat_b + cat_c + cat_d)
+            if _rw_re.search(
+                f"{it.get('title','')} {it.get('summary','')} "
+                + " ".join(s.get("name", "") for s in it.get("sources", []))
+            )
+        ]
+
     # Strict 1-to-1 derived counts
     unique_total = len(cat_a) + len(cat_b) + len(cat_c) + len(cat_d)
     hk_count = len(hk_items)
     au_count = len(au_items)
     td_count = len(trans_direct)
     ta_count = len(trans_adjacent)
+    rw_count = len(ransomware_items)
     cve_count = len(vulns)
     kev_count = sum(1 for v in vulns if v.get("in_kev"))
 
@@ -215,7 +230,13 @@ def render_html(data: dict) -> str:
             "</div>"
         )
 
-    # Section 5: Global Consolidated Digest
+    # Section 5: Ransomware Victims & Leak-Site Activity
+    rw_html = (
+        "".join(render_focus_card(i, "#991b1b", "#fef2f2") for i in ransomware_items)
+        if ransomware_items else '<p class="empty">0 ransomware incidents or leak-site claims in this window.</p>'
+    )
+
+    # Section 6: Global Consolidated Digest
     num = 1
     cat_a_html = ""
     for item in cat_a:
@@ -371,7 +392,11 @@ body{{margin:0;padding:0;background:#f3f5f9;font-family:'Inter',-apple-system,Bl
   {zeroday_html}
 </td></tr>
 <tr><td style="padding:12px 24px 6px 24px;">
-  <div class="sh" style="color:#0f243e;border-bottom:2px solid #0f243e;">5. Global Consolidated Digest ({unique_total} Unique Items)</div>
+  <div class="sh" style="color:#991b1b;border-bottom:2px solid #991b1b;">5. Ransomware Victims &amp; Leak-Site Activity ({rw_count} Items)</div>
+  {rw_html}
+</td></tr>
+<tr><td style="padding:12px 24px 6px 24px;">
+  <div class="sh" style="color:#0f243e;border-bottom:2px solid #0f243e;">6. Global Consolidated Digest ({unique_total} Unique Items)</div>
   <div class="cb" style="background:#fef2f2;border-left:4px solid #b91c1c;color:#991b1b;">A. Confirmed Breaches, Incidents &amp; Takedowns ({len(cat_a)})</div>
   {cat_a_html}
   <div class="cb" style="background:#faf5ff;border-left:4px solid #a855f7;color:#6b21a8;">B. Malware, Vulnerabilities &amp; Active Exploitation ({len(cat_b)})</div>
@@ -382,7 +407,7 @@ body{{margin:0;padding:0;background:#f3f5f9;font-family:'Inter',-apple-system,Bl
   {cat_d_html}
 </td></tr>
 <tr><td style="padding:12px 24px 16px 24px;">
-  <div class="sh" style="color:#0f243e;border-bottom:2px solid #0f243e;">6. Cyber Intelligence Stat by Source ({total_sources} Sources)</div>
+  <div class="sh" style="color:#0f243e;border-bottom:2px solid #0f243e;">7. Cyber Intelligence Stat by Source ({total_sources} Sources)</div>
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:100%;">
     <thead><tr style="background:#0f243e;color:#ffffff;">
       <th class="vh" style="text-align:left;">Source</th>

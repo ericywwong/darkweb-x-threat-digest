@@ -76,7 +76,7 @@ function isZeroDayCve(c) {
   );
 }
 
-const RANSOMWARE_RE = /ransomware|ransomlook|ransomware\.live|extortion|lockbit|qilin|akira|play\b|clop|blackcat|alphv|rhysida|inc ransom|dragonforce|safepay|medusa|lynx|fog\b|sinobi|n0n\b|emperador|wasp\b|mimori/i;
+const RANSOMWARE_RE = /\bransomware\b|\bransomlook\b|ransomware\.live|\bextortion\b|\blockbit\b|\bqilin\b|\bakira\b|\bclop\b|\bblackcat\b|\balphv\b|\brhysida\b|\binc\s+ransom\b|\bdragonforce\b|\bsafepay\b|\bsinobi\b|\b(?:play|fog|wasp|n0n|medusa|lynx|emperador|mimori|syntax)\s+(?:ransomware|gang|group|leak|published|claimed|extortion)\b|\(group:\s*[^)]+\)|\bby\s+(?:n0n|wasp|emperador|mimori|play|fog)\b/i;
 
 function isRansomwareIncident(item) {
   if (item.isRansomware || String(item.category || '').toLowerCase().includes('ransomware')) return true;

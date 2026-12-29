@@ -61,6 +61,8 @@ FEEDS = [
      "https://www.cisa.gov/cybersecurity-advisories/all.xml", None),
     ("cccs", "Canadian Centre for Cyber Security (Atom mirror of @cybercentre_ca)", "x_mirror",
      "https://www.cyber.gc.ca/api/cccs/rss/v1/get?feed=alerts_advisories&lang=en", None),
+    ("ransomlook", "RansomLook (ransomlook.io/recent)", "global",
+     "https://www.ransomlook.io/rss.xml", None),
 
     # Hong Kong web sources
     ("hkepc", "HKEPC (hkepc.com; fallback @hkepcmedia)", "hk",

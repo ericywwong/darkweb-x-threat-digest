@@ -61,6 +61,8 @@ FEEDS = [
      "https://www.cisa.gov/cybersecurity-advisories/all.xml", None),
     ("cccs", "Canadian Centre for Cyber Security (Atom mirror of @cybercentre_ca)", "x_mirror",
      "https://www.cyber.gc.ca/api/cccs/rss/v1/get?feed=alerts_advisories&lang=en", None),
+    ("threatmon", "ThreatMon (threatmon.io; fallback @MonThreat)", "x_mirror",
+     "https://threatmon.io/feed/", None),
     ("ransomlook", "RansomLook (ransomlook.io/recent)", "global",
      "https://www.ransomlook.io/rss.xml", None),
     ("ransomware_live", "Ransomware.live (ransomware.live & map/HKG)", "global",

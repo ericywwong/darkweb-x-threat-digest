@@ -1,26 +1,341 @@
 // Auto-generated / updated by darkweb-x-threat-digest pipeline
 export const DIGEST_ARCHIVES = [
   {
-    "id": "2026-12-31-live",
-    "label": "Dec 30–31, 2026 (0300 Live)",
-    "window": "2026-12-30 06:30 to 2026-12-31 03:00 (+08:00)",
-    "edition": "LIVE ROLLING EDITION (0300)",
+    "id": "2026-12-31",
+    "label": "Dec 30–31, 2026 (Final 0700)",
+    "window": "2026-12-30 06:30 to 2026-12-31 07:05 (+08:00)",
+    "edition": "FINAL 0700 EDITION",
     "sansInfocon": "GREEN",
     "cybercxAuLevel": "BLOCKED (CF 403)",
     "totals": {
-      "raw": 379,
-      "excluded": 195,
-      "merged": 67,
-      "unique": 117,
+      "raw": 436,
+      "excluded": 228,
+      "merged": 78,
+      "unique": 130,
       "hk": 6,
-      "au": 1,
+      "au": 2,
       "transportDirect": 4,
       "transportAdjacent": 3,
-      "cves": 42,
+      "cves": 45,
       "inKev": 14
     },
-    "enrichmentSummary": "0300 Live hybrid rolling collection (06:30 Dec 30–03:00 Dec 31 +08:00; 11:00+15:00+19:00+23:00+03:00 merged). 117 unique incidents (6 HK, 1 AU [Nullset Origin Cranes Group Pty Ltd], 4 Transportation Direct [+Qilin Berger Logistik GmbH], 3 Adjacent; 33 ransomware entries). 42 CVEs enriched via CISA KEV (14 KEVs incl. Dec 30 VMware/Trellix/PaperCut & Citrix NetScaler CVE-2026-19490), FIRST.org EPSS, and MITRE CVE.org CNA/ADP. At 03:00, HTTP/RSS/API/SSR succeeded across 37 feeds/endpoints (incl. SecurityWeek RSS, HKEJ, HK01 API, SCMP __NEXT_DATA__, Cyber Daily AU, TheDarkwebNews, SANS ISC INFOCON GREEN) while Chrome DevToolsActivePort was unavailable for X.com (@MsftSecIntel, @TheCyberSecHub, @BleepinComputer, @The_Cyber_News, @DailyDarkWeb) and CF/403/401/520 blocked sources (BleepingComputer, Cyber Security News, Hackmanac, Ransom-DB, Reuters).",
+    "enrichmentSummary": "Complete 60-source 24-hour hybrid merge (11:00/15:00/19:00/23:00/03:00/07:00). 130 unique incidents (6 HK, 2 AU [Equifax Australia & Origin Cranes], 4 Transportation Direct, 3 Adjacent; 39 ransomware entries). 45 CVEs enriched via FIRST.org EPSS, CISA KEV (14 KEVs incl. VMware vCenter, Trellix HX, PaperCut, Citrix NetScaler & GLPI/CAREL/Nu.Validator), NVD 2.0, and CVE.org CNA/ADP. At 07:00, HTTP/RSS/API/SSR succeeded across 41 endpoints (incl. Dark Web Informer, The Hacker Wire, GBHackers, CISA, CCCS, SecurityWeek, HKEJ, ABC News AU, SANS ISC INFOCON GREEN, RansomLook, Ransomware.live); Chrome DevToolsActivePort was unavailable for X.com (@MsftSecIntel, @TheCyberSecHub, @BleepinComputer, @The_Cyber_News, @DailyDarkWeb) and CF/403/401/520 blocked sources (BleepingComputer, Cyber Security News, Hackmanac, The Standard HK, HKET, CyberDefender HK, OAIC, CyberCX, InnovationAus, Reuters, Ransom-DB).",
     "incidents": [
+      {
+        "id": "rw-payload-dieckhoff-textilsysteme-dec31",
+        "title": "Unverified Ransomware Claim: Payload Lists Dieckhoff Textilsysteme (Germany; Healthcare & Hospitality Textiles)",
+        "timestamp": "2026-12-31 06:52 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Germany",
+          "Europe"
+        ],
+        "sectors": [
+          "Manufacturing",
+          "Healthcare Supply"
+        ],
+        "summary": "Payload extortion group listed German healthcare and hospitality commercial textile supplier Dieckhoff Textilsysteme on its leak site. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/RGllY2tob2ZmIFRleHRpbHN5c3RlbWVAcGF5bG9hZA"
+          }
+        ]
+      },
+      {
+        "id": "rw-payload-susse-schachtel-manufaktur-dec31",
+        "title": "Unverified Ransomware Claim: Payload Lists Süße Schachtel Manufaktur (Germany; Packaging)",
+        "timestamp": "2026-12-31 06:50 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Germany",
+          "Europe"
+        ],
+        "sectors": [
+          "Manufacturing",
+          "Packaging"
+        ],
+        "summary": "Payload extortion group listed German specialty packaging manufacturer Süße Schachtel Manufaktur on its leak site. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/U8O8w59lIFNjaGFjaHRlbCBNYW51ZmFrdHVyQHBheWxvYWQ"
+          }
+        ]
+      },
+      {
+        "id": "hkej-nsa-urgent-pqc-migration-advisory-dec31",
+        "title": "US NSA & Agencies Issue Urgent Post-Quantum Cryptography (PQC) Migration Advisory Over Frontier AI/SI Math Risks",
+        "timestamp": "2026-12-31 06:49 +08:00",
+        "status": "ADVISORY",
+        "severity": "HIGH",
+        "category": "Research & Policy",
+        "regions": [
+          "United States",
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Cryptography / Government"
+        ],
+        "summary": "Supplementing Dec 2 guidance, the US NSA and federal agencies warned that frontier superintelligence/AI mathematical discoveries create urgent risks for legacy public-key cryptography—specifically DSA, deprecated Diffie-Hellman groups, pairing-based cryptography, ECDH/ECDSA P-256, and Ed25519—urging enterprises to accelerate migration to NIST PQC standards and CNSA 2.0 (\"Immediate Actions to Push Toward Post-Quantum\").",
+        "cves": [],
+        "sources": [
+          {
+            "name": "HKEJ",
+            "url": "https://www.hkej.com/instantnews/current/article/4604343/"
+          }
+        ]
+      },
+      {
+        "id": "rw-cuckleaks-openly-dec31",
+        "title": "Unverified Ransomware Claim: Cuckleaks Lists Openly (United States; Home Insurance)",
+        "timestamp": "2026-12-31 06:31 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States",
+          "North America"
+        ],
+        "sectors": [
+          "Financial",
+          "Insurance"
+        ],
+        "summary": "Extortion group Cuckleaks listed Boston-based home insurance platform Openly on its leak site. Observed across both Ransomware.live and RansomLook. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/T3Blbmx5QEN1Y2tMZWFrcw"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/cuckleaks"
+          }
+        ]
+      },
+      {
+        "id": "ddw-cuckleaks-sothebys-4662-claim-dec30",
+        "title": "Unverified Leak Claim: \"CuckLeaks\" Claims Free Release of Sotheby's Customer Database (4,662 Individuals)",
+        "timestamp": "2026-12-31 06:31 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "United States",
+          "Global"
+        ],
+        "sectors": [
+          "Retail / Luxury"
+        ],
+        "summary": "Actor \"CuckLeaks\" on forum[.]exploit[.]in claimed to release a customer database covering 4,662 individuals associated with Sotheby's after alleged non-payment, providing no samples or file inventory. Unverified claim. Cuckleaks subsequently listed Sotheby's on its extortion leak site monitored by Ransomware.live and RansomLook, alleging Sotheby's ignored negotiation deadlines.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138112048680571275"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/U290aGVieSdzQEN1Y2tMZWFrcw"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/cuckleaks"
+          }
+        ],
+        "isRansomware": true
+      },
+      {
+        "id": "cve-2026-162577-youtube-dl-rest-rce-dec31",
+        "title": "CVE-2026-162577: Youtube-dl-REST OS Command Injection Enables Unauthenticated RCE via Subtitle Handler (CVSS 9.8)",
+        "timestamp": "2026-12-31 06:15 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Media / Web APIs"
+        ],
+        "summary": "Youtube-dl-REST through commit 77078080f2f8cfdcc046f172b6c5e40329b6d773 contains an unauthenticated OS command injection vulnerability in POST /y2b/subtitle (CVE-2026-162577, CVSS 3.1 9.8, CWE-78) where commented-out locale validation allows shell metacharacters to execute via Node.js execSync; no official patch is published.",
+        "cves": [
+          "CVE-2026-162577"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/cve-2026-162577-youtube-dl-rest-os-command-injection-enables-unauthenticated/"
+          }
+        ]
+      },
+      {
+        "id": "au-abc-equifax-pepper-money-credit-breach-dec31",
+        "title": "Australia: Equifax Credit Files Accessed via Compromised Lender Credentials; Fraudulent $1,000 Loan Attempts Reported",
+        "timestamp": "2026-12-31 06:12 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Australia"
+        ],
+        "sectors": [
+          "Financial",
+          "Credit Reporting"
+        ],
+        "summary": "Equifax Australia confirmed an unauthorized third party used login credentials assigned to a lending customer to access individual credit files, prompting credit report blocks and postal notices. At least 10 consumers reported fraudulent $1,000 loan applications in their names at non-bank lender Pepper Money (whose own systems were not breached).",
+        "cves": [],
+        "sources": [
+          {
+            "name": "ABC News AU",
+            "url": "https://www.abc.net.au/news/2026-12-31/equifax-customers-fraudulent-loan-pepper-money/107546766"
+          }
+        ]
+      },
+      {
+        "id": "dwi-apple-tls-cve-2026-114015-capture-tool-dec31",
+        "title": "Public Open-Source Tool (\"CVE-2026-114015 Capture\") Released to Exploit Apple TLS Flaw & Decrypt HTTPS Traffic",
+        "timestamp": "2026-12-31 05:27 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Mobile / Operating Systems"
+        ],
+        "summary": "DecryptHub published open-source MIT-licensed tool \"CVE-2026-114015 Capture\" (v1.1.3, desktop and OpenWrt router plugin) demonstrating on-path HTTPS decryption against Apple devices missing the Dec 21 security updates (CVE-2026-114015, CVSS 8.1, CWE-295 certificate validation bypass between BoringSSL and Apple Security framework).",
+        "cves": [
+          "CVE-2026-114015"
+        ],
+        "sources": [
+          {
+            "name": "Dark Web Informer (@DarkWebInformer)",
+            "url": "https://darkwebinformer.com/new-tool-exploits-apple-tls-flaw-cve-2026-114015/"
+          }
+        ]
+      },
+      {
+        "id": "rw-braincipher-arnamarketing-dec31",
+        "title": "Unverified Ransomware Claim: Braincipher Lists arnamarketing.com (1+ TB Healthcare Ops & 160K+ PHI Claimed)",
+        "timestamp": "2026-12-31 04:51 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States",
+          "North America"
+        ],
+        "sectors": [
+          "Healthcare",
+          "Marketing"
+        ],
+        "summary": "Braincipher ransomware group listed arnamarketing.com, claiming 1+ TB of healthcare operations data including 160,000+ PHI records, medical decision documents, employee salary history, and Aetna client pricing. Observed across both Ransomware.live and RansomLook. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/YXJuYW1hcmtldGluZy5jb21AQnJhaW5DaXBoZXI"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/brain%20cipher"
+          }
+        ]
+      },
+      {
+        "id": "rw-rhysida-us-conec-dec31",
+        "title": "Unverified Ransomware Claim: Rhysida Lists US Conec (4.3 TB / 3.78M Files, SSNs, I-9/W-4 & Passports Claimed)",
+        "timestamp": "2026-12-31 04:39 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States",
+          "North America"
+        ],
+        "sectors": [
+          "Manufacturing",
+          "Telecom / Fiber Optics"
+        ],
+        "summary": "Rhysida ransomware group listed U.S. optical interconnect manufacturer US Conec, claiming 4.3 TB (3,787,887 items) including employee PII, SSNs, I-9/W-4 forms, driver licenses, passports, and medical records. Observed across both Ransomware.live and RansomLook. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/VVMgQ29uZWNAcmh5c2lkYQ"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/rhysida"
+          }
+        ]
+      },
+      {
+        "id": "cve-2026-162585-ycode-supabase-auth-bypass-dec31",
+        "title": "CVE-2026-162585: Ycode (< 1.45.11) Missing Authorization Grants Unauthenticated Designer Access via Supabase (CVSS 9.8)",
+        "timestamp": "2026-12-31 04:00 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Web / SaaS"
+        ],
+        "summary": "Ycode prior to 1.45.11 contains a critical missing authorization flaw in lib/roles.ts resolveRole() (CVE-2026-162585, CVSS 3.1 9.8, CWE-862) that assigns a default designer role to self-registered Supabase accounts using the public anon key, exposing form submissions, custom code injection, and API/MCP token generation.",
+        "cves": [
+          "CVE-2026-162585"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/cve-2026-162585-ycode-missing-authorization-flaw-grants-unauthenticated/"
+          }
+        ]
+      },
+      {
+        "id": "dwi-xchanging-italy-financial-firms-dec31",
+        "title": "Italy: Xchanging Italy (DXC Technology) Cyberattack Exposes Customer Data Across ~30 Financial Firms",
+        "timestamp": "2026-12-31 03:03 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Italy",
+          "Europe"
+        ],
+        "sectors": [
+          "Financial",
+          "Supply Chain"
+        ],
+        "summary": "Reuters and Dark Web Informer reported that a late-Sept/early-Oct cyberattack on DXC Technology-owned IT services provider Xchanging Italy exposed customer data across ~30 Italian financial firms—including Deutsche Bank Italy, Intesa Sanpaolo's Eurizon (mutual fund holdings), and Saxo SIM (addresses and SSNs)—with Italy's data protection authority investigating.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Informer (@DarkWebInformer)",
+            "url": "https://darkwebinformer.com/xchanging-italy-cyberattack-hits-dozens-of-financial-firms/"
+          }
+        ]
+      },
       {
         "id": "hkej-reuters-anthropic-cyberattack-blocked-dec31",
         "title": "Anthropic Reportedly Hit by Cyberattack Using Tactics Similar to Google Breach; No Data Compromised",
@@ -332,6 +647,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Canadian Centre for Cyber Security (@cybercentre_ca)",
             "url": "https://cyber.gc.ca/en/alerts-advisories/vmware-security-advisory-av26-1279"
+          },
+          {
+            "name": "CISA Cyber (@CISACyber)",
+            "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
           }
         ]
       },
@@ -361,6 +680,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Canadian Centre for Cyber Security (@cybercentre_ca)",
             "url": "https://cyber.gc.ca/en/alerts-advisories/trellix-security-advisory-av26-1293"
+          },
+          {
+            "name": "CISA Cyber (@CISACyber)",
+            "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
           }
         ]
       },
@@ -380,7 +703,7 @@ export const DIGEST_ARCHIVES = [
           "Cross-Sector",
           "Enterprise Software"
         ],
-        "summary": "CCCS updated advisory AV26-1305 after CISA added four PaperCut NG/MF flaws (< 26.0.8 / < 25.0.15) to KEV on Dec 30: XML-RPC weak authentication CVE-2026-94182 (CVSS 4.0 9.3), deserialization RCE CVE-2026-160619 (CVSS 4.0 9.2, due Jan 2, 2027), API access-control flaw CVE-2026-160616, and path write flaw CVE-2026-160618 (due Jan 13, 2027).",
+        "summary": "CCCS updated advisory AV26-1305 after CISA added four PaperCut NG/MF flaws (< 26.0.8 / < 25.0.15) to KEV on Dec 30: XML-RPC weak authentication CVE-2026-94182 (CVSS 4.0 9.3), deserialization RCE CVE-2026-160619 (CVSS 4.0 9.2, due Jan 2, 2027), API access-control flaw CVE-2026-160616, and path write flaw CVE-2026-160618 (due Jan 13, 2027). Dark Web Informer noted PaperCut confirmed attackers exploited previously unpatched flaws against internet-facing print servers prior to emergency releases 26.0.8 / 25.0.15.",
         "cves": [
           "CVE-2026-94182",
           "CVE-2026-160616",
@@ -391,6 +714,14 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Canadian Centre for Cyber Security (@cybercentre_ca)",
             "url": "https://cyber.gc.ca/en/alerts-advisories/papercut-security-advisory-av26-1305"
+          },
+          {
+            "name": "CISA Cyber (@CISACyber)",
+            "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
+          },
+          {
+            "name": "Dark Web Informer (@DarkWebInformer)",
+            "url": "https://darkwebinformer.com/papercut-zero-days-exploited-in-attacks-on-print-servers/"
           }
         ]
       },
@@ -719,6 +1050,14 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Ransomware.live (incl. map/HKG & map/AUS)",
             "url": "https://www.ransomware.live/id/T3JpZ2luIENyYW5lcyBHcm91cCBQdHkgTHRkQE51bGxTZXQ"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/nullset"
+          },
+          {
+            "name": "Ransomware.live (map/AUS)",
+            "url": "https://www.ransomware.live/map/AUS"
           }
         ]
       },
@@ -744,6 +1083,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Ransomware.live (incl. map/HKG & map/AUS)",
             "url": "https://www.ransomware.live/id/Ti5BLkIgQWNjb3VudGluZyBhbmQgVGF4IFNlcnZpY2VzQE51bGxTZXQ"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/nullset"
           }
         ]
       },
@@ -792,6 +1135,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "The Hacker News (@TheHackersNews)",
             "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html"
+          },
+          {
+            "name": "Cyber Threat Intelligence (@gbhackers_news)",
+            "url": "https://gbhackers.com/fake-chrome-updater/"
           }
         ]
       },
@@ -913,30 +1260,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Cyber Security News (@The_Cyber_News)",
             "url": "https://cybersecuritynews.com/ubiquiti-unifi-os-login-bypass/"
-          }
-        ]
-      },
-      {
-        "id": "gbh-fortinet-brazil-banking-extensions-dec30",
-        "title": "Fortinet Uncovers Malicious Chrome & Edge Extensions Stealing Banking Credentials and OTPs (Brazil)",
-        "timestamp": "2026-12-30 18:54 +08:00",
-        "status": "CONFIRMED",
-        "severity": "HIGH",
-        "category": "Vulnerability & Malware",
-        "regions": [
-          "Brazil",
-          "Latin America"
-        ],
-        "sectors": [
-          "Financial",
-          "Banking"
-        ],
-        "summary": "FortiGuard Labs documented a multistage campaign masquerading as Microsoft components to deploy malicious Chrome and Edge browser extensions paired with a remote-access module to steal banking credentials, session cookies, and OTPs primarily from Brazilian targets.",
-        "cves": [],
-        "sources": [
+          },
           {
             "name": "Cyber Threat Intelligence (@gbhackers_news)",
-            "url": "https://gbhackers.com/malicious-browser-extensions-3/"
+            "url": "https://gbhackers.com/critical-unifi-os-vulnerability/"
           }
         ]
       },
@@ -1022,6 +1349,30 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "RansomLook",
             "url": "https://www.ransomlook.io//group/kodot"
+          }
+        ]
+      },
+      {
+        "id": "gbh-fortinet-brazil-banking-extensions-dec30",
+        "title": "Fortinet Uncovers Malicious Chrome & Edge Extensions Stealing Banking Credentials and OTPs (Brazil)",
+        "timestamp": "2026-12-30 18:54 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Brazil",
+          "Latin America"
+        ],
+        "sectors": [
+          "Financial",
+          "Banking"
+        ],
+        "summary": "FortiGuard Labs documented a multistage campaign masquerading as Microsoft components to deploy malicious Chrome and Edge browser extensions paired with a remote-access module to steal banking credentials, session cookies, and OTPs primarily from Brazilian targets.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Cyber Threat Intelligence (@gbhackers_news)",
+            "url": "https://gbhackers.com/malicious-browser-extensions-3/"
           }
         ]
       },
@@ -1487,6 +1838,30 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
+        "id": "sw-oscar-health-breaches-8-1m-dec30",
+        "title": "US: Oscar Health Discloses Three Separate Data Breaches Impacting 8.1 Million People",
+        "timestamp": "2026-12-30 17:06 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Confirmed Breach",
+        "regions": [
+          "United States",
+          "North America"
+        ],
+        "sectors": [
+          "Healthcare",
+          "Insurance"
+        ],
+        "summary": "US health insurer Oscar Health disclosed three separate data breach incidents exposing contact details, Social Security numbers, and health insurance information of 8.1 million individuals (reported by SecurityWeek).",
+        "cves": [],
+        "sources": [
+          {
+            "name": "SecurityWeek (@SecurityWeek)",
+            "url": "https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/"
+          }
+        ]
+      },
+      {
         "id": "ddw-myhome-ie-cyberattack-phishing-6600-dec30",
         "title": "Ireland: Property Portal MyHome.ie Takes Site Offline After Cyberattack Used to Phish ~6,600 Users",
         "timestamp": "2026-12-30 17:01 +08:00",
@@ -1711,6 +2086,30 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Cyber Security News (@The_Cyber_News)",
             "url": "https://cybersecuritynews.com/hackers-hide-malware-servers-2/"
+          }
+        ]
+      },
+      {
+        "id": "sw-eztaxreturn-breach-2-6m-dec30",
+        "title": "US: Online Tax Platform ezTaxReturn Discloses Data Breach Impacting 2.6 Million People",
+        "timestamp": "2026-12-30 15:23 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "United States",
+          "North America"
+        ],
+        "sectors": [
+          "Financial",
+          "Tax Services"
+        ],
+        "summary": "Online federal and state tax preparation platform ezTaxReturn disclosed a data breach affecting 2.6 million users (reported by SecurityWeek).",
+        "cves": [],
+        "sources": [
+          {
+            "name": "SecurityWeek (@SecurityWeek)",
+            "url": "https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/"
           }
         ]
       },
@@ -2433,29 +2832,6 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
-        "id": "ddw-cuckleaks-sothebys-4662-claim-dec30",
-        "title": "Unverified Leak Claim: \"CuckLeaks\" Claims Free Release of Sotheby's Customer Database (4,662 Individuals)",
-        "timestamp": "2026-12-30 11:16 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "MEDIUM",
-        "category": "Dark Web Claim",
-        "regions": [
-          "United States",
-          "Global"
-        ],
-        "sectors": [
-          "Retail / Luxury"
-        ],
-        "summary": "Actor \"CuckLeaks\" on forum[.]exploit[.]in claimed to release a customer database covering 4,662 individuals associated with Sotheby's after alleged non-payment, providing no samples or file inventory. Unverified claim.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2138112048680571275"
-          }
-        ]
-      },
-      {
         "id": "cve-2026-149358-carel-boss-supervisors-hvac-dec30",
         "title": "Carel Discloses Actively Exploited Weak-Credential Flaw (CVE-2026-149358, CVSS 9.3, KEV) Behind European Supermarket Refrigeration Hacks",
         "timestamp": "2026-12-30 11:12 +08:00",
@@ -3115,6 +3491,168 @@ export const DIGEST_ARCHIVES = [
     ],
     "cves": [
       {
+        "cve": "CVE-2026-13403",
+        "cnvd": null,
+        "product": "Trellix HX Console (< 10.0.5 / < 5.3.3)",
+        "flaw": "Unauthenticated SSRF in PDF generation endpoint via arbitrary code parameter enabling remote command execution",
+        "cvss": 10,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-918",
+        "epss": 0.68,
+        "epssPercentile": 54,
+        "inKev": true,
+        "kevDue": "2027-01-02",
+        "ransomware": "Unknown",
+        "exploitStatus": "Active Exploitation in Chain (CISA KEV Added Dec 30, 2026; Forensic Triage Required)",
+        "isZeroDay": true,
+        "action": "Upgrade Trellix HX appliances to >= 10.0.5 or >= 5.3.3 immediately and perform BOD 26-04 forensic triage."
+      },
+      {
+        "cve": "CVE-2026-19490",
+        "cnvd": null,
+        "product": "Citrix NetScaler ADC & NetScaler Gateway (14.1 <= 73.32 / 13.1 <= 63.21)",
+        "flaw": "Authentication bypass using an alternate path/channel exploited in mass scanning campaigns (94 sessions in 8s)",
+        "cvss": 9.3,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-288",
+        "epss": 74.24,
+        "epssPercentile": 99.5,
+        "inKev": true,
+        "kevDue": "2026-09-12",
+        "ransomware": "Unknown",
+        "exploitStatus": "Mass Exploitation Observed (SOCRadar; CISA KEV added 2026-09-09)",
+        "isZeroDay": true,
+        "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines."
+      },
+      {
+        "cve": "CVE-2026-94182",
+        "cnvd": null,
+        "product": "PaperCut NG/MF (< 26.0.8 / < 25.0.15)",
+        "flaw": "Weak authentication in Release Station XML-RPC allowing unauthenticated token acquisition",
+        "cvss": 9.3,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-1390",
+        "epss": 0.76,
+        "epssPercentile": 57.1,
+        "inKev": true,
+        "kevDue": "2027-01-02",
+        "ransomware": "Unknown",
+        "exploitStatus": "Active Exploitation (CISA KEV Added Dec 30, 2026; Forensic Triage Required)",
+        "isZeroDay": true,
+        "action": "Upgrade PaperCut NG/MF to >= 26.0.8 or >= 25.0.15 immediately and run BOD 26-04 forensic triage."
+      },
+      {
+        "cve": "CVE-2026-107105",
+        "cnvd": null,
+        "product": "Trellix HX Console (< 10.0.5 / < 5.3.3)",
+        "flaw": "Authentication bypass using alternate path/channel enabling arbitrary file upload to security-content directory",
+        "cvss": 9.2,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-288",
+        "epss": 0.8,
+        "epssPercentile": 58.4,
+        "inKev": true,
+        "kevDue": "2027-01-02",
+        "ransomware": "Unknown",
+        "exploitStatus": "Active Exploitation in Chain (CISA KEV Added Dec 30, 2026)",
+        "isZeroDay": true,
+        "action": "Upgrade Trellix HX appliances to >= 10.0.5 or >= 5.3.3 immediately and restrict console network access."
+      },
+      {
+        "cve": "CVE-2026-107101",
+        "cnvd": null,
+        "product": "Trellix HX Console (< 10.0.5 / < 5.3.3)",
+        "flaw": "Authentication bypass via improper Host header validation exposing protected console functions",
+        "cvss": 9.2,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-290",
+        "epss": 0.81,
+        "epssPercentile": 58.7,
+        "inKev": true,
+        "kevDue": "2027-01-02",
+        "ransomware": "Unknown",
+        "exploitStatus": "Active Exploitation in Chain (CISA KEV Added Dec 30, 2026)",
+        "isZeroDay": true,
+        "action": "Upgrade Trellix HX appliances to >= 10.0.5 or >= 5.3.3 immediately and enforce strict Host header filtering."
+      },
+      {
+        "cve": "CVE-2026-160619",
+        "cnvd": null,
+        "product": "PaperCut MF (< 26.0.8 / < 25.0.15)",
+        "flaw": "Deserialization of untrusted data enabling arbitrary code execution with Application Server privileges",
+        "cvss": 9.2,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-502",
+        "epss": 1.48,
+        "epssPercentile": 75.5,
+        "inKev": true,
+        "kevDue": "2027-01-02",
+        "ransomware": "Unknown",
+        "exploitStatus": "Active Exploitation (CISA KEV Added Dec 30, 2026; Forensic Triage Required)",
+        "isZeroDay": true,
+        "action": "Upgrade PaperCut MF to >= 26.0.8 or >= 25.0.15 immediately and audit Application Server directories."
+      },
+      {
+        "cve": "CVE-2026-149566",
+        "cnvd": null,
+        "product": "Broadcom VMware vCenter",
+        "flaw": "OS command injection in sendmail workflow allowing authenticated administrative command execution",
+        "cvss": 7.2,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "HIGH",
+        "cwe": "CWE-78",
+        "epss": 1.26,
+        "epssPercentile": 71.4,
+        "inKev": true,
+        "kevDue": "2027-01-02",
+        "ransomware": "Unknown",
+        "exploitStatus": "Active Exploitation (CISA KEV Added Dec 30, 2026; Forensic Triage Required)",
+        "isZeroDay": true,
+        "action": "Apply Broadcom VMSA-2026-0012 updates immediately and conduct BOD 26-04 forensic triage on vCenter appliances."
+      },
+      {
+        "cve": "CVE-2026-160616",
+        "cnvd": null,
+        "product": "PaperCut NG/MF (< 26.0.8 / < 25.0.15)",
+        "flaw": "Insufficient granularity of access control in external API allowing nonprivileged modification of security settings",
+        "cvss": 7.1,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "HIGH",
+        "cwe": "CWE-1220",
+        "epss": 0.54,
+        "epssPercentile": 46.7,
+        "inKev": true,
+        "kevDue": "2027-01-13",
+        "ransomware": "Unknown",
+        "exploitStatus": "Active Exploitation (CISA KEV Added Dec 30, 2026)",
+        "isZeroDay": true,
+        "action": "Upgrade PaperCut NG/MF to >= 26.0.8 or >= 25.0.15 and review configuration audit logs."
+      },
+      {
+        "cve": "CVE-2026-160618",
+        "cnvd": null,
+        "product": "PaperCut NG/MF (< 26.0.8 / < 25.0.15)",
+        "flaw": "External control of file name or path allowing privileged file write to Application Server directories",
+        "cvss": 5.9,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "MEDIUM",
+        "cwe": "CWE-73",
+        "epss": 0.61,
+        "epssPercentile": 50.8,
+        "inKev": true,
+        "kevDue": "2027-01-13",
+        "ransomware": "Unknown",
+        "exploitStatus": "Active Exploitation (CISA KEV Added Dec 30, 2026)",
+        "isZeroDay": true,
+        "action": "Upgrade PaperCut NG/MF to >= 26.0.8 or >= 25.0.15 and restrict administrative Application Server access."
+      },
+      {
         "cve": "CVE-2026-142748",
         "cnvd": null,
         "product": "Microsoft .NET Framework (ASP.NET / NemesIIS)",
@@ -3124,7 +3662,7 @@ export const DIGEST_ARCHIVES = [
         "severity": "CRITICAL",
         "cwe": "CWE-94",
         "epss": 99.84,
-        "epssPercentile": 99.96,
+        "epssPercentile": 100,
         "inKev": true,
         "kevDue": "2026-12-12",
         "ransomware": "Known",
@@ -3141,8 +3679,8 @@ export const DIGEST_ARCHIVES = [
         "cvssVersion": "CVSS 3.1",
         "severity": "CRITICAL",
         "cwe": "CWE-73 / CWE-94",
-        "epss": 2.96,
-        "epssPercentile": 87.99,
+        "epss": 6.26,
+        "epssPercentile": 94,
         "inKev": true,
         "kevDue": "2027-01-01",
         "ransomware": "Unknown",
@@ -3177,8 +3715,8 @@ export const DIGEST_ARCHIVES = [
         "cvssVersion": "CVSS 4.0",
         "severity": "HIGH",
         "cwe": "CWE-78 / CWE-94",
-        "epss": 0.69,
-        "epssPercentile": 54.23,
+        "epss": 2.11,
+        "epssPercentile": 83,
         "inKev": true,
         "kevDue": "2027-01-01",
         "ransomware": "Unknown",
@@ -3195,7 +3733,7 @@ export const DIGEST_ARCHIVES = [
         "cvssVersion": "CVSS 3.1",
         "severity": "HIGH",
         "cwe": "CWE-552",
-        "epss": 69.86,
+        "epss": 69.75,
         "epssPercentile": 99.4,
         "inKev": true,
         "kevDue": "2027-01-01",
@@ -3203,312 +3741,6 @@ export const DIGEST_ARCHIVES = [
         "exploitStatus": "Active Exploitation (CISA KEV 2026-12-29)",
         "isZeroDay": false,
         "action": "Upgrade GLPI to >= 9.5.2 (GHSA-rm52-jx9h-rwcp) by Jan 1, 2027, verify .htaccess protection, and rotate admin sessions."
-      },
-      {
-        "cve": "CVE-2026-161538",
-        "cnvd": null,
-        "product": "Star Micronics TSP100 (<= 20261202)",
-        "flaw": "Hard-coded credentials in Telnet Service / Web Management Interface enabling full remote takeover",
-        "cvss": 10,
-        "cvssVersion": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "cwe": "CWE-798 / CWE-259",
-        "epss": null,
-        "epssPercentile": null,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Critical Disclosure (CVSS E:P; Not in CISA KEV)",
-        "isZeroDay": false,
-        "action": "Isolate TSP100 printers from untrusted networks, disable Telnet/Web management interfaces, and apply vendor patches."
-      },
-      {
-        "cve": "CVE-2026-89015",
-        "cnvd": null,
-        "product": "DrayTek VigorAP 805 / 905 / 962C (DrayOS5 < 5.1.2)",
-        "flaw": "Pre-authentication bypass in /cgi-bin/webproc.cgi (operation 552 exception list)",
-        "cvss": 9.8,
-        "cvssVersion": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "cwe": "CWE-287",
-        "epss": null,
-        "epssPercentile": null,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Critical Disclosure (Not in CISA KEV)",
-        "isZeroDay": false,
-        "action": "Upgrade DrayTek VigorAP DrayOS5 firmware to 5.1.2+ and restrict management UI access."
-      },
-      {
-        "cve": "CVE-2026-89014",
-        "cnvd": null,
-        "product": "DrayTek VigorAP 805 / 905 / 962C (DrayOS5 < 5.1.2)",
-        "flaw": "Unauthenticated OS command injection in json_proc handler of libseeds.so (/cgi-bin/webproc.cgi op 552)",
-        "cvss": 9.8,
-        "cvssVersion": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "cwe": "CWE-78",
-        "epss": null,
-        "epssPercentile": null,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Critical Disclosure (No Known KEV Entry)",
-        "isZeroDay": false,
-        "action": "Upgrade DrayTek VigorAP DrayOS5 firmware to 5.1.2+ and restrict management UI access."
-      },
-      {
-        "cve": "CVE-2026-136270",
-        "cnvd": null,
-        "product": "GNU C Library (glibc 2.2–2.44)",
-        "flaw": "Unsanitized OUTPUT_CHARSET environment variable passed to AT_SECURE setuid binaries enabling local root escalation",
-        "cvss": 7.8,
-        "cvssVersion": "CVSS 3.1",
-        "severity": "HIGH",
-        "cwe": "CWE-270 / CWE-184",
-        "epss": 0.23,
-        "epssPercentile": 13.94,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Public Disclosure & Exploit Analysis (GLIBC-SA-2026-0033)",
-        "isZeroDay": false,
-        "action": "Apply upstream glibc patch (commit 360590d3) or vendor security updates across Linux hosts."
-      },
-      {
-        "cve": "CVE-2026-161581",
-        "cnvd": null,
-        "product": "Mercury B360G (1.0.5 Build 20241220 Rel.16619)",
-        "flaw": "Incorrect authorization in uhttpdSetPassword of Dms Web Management Daemon allowing remote compromise",
-        "cvss": 10,
-        "cvssVersion": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "cwe": "CWE-863",
-        "epss": null,
-        "epssPercentile": null,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Critical Disclosure (Not in CISA KEV)",
-        "isZeroDay": false,
-        "action": "Restrict router management interfaces from untrusted networks and apply vendor firmware updates."
-      },
-      {
-        "cve": "CVE-2026-159722",
-        "cnvd": null,
-        "product": "WooCommerce Pickup Points & Shipping Labels Plugin (Csomagpontok)",
-        "flaw": "Deserialization of untrusted data enabling PHP object injection",
-        "cvss": 9.8,
-        "cvssVersion": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "cwe": "CWE-502",
-        "epss": null,
-        "epssPercentile": null,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Critical Disclosure (Not in CISA KEV)",
-        "isZeroDay": false,
-        "action": "Update or disable the hungarian-pickup-points-for-woocommerce plugin immediately."
-      },
-      {
-        "cve": "CVE-2026-162356",
-        "cnvd": null,
-        "product": "Ubiquiti UniFi OS (Cloud Keys & Network Video Recorders)",
-        "flaw": "Missing authorization allowing low-privileged network attackers to access data and alter accounts",
-        "cvss": 9.6,
-        "cvssVersion": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "cwe": "CWE-862",
-        "epss": null,
-        "epssPercentile": null,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Critical Disclosure (Not in CISA KEV)",
-        "isZeroDay": false,
-        "action": "Apply Ubiquiti UniFi OS security updates and segment management interfaces from untrusted networks."
-      },
-      {
-        "cve": "CVE-2026-162355",
-        "cnvd": null,
-        "product": "Ubiquiti UniFi OS (Cloud Keys & Network Video Recorders)",
-        "flaw": "External control of file name/path allowing low-privileged network attackers to tamper with user accounts",
-        "cvss": 9.6,
-        "cvssVersion": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "cwe": "CWE-73",
-        "epss": null,
-        "epssPercentile": null,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Critical Disclosure (Not in CISA KEV)",
-        "isZeroDay": false,
-        "action": "Apply Ubiquiti UniFi OS security updates and enforce strict network segmentation."
-      },
-      {
-        "cve": "CVE-2026-61522",
-        "cnvd": null,
-        "product": "Cohere cohere-terrarium (<= 1.0.1)",
-        "flaw": "Pyodide Python sandbox escape via unblocked ctypes module leading to host Node.js RCE",
-        "cvss": 9.3,
-        "cvssVersion": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "cwe": "CWE-693",
-        "epss": null,
-        "epssPercentile": null,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Critical Disclosure (Not in CISA KEV)",
-        "isZeroDay": false,
-        "action": "Upgrade cohere-terrarium past 1.0.1 and isolate code-execution sandboxes."
-      },
-      {
-        "cve": "CVE-2026-126502",
-        "cnvd": null,
-        "product": "TP-Link Omada Software Controller",
-        "flaw": "Unsafe reflective method invocation in internal cluster-coordination service enabling unauthenticated RCE",
-        "cvss": 9.3,
-        "cvssVersion": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "cwe": "CWE-470",
-        "epss": null,
-        "epssPercentile": null,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Critical Disclosure (Not in CISA KEV)",
-        "isZeroDay": false,
-        "action": "Apply TP-Link Omada Software Controller Dec 29 security updates and restrict cluster ports."
-      },
-      {
-        "cve": "CVE-2026-157840",
-        "cnvd": null,
-        "product": "Linux Kernel (2.6.12–7.3.11, \"ConfusedTCP\")",
-        "flaw": "Improper ICMP error lookup for dual-stack IPv6 sockets in tcp_v4_err() / udp_err() causing remote server crash",
-        "cvss": 8.1,
-        "cvssVersion": "CVSS 3.1",
-        "severity": "HIGH",
-        "cwe": null,
-        "epss": null,
-        "epssPercentile": null,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Public Disclosure (Not in CISA KEV)",
-        "isZeroDay": false,
-        "action": "Update Linux kernel to >= 7.4 or distro backports fixing ipv4 ICMP handling for IPv6 sockets."
-      },
-      {
-        "cve": "CVE-2026-23303",
-        "cnvd": null,
-        "product": "F5 BIG-IP (16.1–21.1) & Traffix SDC (5.2.0) / Linux Kernel SMB Client",
-        "flaw": "cifs_set_cifscreds() logs plaintext credentials when debug logging is enabled",
-        "cvss": null,
-        "cvssVersion": "Advisory",
-        "severity": "MEDIUM",
-        "cwe": null,
-        "epss": 0.18,
-        "epssPercentile": 7.73,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Vendor Advisory (GovCERT.HK A26-12-61 / F5 K000161897)",
-        "isZeroDay": false,
-        "action": "Apply F5 K000161897 / Linux kernel fixes and disable CIFS debug logging."
-      },
-      {
-        "cve": "CVE-2026-72896",
-        "cnvd": null,
-        "product": "OpenSSL (3.0 / 3.5 / 4.0 / 4.1)",
-        "flaw": "Silent nonce truncation in provider CCM ciphers when parameters are set after key installation",
-        "cvss": null,
-        "cvssVersion": "Advisory",
-        "severity": "LOW",
-        "cwe": "CWE-323",
-        "epss": null,
-        "epssPercentile": null,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Vendor Advisory (GovCERT.HK A26-12-62)",
-        "isZeroDay": false,
-        "action": "Apply OpenSSL 3.0.25 / 3.5.11 / 4.0.5 / 4.1.2 updates and configure CCM parameters before key setup."
-      },
-      {
-        "cve": "CVE-2026-133887",
-        "cnvd": null,
-        "product": "OpenSSL (1.0.2 / 1.1.1 / 3.0 / 3.5 / 4.0 / 4.1)",
-        "flaw": "NULL pointer dereference when verifying RSA signatures with X9.31 padding on zero results",
-        "cvss": null,
-        "cvssVersion": "Advisory",
-        "severity": "LOW",
-        "cwe": "CWE-476",
-        "epss": null,
-        "epssPercentile": null,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Vendor Advisory (GovCERT.HK A26-12-62)",
-        "isZeroDay": false,
-        "action": "Upgrade to OpenSSL 3.0.25, 3.5.11, 4.0.5, 4.1.2, 1.0.2zu, or 1.1.1zl when released."
-      },
-      {
-        "cve": "CVE-2026-136763",
-        "cnvd": null,
-        "product": "OpenSSL (1.1.1 / 3.0 / 3.5)",
-        "flaw": "GOST key exchange flag persists across renegotiation, bypassing client CertificateVerify check",
-        "cvss": null,
-        "cvssVersion": "Advisory",
-        "severity": "LOW",
-        "cwe": "CWE-295",
-        "epss": null,
-        "epssPercentile": null,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Vendor Advisory (GovCERT.HK A26-12-62)",
-        "isZeroDay": false,
-        "action": "Upgrade OpenSSL to 3.0.25, 3.5.11, or 1.1.1zl and disable legacy GOST cipher suites."
-      },
-      {
-        "cve": "CVE-2026-107495",
-        "cnvd": null,
-        "product": "OpenSSL (1.0.2 / 1.1.1 / 3.0 / 3.5 / 4.0 / 4.1)",
-        "flaw": "Multi-call CCM AAD authentication only authenticates the final EVP_EncryptUpdate/DecryptUpdate chunk",
-        "cvss": null,
-        "cvssVersion": "Advisory",
-        "severity": "LOW",
-        "cwe": "CWE-354",
-        "epss": null,
-        "epssPercentile": null,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Vendor Advisory (GovCERT.HK A26-12-62)",
-        "isZeroDay": false,
-        "action": "Upgrade to OpenSSL 3.0.25, 3.5.11, 4.0.5, 4.1.2, 1.0.2zu, or 1.1.1zl."
-      },
-      {
-        "cve": "CVE-2026-160777",
-        "cnvd": null,
-        "product": "HaloPSA (< 2.250.115 / Beta < 2.264.9)",
-        "flaw": "Unauthenticated authentication bypass in /api/Tickets via Slack import flags (_isimport / _importtype)",
-        "cvss": 9.8,
-        "cvssVersion": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "cwe": "CWE-288",
-        "epss": 1.45,
-        "epssPercentile": 74.93,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Active Exploitation in the Wild (CCCS AV26-1308)",
-        "isZeroDay": true,
-        "action": "Upgrade HaloPSA to >= 2.250.115 or Beta >= 2.264.9 immediately and audit /api/Tickets logs for unauthorized access."
       },
       {
         "cve": "CVE-2026-81735",
@@ -3529,40 +3761,148 @@ export const DIGEST_ARCHIVES = [
         "action": "Build from patched GitHub commit c2ad42e3, bind MCP HTTP/SSE servers to localhost only, and disable unauthenticated HTTP mode."
       },
       {
-        "cve": "CVE-2026-162357",
+        "cve": "CVE-2026-160777",
         "cnvd": null,
-        "product": "Ubiquiti UniFi OS (Cloud Keys & NVRs < 6.1.13)",
-        "flaw": "Session isolation failure enabling unauthenticated network-based login bypass (Advisory Bulletin 075)",
-        "cvss": 9,
+        "product": "HaloPSA (< 2.250.115 / Beta < 2.264.9)",
+        "flaw": "Unauthenticated authentication bypass in /api/Tickets via Slack import flags (_isimport / _importtype)",
+        "cvss": 9.8,
         "cvssVersion": "CVSS 3.1",
         "severity": "CRITICAL",
-        "cwe": "CWE-488",
-        "epss": 0.66,
-        "epssPercentile": 53.28,
+        "cwe": "CWE-288",
+        "epss": 1.45,
+        "epssPercentile": 74.9,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Active Exploitation in the Wild (CCCS AV26-1308)",
+        "isZeroDay": true,
+        "action": "Upgrade HaloPSA to >= 2.250.115 or Beta >= 2.264.9 immediately and audit /api/Tickets logs for unauthorized access."
+      },
+      {
+        "cve": "CVE-2026-161538",
+        "cnvd": null,
+        "product": "Star Micronics TSP100 (<= 20261202)",
+        "flaw": "Hard-coded credentials in Telnet Service / Web Management Interface enabling full remote takeover",
+        "cvss": 10,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-798 / CWE-259",
+        "epss": 0.86,
+        "epssPercentile": 60.4,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Critical Disclosure (CVSS E:P; Not in CISA KEV)",
+        "isZeroDay": false,
+        "action": "Isolate TSP100 printers from untrusted networks, disable Telnet/Web management interfaces, and apply vendor patches."
+      },
+      {
+        "cve": "CVE-2026-161581",
+        "cnvd": null,
+        "product": "Mercury B360G (1.0.5 Build 20241220 Rel.16619)",
+        "flaw": "Incorrect authorization in uhttpdSetPassword of Dms Web Management Daemon allowing remote compromise",
+        "cvss": 10,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-863",
+        "epss": 0.96,
+        "epssPercentile": 63.4,
         "inKev": false,
         "kevDue": null,
         "ransomware": "Unknown",
         "exploitStatus": "Critical Disclosure (Not in CISA KEV)",
         "isZeroDay": false,
-        "action": "Upgrade UniFi OS / Cloud Keys / NVRs to >= 6.1.13 and restrict management plane network exposure."
+        "action": "Restrict router management interfaces from untrusted networks and apply vendor firmware updates."
       },
       {
-        "cve": "CVE-2026-157642",
+        "cve": "CVE-2026-162124",
         "cnvd": null,
-        "product": "Linux Kernel (\"BunkerBuster\" netfilter IPv6)",
-        "flaw": "nf_ct_frag6_reasm() resets transport header to fragment header allowing host firewall bypass over IPv6",
-        "cvss": null,
-        "cvssVersion": "Advisory",
-        "severity": "HIGH",
-        "cwe": null,
-        "epss": 0.84,
-        "epssPercentile": 59.62,
+        "product": "Universidad de Chile SUCHAI Flight Software (<= 3.0.0.rc-2)",
+        "flaw": "Remote OS command injection in tm_merge_file() (src/system/cmdTM.c) via file_name argument",
+        "cvss": 10,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-78 / CWE-77",
+        "epss": null,
+        "epssPercentile": null,
         "inKev": false,
         "kevDue": null,
         "ransomware": "Unknown",
-        "exploitStatus": "Public Disclosure & PoC (Fixed in 6.6.166 / 6.12.123 / 6.18.69 / 7.3.10 / 7.4)",
+        "exploitStatus": "Critical Disclosure (Public Exploit PoC E:P; Not in CISA KEV)",
         "isZeroDay": false,
-        "action": "Upgrade Linux kernels to >= 6.6.166 / 6.12.123 / 6.18.69 / 7.3.10 / 7.4 or distro security backports."
+        "action": "Sanitize file_name parameters in cmdTM.c tm_merge_file() and isolate telemetry command interfaces."
+      },
+      {
+        "cve": "CVE-2026-162177",
+        "cnvd": null,
+        "product": "Mercury MNVR816 (3.0.1.0.6)",
+        "flaw": "Stack-based buffer overflow in /usr/bin/dsd via timezone argument with public exploit PoC",
+        "cvss": 9.9,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-121 / CWE-119",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public Exploit PoC (Unpatched / No Vendor Response; Not in CISA KEV)",
+        "isZeroDay": false,
+        "action": "Isolate Mercury MNVR816 devices from untrusted networks and restrict access to /usr/bin/dsd services."
+      },
+      {
+        "cve": "CVE-2026-89015",
+        "cnvd": null,
+        "product": "DrayTek VigorAP 805 / 905 / 962C (DrayOS5 < 5.1.2)",
+        "flaw": "Pre-authentication bypass in /cgi-bin/webproc.cgi (operation 552 exception list)",
+        "cvss": 9.8,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-287",
+        "epss": 1.14,
+        "epssPercentile": 68.5,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Critical Disclosure (Not in CISA KEV)",
+        "isZeroDay": false,
+        "action": "Upgrade DrayTek VigorAP DrayOS5 firmware to 5.1.2+ and restrict management UI access."
+      },
+      {
+        "cve": "CVE-2026-89014",
+        "cnvd": null,
+        "product": "DrayTek VigorAP 805 / 905 / 962C (DrayOS5 < 5.1.2)",
+        "flaw": "Unauthenticated OS command injection in json_proc handler of libseeds.so (/cgi-bin/webproc.cgi op 552)",
+        "cvss": 9.8,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-78",
+        "epss": 3.08,
+        "epssPercentile": 88.5,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Critical Disclosure (No Known KEV Entry)",
+        "isZeroDay": false,
+        "action": "Upgrade DrayTek VigorAP DrayOS5 firmware to 5.1.2+ and restrict management UI access."
+      },
+      {
+        "cve": "CVE-2026-159722",
+        "cnvd": null,
+        "product": "WooCommerce Pickup Points & Shipping Labels Plugin (Csomagpontok)",
+        "flaw": "Deserialization of untrusted data enabling PHP object injection",
+        "cvss": 9.8,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-502",
+        "epss": 0.43,
+        "epssPercentile": 38.4,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Critical Disclosure (Not in CISA KEV)",
+        "isZeroDay": false,
+        "action": "Update or disable the hungarian-pickup-points-for-woocommerce plugin immediately."
       },
       {
         "cve": "CVE-2026-147485",
@@ -3619,42 +3959,6 @@ export const DIGEST_ARCHIVES = [
         "action": "Upgrade COPA-DATA zenon to >= 16 build 714421, rotate zenOnSrv SQL credentials, and isolate OT/SQL ports."
       },
       {
-        "cve": "CVE-2026-162124",
-        "cnvd": null,
-        "product": "Universidad de Chile SUCHAI Flight Software (<= 3.0.0.rc-2)",
-        "flaw": "Remote OS command injection in tm_merge_file() (src/system/cmdTM.c) via file_name argument",
-        "cvss": 10,
-        "cvssVersion": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "cwe": "CWE-78 / CWE-77",
-        "epss": null,
-        "epssPercentile": null,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Critical Disclosure (Public Exploit PoC E:P; Not in CISA KEV)",
-        "isZeroDay": false,
-        "action": "Sanitize file_name parameters in cmdTM.c tm_merge_file() and isolate telemetry command interfaces."
-      },
-      {
-        "cve": "CVE-2026-19490",
-        "cnvd": null,
-        "product": "Citrix NetScaler ADC & NetScaler Gateway (14.1 <= 73.32 / 13.1 <= 63.21)",
-        "flaw": "Authentication bypass using an alternate path/channel exploited in mass scanning campaigns (94 sessions in 8s)",
-        "cvss": 9.3,
-        "cvssVersion": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "cwe": "CWE-288",
-        "epss": 74.24,
-        "epssPercentile": 99.51,
-        "inKev": true,
-        "kevDue": "2026-09-12",
-        "ransomware": "Unknown",
-        "exploitStatus": "Mass Exploitation Observed (SOCRadar; CISA KEV added 2026-09-09)",
-        "isZeroDay": true,
-        "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines."
-      },
-      {
         "cve": "CVE-2026-162631",
         "cnvd": null,
         "product": "eProsima Fast DDS (< 2.6.13 / 2.14.8 / 3.2.6 / 3.6.3)",
@@ -3691,22 +3995,184 @@ export const DIGEST_ARCHIVES = [
         "action": "Upgrade Robustel M1200 firmware to >= 5.3.7 and block WAN access to the web management interface."
       },
       {
-        "cve": "CVE-2026-162177",
+        "cve": "CVE-2026-162577",
         "cnvd": null,
-        "product": "Mercury MNVR816 (3.0.1.0.6)",
-        "flaw": "Stack-based buffer overflow in /usr/bin/dsd via timezone argument with public exploit PoC",
-        "cvss": 9.9,
+        "product": "Youtube-dl-REST (<= commit 77078080f)",
+        "flaw": "Unauthenticated OS command injection in POST /y2b/subtitle via commented-out locale validation passed to Node.js execSync",
+        "cvss": 9.8,
         "cvssVersion": "CVSS 3.1",
         "severity": "CRITICAL",
-        "cwe": "CWE-121 / CWE-119",
+        "cwe": "CWE-78",
         "epss": null,
         "epssPercentile": null,
         "inKev": false,
         "kevDue": null,
         "ransomware": "Unknown",
-        "exploitStatus": "Public Exploit PoC (Unpatched / No Vendor Response; Not in CISA KEV)",
+        "exploitStatus": "Critical Disclosure (No Official Patch; Not in CISA KEV)",
         "isZeroDay": false,
-        "action": "Isolate Mercury MNVR816 devices from untrusted networks and restrict access to /usr/bin/dsd services."
+        "action": "Isolate Youtube-dl-REST APIs from WAN, enforce strict locale allowlisting, and replace execSync with execFile."
+      },
+      {
+        "cve": "CVE-2026-162585",
+        "cnvd": null,
+        "product": "Ycode (< 1.45.11)",
+        "flaw": "Missing authorization in lib/roles.ts resolveRole() grants designer privileges to self-registered Supabase anon accounts",
+        "cvss": 9.8,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-862",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Critical Disclosure (Patched in 1.45.11; Not in CISA KEV)",
+        "isZeroDay": false,
+        "action": "Upgrade Ycode to >= 1.45.11, restrict public Supabase self-registration, and audit designer accounts and MCP/API tokens."
+      },
+      {
+        "cve": "CVE-2026-162356",
+        "cnvd": null,
+        "product": "Ubiquiti UniFi OS (Cloud Keys & Network Video Recorders)",
+        "flaw": "Missing authorization allowing low-privileged network attackers to access data and alter accounts",
+        "cvss": 9.6,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-862",
+        "epss": 0.52,
+        "epssPercentile": 45.3,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Critical Disclosure (Not in CISA KEV)",
+        "isZeroDay": false,
+        "action": "Apply Ubiquiti UniFi OS security updates and segment management interfaces from untrusted networks."
+      },
+      {
+        "cve": "CVE-2026-162355",
+        "cnvd": null,
+        "product": "Ubiquiti UniFi OS (Cloud Keys & Network Video Recorders)",
+        "flaw": "External control of file name/path allowing low-privileged network attackers to tamper with user accounts",
+        "cvss": 9.6,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-73",
+        "epss": 0.52,
+        "epssPercentile": 45.7,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Critical Disclosure (Not in CISA KEV)",
+        "isZeroDay": false,
+        "action": "Apply Ubiquiti UniFi OS security updates and enforce strict network segmentation."
+      },
+      {
+        "cve": "CVE-2026-61522",
+        "cnvd": null,
+        "product": "Cohere cohere-terrarium (<= 1.0.1)",
+        "flaw": "Pyodide Python sandbox escape via unblocked ctypes module leading to host Node.js RCE",
+        "cvss": 9.3,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-693",
+        "epss": 0.74,
+        "epssPercentile": 56.3,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Critical Disclosure (Not in CISA KEV)",
+        "isZeroDay": false,
+        "action": "Upgrade cohere-terrarium past 1.0.1 and isolate code-execution sandboxes."
+      },
+      {
+        "cve": "CVE-2026-126502",
+        "cnvd": null,
+        "product": "TP-Link Omada Software Controller",
+        "flaw": "Unsafe reflective method invocation in internal cluster-coordination service enabling unauthenticated RCE",
+        "cvss": 9.3,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-470",
+        "epss": 1.28,
+        "epssPercentile": 71.9,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Critical Disclosure (Not in CISA KEV)",
+        "isZeroDay": false,
+        "action": "Apply TP-Link Omada Software Controller Dec 29 security updates and restrict cluster ports."
+      },
+      {
+        "cve": "CVE-2026-162357",
+        "cnvd": null,
+        "product": "Ubiquiti UniFi OS (Cloud Keys & NVRs < 6.1.13)",
+        "flaw": "Session isolation failure enabling unauthenticated network-based login bypass (Advisory Bulletin 075)",
+        "cvss": 9,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-488",
+        "epss": 0.66,
+        "epssPercentile": 53.3,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Critical Disclosure (Not in CISA KEV)",
+        "isZeroDay": false,
+        "action": "Upgrade UniFi OS / Cloud Keys / NVRs to >= 6.1.13 and restrict management plane network exposure."
+      },
+      {
+        "cve": "CVE-2026-157840",
+        "cnvd": null,
+        "product": "Linux Kernel (2.6.12–7.3.11, \"ConfusedTCP\")",
+        "flaw": "Improper ICMP error lookup for dual-stack IPv6 sockets in tcp_v4_err() / udp_err() causing remote server crash",
+        "cvss": 8.1,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "HIGH",
+        "cwe": null,
+        "epss": 0.88,
+        "epssPercentile": 61.1,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public Disclosure (Not in CISA KEV)",
+        "isZeroDay": false,
+        "action": "Update Linux kernel to >= 7.4 or distro backports fixing ipv4 ICMP handling for IPv6 sockets."
+      },
+      {
+        "cve": "CVE-2026-114015",
+        "cnvd": null,
+        "product": "Apple iOS / iPadOS / macOS / Safari (< Dec 21, 2026 updates)",
+        "flaw": "TLS certificate validation bypass between BoringSSL and Apple Security framework allowing on-path HTTPS decryption (public Capture exploit tool released)",
+        "cvss": 8.1,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "HIGH",
+        "cwe": "CWE-295",
+        "epss": 1.53,
+        "epssPercentile": 76.3,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public Exploit Tool Released (\"CVE-2026-114015 Capture\" v1.1.3; Patched Dec 21, 2026)",
+        "isZeroDay": false,
+        "action": "Immediately apply Apple Dec 21 security updates (iOS/iPadOS 27.3.1 / 18.7.13, macOS Golden Gate 27.3.1 / Sequoia, Safari 27.3.1)."
+      },
+      {
+        "cve": "CVE-2026-136270",
+        "cnvd": null,
+        "product": "GNU C Library (glibc 2.2–2.44)",
+        "flaw": "Unsanitized OUTPUT_CHARSET environment variable passed to AT_SECURE setuid binaries enabling local root escalation",
+        "cvss": 7.8,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "HIGH",
+        "cwe": "CWE-270 / CWE-184",
+        "epss": 0.25,
+        "epssPercentile": 17,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public Disclosure & Exploit Analysis (GLIBC-SA-2026-0033)",
+        "isZeroDay": false,
+        "action": "Apply upstream glibc patch (commit 360590d3) or vendor security updates across Linux hosts."
       },
       {
         "cve": "CVE-2026-149407",
@@ -3718,7 +4184,7 @@ export const DIGEST_ARCHIVES = [
         "severity": "HIGH",
         "cwe": "CWE-653",
         "epss": 14.63,
-        "epssPercentile": 96.86,
+        "epssPercentile": 96.9,
         "inKev": false,
         "kevDue": null,
         "ransomware": "Unknown",
@@ -3727,160 +4193,124 @@ export const DIGEST_ARCHIVES = [
         "action": "Upgrade Apache Syncope to fixed releases, remove ConnId CMD bundle if unused, and never expose admin demo credentials."
       },
       {
-        "cve": "CVE-2026-149566",
+        "cve": "CVE-2026-23303",
         "cnvd": null,
-        "product": "Broadcom VMware vCenter",
-        "flaw": "OS command injection in sendmail workflow allowing authenticated administrative command execution",
-        "cvss": 7.2,
-        "cvssVersion": "CVSS 3.1",
-        "severity": "HIGH",
-        "cwe": "CWE-78",
-        "epss": 1.26,
-        "epssPercentile": 71.44,
-        "inKev": true,
-        "kevDue": "2027-01-02",
-        "ransomware": "Unknown",
-        "exploitStatus": "Active Exploitation (CISA KEV Added Dec 30, 2026; Forensic Triage Required)",
-        "isZeroDay": true,
-        "action": "Apply Broadcom VMSA-2026-0012 updates immediately and conduct BOD 26-04 forensic triage on vCenter appliances."
-      },
-      {
-        "cve": "CVE-2026-107105",
-        "cnvd": null,
-        "product": "Trellix HX Console (< 10.0.5 / < 5.3.3)",
-        "flaw": "Authentication bypass using alternate path/channel enabling arbitrary file upload to security-content directory",
-        "cvss": 9.2,
-        "cvssVersion": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "cwe": "CWE-288",
-        "epss": 0.8,
-        "epssPercentile": 58.41,
-        "inKev": true,
-        "kevDue": "2027-01-02",
-        "ransomware": "Unknown",
-        "exploitStatus": "Active Exploitation in Chain (CISA KEV Added Dec 30, 2026)",
-        "isZeroDay": true,
-        "action": "Upgrade Trellix HX appliances to >= 10.0.5 or >= 5.3.3 immediately and restrict console network access."
-      },
-      {
-        "cve": "CVE-2026-13403",
-        "cnvd": null,
-        "product": "Trellix HX Console (< 10.0.5 / < 5.3.3)",
-        "flaw": "Unauthenticated SSRF in PDF generation endpoint via arbitrary code parameter enabling remote command execution",
-        "cvss": 10,
-        "cvssVersion": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "cwe": "CWE-918",
-        "epss": 0.68,
-        "epssPercentile": 54.02,
-        "inKev": true,
-        "kevDue": "2027-01-02",
-        "ransomware": "Unknown",
-        "exploitStatus": "Active Exploitation in Chain (CISA KEV Added Dec 30, 2026; Forensic Triage Required)",
-        "isZeroDay": true,
-        "action": "Upgrade Trellix HX appliances to >= 10.0.5 or >= 5.3.3 immediately and perform BOD 26-04 forensic triage."
-      },
-      {
-        "cve": "CVE-2026-107101",
-        "cnvd": null,
-        "product": "Trellix HX Console (< 10.0.5 / < 5.3.3)",
-        "flaw": "Authentication bypass via improper Host header validation exposing protected console functions",
-        "cvss": 9.2,
-        "cvssVersion": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "cwe": "CWE-290",
-        "epss": 0.81,
-        "epssPercentile": 58.72,
-        "inKev": true,
-        "kevDue": "2027-01-02",
-        "ransomware": "Unknown",
-        "exploitStatus": "Active Exploitation in Chain (CISA KEV Added Dec 30, 2026)",
-        "isZeroDay": true,
-        "action": "Upgrade Trellix HX appliances to >= 10.0.5 or >= 5.3.3 immediately and enforce strict Host header filtering."
-      },
-      {
-        "cve": "CVE-2026-94182",
-        "cnvd": null,
-        "product": "PaperCut NG/MF (< 26.0.8 / < 25.0.15)",
-        "flaw": "Weak authentication in Release Station XML-RPC allowing unauthenticated token acquisition",
-        "cvss": 9.3,
-        "cvssVersion": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "cwe": "CWE-1390",
-        "epss": 0.76,
-        "epssPercentile": 57.11,
-        "inKev": true,
-        "kevDue": "2027-01-02",
-        "ransomware": "Unknown",
-        "exploitStatus": "Active Exploitation (CISA KEV Added Dec 30, 2026; Forensic Triage Required)",
-        "isZeroDay": true,
-        "action": "Upgrade PaperCut NG/MF to >= 26.0.8 or >= 25.0.15 immediately and run BOD 26-04 forensic triage."
-      },
-      {
-        "cve": "CVE-2026-160619",
-        "cnvd": null,
-        "product": "PaperCut MF (< 26.0.8 / < 25.0.15)",
-        "flaw": "Deserialization of untrusted data enabling arbitrary code execution with Application Server privileges",
-        "cvss": 9.2,
-        "cvssVersion": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "cwe": "CWE-502",
-        "epss": 1.48,
-        "epssPercentile": 75.52,
-        "inKev": true,
-        "kevDue": "2027-01-02",
-        "ransomware": "Unknown",
-        "exploitStatus": "Active Exploitation (CISA KEV Added Dec 30, 2026; Forensic Triage Required)",
-        "isZeroDay": true,
-        "action": "Upgrade PaperCut MF to >= 26.0.8 or >= 25.0.15 immediately and audit Application Server directories."
-      },
-      {
-        "cve": "CVE-2026-160616",
-        "cnvd": null,
-        "product": "PaperCut NG/MF (< 26.0.8 / < 25.0.15)",
-        "flaw": "Insufficient granularity of access control in external API allowing nonprivileged modification of security settings",
-        "cvss": 7.1,
-        "cvssVersion": "CVSS 4.0",
-        "severity": "HIGH",
-        "cwe": "CWE-1220",
-        "epss": 0.54,
-        "epssPercentile": 46.75,
-        "inKev": true,
-        "kevDue": "2027-01-13",
-        "ransomware": "Unknown",
-        "exploitStatus": "Active Exploitation (CISA KEV Added Dec 30, 2026)",
-        "isZeroDay": true,
-        "action": "Upgrade PaperCut NG/MF to >= 26.0.8 or >= 25.0.15 and review configuration audit logs."
-      },
-      {
-        "cve": "CVE-2026-160618",
-        "cnvd": null,
-        "product": "PaperCut NG/MF (< 26.0.8 / < 25.0.15)",
-        "flaw": "External control of file name or path allowing privileged file write to Application Server directories",
-        "cvss": 5.9,
-        "cvssVersion": "CVSS 4.0",
+        "product": "F5 BIG-IP (16.1–21.1) & Traffix SDC (5.2.0) / Linux Kernel SMB Client",
+        "flaw": "cifs_set_cifscreds() logs plaintext credentials when debug logging is enabled",
+        "cvss": null,
+        "cvssVersion": "Advisory",
         "severity": "MEDIUM",
-        "cwe": "CWE-73",
-        "epss": 0.61,
-        "epssPercentile": 50.77,
-        "inKev": true,
-        "kevDue": "2027-01-13",
+        "cwe": null,
+        "epss": 0.18,
+        "epssPercentile": 7.7,
+        "inKev": false,
+        "kevDue": null,
         "ransomware": "Unknown",
-        "exploitStatus": "Active Exploitation (CISA KEV Added Dec 30, 2026)",
-        "isZeroDay": true,
-        "action": "Upgrade PaperCut NG/MF to >= 26.0.8 or >= 25.0.15 and restrict administrative Application Server access."
+        "exploitStatus": "Vendor Advisory (GovCERT.HK A26-12-61 / F5 K000161897)",
+        "isZeroDay": false,
+        "action": "Apply F5 K000161897 / Linux kernel fixes and disable CIFS debug logging."
+      },
+      {
+        "cve": "CVE-2026-72896",
+        "cnvd": null,
+        "product": "OpenSSL (3.0 / 3.5 / 4.0 / 4.1)",
+        "flaw": "Silent nonce truncation in provider CCM ciphers when parameters are set after key installation",
+        "cvss": null,
+        "cvssVersion": "Advisory",
+        "severity": "LOW",
+        "cwe": "CWE-323",
+        "epss": 0.25,
+        "epssPercentile": 16.8,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Vendor Advisory (GovCERT.HK A26-12-62)",
+        "isZeroDay": false,
+        "action": "Apply OpenSSL 3.0.25 / 3.5.11 / 4.0.5 / 4.1.2 updates and configure CCM parameters before key setup."
+      },
+      {
+        "cve": "CVE-2026-133887",
+        "cnvd": null,
+        "product": "OpenSSL (1.0.2 / 1.1.1 / 3.0 / 3.5 / 4.0 / 4.1)",
+        "flaw": "NULL pointer dereference when verifying RSA signatures with X9.31 padding on zero results",
+        "cvss": null,
+        "cvssVersion": "Advisory",
+        "severity": "LOW",
+        "cwe": "CWE-476",
+        "epss": 0.96,
+        "epssPercentile": 63.5,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Vendor Advisory (GovCERT.HK A26-12-62)",
+        "isZeroDay": false,
+        "action": "Upgrade to OpenSSL 3.0.25, 3.5.11, 4.0.5, 4.1.2, 1.0.2zu, or 1.1.1zl when released."
+      },
+      {
+        "cve": "CVE-2026-136763",
+        "cnvd": null,
+        "product": "OpenSSL (1.1.1 / 3.0 / 3.5)",
+        "flaw": "GOST key exchange flag persists across renegotiation, bypassing client CertificateVerify check",
+        "cvss": null,
+        "cvssVersion": "Advisory",
+        "severity": "LOW",
+        "cwe": "CWE-295",
+        "epss": 0.27,
+        "epssPercentile": 19.5,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Vendor Advisory (GovCERT.HK A26-12-62)",
+        "isZeroDay": false,
+        "action": "Upgrade OpenSSL to 3.0.25, 3.5.11, or 1.1.1zl and disable legacy GOST cipher suites."
+      },
+      {
+        "cve": "CVE-2026-107495",
+        "cnvd": null,
+        "product": "OpenSSL (1.0.2 / 1.1.1 / 3.0 / 3.5 / 4.0 / 4.1)",
+        "flaw": "Multi-call CCM AAD authentication only authenticates the final EVP_EncryptUpdate/DecryptUpdate chunk",
+        "cvss": null,
+        "cvssVersion": "Advisory",
+        "severity": "LOW",
+        "cwe": "CWE-354",
+        "epss": 0.27,
+        "epssPercentile": 18.9,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Vendor Advisory (GovCERT.HK A26-12-62)",
+        "isZeroDay": false,
+        "action": "Upgrade to OpenSSL 3.0.25, 3.5.11, 4.0.5, 4.1.2, 1.0.2zu, or 1.1.1zl."
+      },
+      {
+        "cve": "CVE-2026-157642",
+        "cnvd": null,
+        "product": "Linux Kernel (\"BunkerBuster\" netfilter IPv6)",
+        "flaw": "nf_ct_frag6_reasm() resets transport header to fragment header allowing host firewall bypass over IPv6",
+        "cvss": null,
+        "cvssVersion": "Advisory",
+        "severity": "HIGH",
+        "cwe": null,
+        "epss": 0.83,
+        "epssPercentile": 59.6,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public Disclosure & PoC (Fixed in 6.6.166 / 6.12.123 / 6.18.69 / 7.3.10 / 7.4)",
+        "isZeroDay": false,
+        "action": "Upgrade Linux kernels to >= 6.6.166 / 6.12.123 / 6.18.69 / 7.3.10 / 7.4 or distro security backports."
       }
     ],
     "sourceStats": [
       {
         "name": "Dark Web Informer (@DarkWebInformer)",
         "group": "X.com (16)",
-        "raw": 5,
+        "raw": 8,
         "excl": 0,
-        "merged": 1,
-        "unique": 5,
-        "exclusive": 4,
-        "status": "OK (HTTP/RSS; 4 new + 1 ASF merge)"
+        "merged": 2,
+        "unique": 8,
+        "exclusive": 6,
+        "status": "OK (HTTP/RSS; Apple TLS Tool, Xchanging Italy, PaperCut)"
       },
       {
         "name": "Dark Web Intelligence (@DailyDarkWeb)",
@@ -3890,7 +4320,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 6,
         "unique": 20,
         "exclusive": 14,
-        "status": "PARTIAL at 03:00 (RSS stale Apr 2026; Chrome DevToolsActivePort unavailable)"
+        "status": "PARTIAL at 07:00 (RSS stale Apr 2026; DevToolsActivePort unavailable)"
       },
       {
         "name": "Cyber Security News (@The_Cyber_News)",
@@ -3900,7 +4330,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 4,
         "unique": 8,
         "exclusive": 4,
-        "status": "BLOCKED at 03:00 (HTTP 520; Chrome DevToolsActivePort unavailable)"
+        "status": "BLOCKED at 07:00 (HTTP 520; DevToolsActivePort unavailable)"
       },
       {
         "name": "The Hacker News (@TheHackersNews)",
@@ -3920,7 +4350,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 1,
         "exclusive": 1,
-        "status": "BLOCKED at 03:00 (CF 403; Chrome DevToolsActivePort unavailable)"
+        "status": "BLOCKED at 07:00 (CF 403; DevToolsActivePort unavailable)"
       },
       {
         "name": "Hackmanac (@H4ckmanac)",
@@ -3930,15 +4360,15 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "BLOCKED at 03:00 (HTTP 403; Chrome DevToolsActivePort unavailable)"
+        "status": "BLOCKED at 07:00 (HTTP 403; DevToolsActivePort unavailable)"
       },
       {
         "name": "Cyber Threat Intelligence (@gbhackers_news)",
         "group": "X.com (16)",
-        "raw": 9,
+        "raw": 11,
         "excl": 1,
-        "merged": 2,
-        "unique": 8,
+        "merged": 4,
+        "unique": 10,
         "exclusive": 6,
         "status": "OK (HTTP/RSS)"
       },
@@ -3950,7 +4380,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "BLOCKED at 03:00 (Chrome DevToolsActivePort unavailable)"
+        "status": "BLOCKED at 07:00 (DevToolsActivePort unavailable)"
       },
       {
         "name": "HKEPC (@hkepcmedia)",
@@ -3970,27 +4400,27 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "BLOCKED at 03:00 (Chrome DevToolsActivePort unavailable)"
+        "status": "BLOCKED at 07:00 (DevToolsActivePort unavailable)"
       },
       {
         "name": "The Hacker Wire (@TheHackerWire)",
         "group": "X.com (16)",
-        "raw": 15,
+        "raw": 17,
         "excl": 0,
         "merged": 0,
-        "unique": 15,
-        "exclusive": 14,
-        "status": "OK (HTTP/RSS; 3 critical CVEs)"
+        "unique": 17,
+        "exclusive": 16,
+        "status": "OK (HTTP/RSS; +CVE-2026-162577 & CVE-2026-162585)"
       },
       {
         "name": "CISA Cyber (@CISACyber)",
         "group": "X.com (16)",
-        "raw": 0,
+        "raw": 1,
         "excl": 0,
-        "merged": 0,
-        "unique": 0,
+        "merged": 1,
+        "unique": 3,
         "exclusive": 0,
-        "status": "OK (HTTP/RSS; 0 In Window)"
+        "status": "OK (HTTP/RSS; 8-KEV Alert Merged)"
       },
       {
         "name": "Canadian Centre for Cyber Security (@cybercentre_ca)",
@@ -4025,18 +4455,18 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "SecurityWeek (@SecurityWeek)",
         "group": "X.com (16)",
-        "raw": 1,
+        "raw": 3,
         "excl": 0,
         "merged": 1,
-        "unique": 1,
-        "exclusive": 0,
-        "status": "OK (HTTP/RSS; CISA KEV 7-flaw roundup merged)"
+        "unique": 3,
+        "exclusive": 2,
+        "status": "OK (HTTP/RSS; Oscar Health 8.1M & ezTaxReturn 2.6M)"
       },
       {
         "name": "HK01",
         "group": "Hong Kong (18)",
-        "raw": 33,
-        "excl": 32,
+        "raw": 40,
+        "excl": 39,
         "merged": 1,
         "unique": 1,
         "exclusive": 0,
@@ -4045,12 +4475,12 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "HKEJ",
         "group": "Hong Kong (18)",
-        "raw": 80,
-        "excl": 74,
+        "raw": 87,
+        "excl": 80,
         "merged": 4,
-        "unique": 6,
-        "exclusive": 2,
-        "status": "OK (HTTP instantnews; 2 cyber + 12 non-cyber excl. at 03:00)"
+        "unique": 7,
+        "exclusive": 3,
+        "status": "OK (HTTP instantnews; NSA PQC Advisory)"
       },
       {
         "name": "HKCERT",
@@ -4065,12 +4495,12 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "SCMP",
         "group": "Hong Kong (18)",
-        "raw": 54,
-        "excl": 52,
+        "raw": 57,
+        "excl": 55,
         "merged": 1,
         "unique": 2,
         "exclusive": 1,
-        "status": "OK (HTTP __NEXT_DATA__; 0 In 22:30–03:00 Window)"
+        "status": "OK (HTTP/RSS; 0 New Cyber In Window)"
       },
       {
         "name": "The Standard HK",
@@ -4080,7 +4510,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "PARTIAL (Browser Next.js shell unrendered; 0 In Window)"
+        "status": "BLOCKED at 07:00 (HTTP 403; DevToolsActivePort unavailable)"
       },
       {
         "name": "Hong Kong Free Press (HKFP)",
@@ -4100,33 +4530,33 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser; 0 Cyber In Window)"
+        "status": "BLOCKED at 07:00 (HTTP 403; DevToolsActivePort unavailable)"
       },
       {
         "name": "Sing Tao Headline",
         "group": "Hong Kong (18)",
-        "raw": 0,
-        "excl": 0,
+        "raw": 5,
+        "excl": 5,
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser; 0 Cyber In Window)"
+        "status": "OK (HTTP 200; 0 Cyber In Window)"
       },
       {
         "name": "Oriental Daily",
         "group": "Hong Kong (18)",
-        "raw": 2,
-        "excl": 1,
+        "raw": 7,
+        "excl": 6,
         "merged": 1,
         "unique": 1,
         "exclusive": 0,
-        "status": "OK (Browser; 1 prior-cycle PolyU dup excl.)"
+        "status": "OK (HTTP 200; 0 Cyber In Window)"
       },
       {
         "name": "RTHK News",
         "group": "Hong Kong (18)",
-        "raw": 6,
-        "excl": 4,
+        "raw": 7,
+        "excl": 5,
         "merged": 2,
         "unique": 2,
         "exclusive": 0,
@@ -4160,7 +4590,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "PARTIAL (Browser unrendered body; 0 In Window)"
+        "status": "BLOCKED at 07:00 (Timeout; DevToolsActivePort unavailable)"
       },
       {
         "name": "HKMA",
@@ -4185,8 +4615,8 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "Ming Pao",
         "group": "Hong Kong (18)",
-        "raw": 7,
-        "excl": 5,
+        "raw": 8,
+        "excl": 6,
         "merged": 2,
         "unique": 2,
         "exclusive": 0,
@@ -4195,12 +4625,12 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "Now News HK",
         "group": "Hong Kong (18)",
-        "raw": 6,
-        "excl": 3,
+        "raw": 11,
+        "excl": 8,
         "merged": 3,
         "unique": 3,
         "exclusive": 0,
-        "status": "OK (Browser; 2 prior-cycle dups & 1 R&D excl.)"
+        "status": "OK (HTTP 200; 0 Cyber In Window)"
       },
       {
         "name": "Unwire.hk / Unwire.pro",
@@ -4230,7 +4660,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser; Holiday Shutdown Notice Dec 25–Jan 3)"
+        "status": "BLOCKED at 07:00 (HTTP 403; DevToolsActivePort unavailable)"
       },
       {
         "name": "CISC AU",
@@ -4240,7 +4670,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "PARTIAL (Browser SharePoint shell unrendered; 0 In Window)"
+        "status": "PARTIAL (SharePoint shell; 0 In Window)"
       },
       {
         "name": "Scamwatch AU",
@@ -4250,7 +4680,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser; ACCC Cyber Precaution Notice Dec 24–Jan 4)"
+        "status": "OK (HTTP 200; 0 New In Window)"
       },
       {
         "name": "AusCERT",
@@ -4315,12 +4745,12 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "ABC News AU",
         "group": "Australia (17)",
-        "raw": 2,
+        "raw": 3,
         "excl": 1,
         "merged": 0,
-        "unique": 1,
-        "exclusive": 1,
-        "status": "OK (HTTP/RSS; 1 non-incident economic review excl. at 03:00)"
+        "unique": 2,
+        "exclusive": 2,
+        "status": "OK (HTTP/RSS; Equifax Australia Credit Breach)"
       },
       {
         "name": "The Australian (/business/technology)",
@@ -4330,7 +4760,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 1,
         "unique": 1,
         "exclusive": 0,
-        "status": "PAYWALLED (Headline/lead only; earlier undated items skipped)"
+        "status": "PARTIAL / Paywalled (No Cookies shell at 07:00)"
       },
       {
         "name": "The Daily Telegraph AU",
@@ -4340,7 +4770,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser; 0 Cyber In Window)"
+        "status": "PARTIAL / Paywalled (No Cookies shell at 07:00)"
       },
       {
         "name": "AFR",
@@ -4350,7 +4780,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "PARTIAL (Browser unrendered body; 0 In Window)"
+        "status": "PARTIAL (SSR links checked; 0 New In Window)"
       },
       {
         "name": "SMH",
@@ -4360,7 +4790,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 1,
         "unique": 1,
         "exclusive": 0,
-        "status": "PAYWALLED (Headline/lead only; Claude scanner story)"
+        "status": "OK (HTTP/RSS; 0 New In Window)"
       },
       {
         "name": "InnovationAus",
@@ -4380,7 +4810,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser; 0 In Window)"
+        "status": "OK (HTTP 200; 0 New In Window)"
       },
       {
         "name": "Symantec Threat Intelligence",
@@ -4390,7 +4820,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser; 0 In Window)"
+        "status": "OK (HTTP 200; 0 New In Window)"
       },
       {
         "name": "iThome Taiwan",
@@ -4410,7 +4840,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (HTTP api/infocon GREEN + diaryarchive; 0 In Window)"
+        "status": "OK (HTTP api/infocon GREEN + api/diaries)"
       },
       {
         "name": "Nikkei Asia",
@@ -4420,7 +4850,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser; 1 geopolitical analysis excl.)"
+        "status": "OK (HTTP 200; 0 New Cyber In Window)"
       },
       {
         "name": "Reuters",
@@ -4430,7 +4860,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 3,
         "unique": 9,
         "exclusive": 6,
-        "status": "BLOCKED at 03:00 (HTTP 401 + Chrome DevToolsActivePort unavailable; Anthropic covered via HKEJ)"
+        "status": "BLOCKED at 07:00 (HTTP 401; DevToolsActivePort unavailable)"
       },
       {
         "name": "Conflictly",
@@ -4440,27 +4870,27 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "PARTIAL (Browser SPA unrendered; 0 In Window)"
+        "status": "PARTIAL (Empty SPA shell at 07:00)"
       },
       {
         "name": "RansomLook",
         "group": "Global / Regional (9)",
-        "raw": 32,
+        "raw": 38,
         "excl": 0,
-        "merged": 22,
-        "unique": 29,
+        "merged": 28,
+        "unique": 35,
         "exclusive": 1,
-        "status": "OK (HTTP/RSS; 5 victims paired with Ransomware.live)"
+        "status": "OK (HTTP/RSS; 6 victims merged)"
       },
       {
         "name": "Ransomware.live (incl. map/HKG & map/AUS)",
         "group": "Global / Regional (9)",
-        "raw": 35,
+        "raw": 41,
         "excl": 0,
-        "merged": 28,
-        "unique": 32,
-        "exclusive": 4,
-        "status": "OK (HTTP/RSS + map/HKG & map/AUS; 5 paired + 1 Waller merge; Berger Logistik Transport)"
+        "merged": 32,
+        "unique": 38,
+        "exclusive": 6,
+        "status": "OK (HTTP/RSS + map/HKG & map/AUS; Payload, Cuckleaks, Braincipher, Rhysida)"
       },
       {
         "name": "Ransom-DB (@Ransom_DB)",
@@ -4470,7 +4900,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "BLOCKED at 03:00 (HTTP 403 WAF; Chrome DevToolsActivePort unavailable)"
+        "status": "BLOCKED at 07:00 (HTTP 403 WAF; DevToolsActivePort unavailable)"
       }
     ]
   },
@@ -46921,4 +47351,4 @@ export const DIGEST_ARCHIVES = [
       }
     ]
   }
-]
+];

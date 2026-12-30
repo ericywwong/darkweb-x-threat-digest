@@ -201,13 +201,17 @@ def render_html(data: dict) -> str:
             f'<div style="font-size:10.5px;color:#475569;margin-top:2px;">{escape(cnvd)}</div>'
             if cnvd and cnvd.lower() != "not mapped" else ""
         )
+        zd_html = (
+            f'<div style="margin-top:3px;">{render_pill("ZERO-DAY")}</div>'
+            if v.get("is_zero_day") else ""
+        )
         kev_cell = (
             f'{render_pill("IN KEV")}<div style="font-size:10.5px;color:#334155;margin-top:3px;">{escape(v.get("kev_detail", ""))}</div>'
             if is_kev else render_pill("REPORTED", v.get("kev_detail", "Not in KEV"))
         )
         vuln_rows += (
             f'<tr style="background:{bg};">'
-            f'<td class="vc" style="white-space:nowrap;"><a href="{escape(v["url"])}" style="color:#1d4ed8;font-weight:700;text-decoration:none;">{escape(v["cve"])}</a>{cnvd_html}</td>'
+            f'<td class="vc" style="white-space:nowrap;"><a href="{escape(v["url"])}" style="color:#1d4ed8;font-weight:700;text-decoration:none;">{escape(v["cve"])}</a>{zd_html}{cnvd_html}</td>'
             f'<td class="vc">{escape(v["product"])}</td>'
             f'<td class="vc">{escape(v["cvss_cwe"])}</td>'
             f'<td class="vc">{escape(v["epss"])}</td>'

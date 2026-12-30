@@ -2,7 +2,7 @@
 export const DIGEST_ARCHIVES = [
   {
     "id": "2026-12-30",
-    "label": "Dec 29–30, 2026 (Final 0700)",
+    "label": "Dec 29–30, 2026",
     "window": "2026-12-29 06:30 to 2026-12-30 07:38 (+08:00)",
     "edition": "FINAL 0700 EDITION",
     "sansInfocon": "GREEN",
@@ -19795,7 +19795,7 @@ export const DIGEST_ARCHIVES = [
   },
   {
     "id": "2026-12-25",
-    "label": "Dec 24–25, 2026 (Complete 53-Source)",
+    "label": "Dec 24–25, 2026",
     "window": "2026-12-24 06:30 to 2026-12-25 07:05 (+08:00)",
     "edition": "COMPLETE 53-SOURCE EDITION",
     "sansInfocon": "GREEN",
@@ -24667,7 +24667,7 @@ export const DIGEST_ARCHIVES = [
   },
   {
     "id": "2026-12-24",
-    "label": "Dec 23–24, 2026 (Complete 48-Source)",
+    "label": "Dec 23–24, 2026",
     "window": "2026-12-23 06:30 to 2026-12-24 07:05 (+08:00)",
     "edition": "COMPLETE 48-SOURCE EDITION",
     "sansInfocon": "GREEN",
@@ -29897,7 +29897,7 @@ export const DIGEST_ARCHIVES = [
   },
   {
     "id": "2026-12-23",
-    "label": "Dec 22–23, 2026 (Complete 48-Source)",
+    "label": "Dec 22–23, 2026",
     "window": "2026-12-22 06:30 to 2026-12-23 08:45 (+08:00)",
     "edition": "COMPLETE 48-SOURCE EDITION",
     "sansInfocon": "GREEN",
@@ -35002,7 +35002,7 @@ export const DIGEST_ARCHIVES = [
   },
   {
     "id": "2026-12-22",
-    "label": "Dec 21–22, 2026 (Complete 48-Source)",
+    "label": "Dec 21–22, 2026",
     "window": "2026-12-21 06:30 to 2026-12-22 07:05 (+08:00)",
     "edition": "COMPLETE 48-SOURCE EDITION",
     "sansInfocon": "GREEN",
@@ -38756,7 +38756,7 @@ export const DIGEST_ARCHIVES = [
   },
   {
     "id": "2026-12-21",
-    "label": "Dec 20–21, 2026 (Complete 48-Source)",
+    "label": "Dec 20–21, 2026",
     "window": "2026-12-20 07:00 to 2026-12-21 06:55 (+08:00)",
     "edition": "COMPLETE 48-SOURCE EDITION",
     "sansInfocon": "GREEN",
@@ -40077,7 +40077,7 @@ export const DIGEST_ARCHIVES = [
   },
   {
     "id": "2026-12-20",
-    "label": "Dec 19–20, 2026 (Complete 48-Source)",
+    "label": "Dec 19–20, 2026",
     "window": "2026-12-19 07:00 to 2026-12-20 07:00 (+08:00)",
     "edition": "COMPLETE 48-SOURCE EDITION",
     "sansInfocon": "GREEN",
@@ -41285,7 +41285,7 @@ export const DIGEST_ARCHIVES = [
   },
   {
     "id": "2026-12-19",
-    "label": "Dec 18–19, 2026 (Complete 48-Source)",
+    "label": "Dec 18–19, 2026",
     "window": "2026-12-18 20:30 to 2026-12-19 09:58 (+08:00)",
     "edition": "COMPLETE 48-SOURCE EDITION",
     "sansInfocon": "GREEN",

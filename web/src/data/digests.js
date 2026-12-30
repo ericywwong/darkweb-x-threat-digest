@@ -2,25 +2,469 @@
 export const DIGEST_ARCHIVES = [
   {
     "id": "2026-12-31-live",
-    "label": "Dec 30, 2026 (1900 Live)",
-    "window": "2026-12-30 06:30 to 2026-12-30 19:00 (+08:00)",
-    "edition": "LIVE ROLLING EDITION (1900)",
+    "label": "Dec 30, 2026 (2300 Live)",
+    "window": "2026-12-30 06:30 to 2026-12-30 23:00 (+08:00)",
+    "edition": "LIVE ROLLING EDITION (2300)",
     "sansInfocon": "GREEN",
     "cybercxAuLevel": "BLOCKED (CF 403)",
     "totals": {
-      "raw": 297,
-      "excluded": 162,
-      "merged": 54,
-      "unique": 81,
-      "hk": 5,
-      "au": 0,
+      "raw": 328,
+      "excluded": 172,
+      "merged": 57,
+      "unique": 99,
+      "hk": 6,
+      "au": 1,
       "transportDirect": 3,
-      "transportAdjacent": 2,
-      "cves": 21,
+      "transportAdjacent": 3,
+      "cves": 29,
       "inKev": 5
     },
-    "enrichmentSummary": "1900 Live full 57-source hybrid collection (06:30–19:00 +08:00 Dec 30; 11:00+15:00+19:00 merged). 81 unique incidents (5 HK, 0 AU, 3 Transportation Direct: moveciti.com, Cambodia mpwt.gov.kh & Spain Traffic Authority arrest; 2 Adjacent: UK On the Beach travel agency & Chinese e-Passport weak RSA keys; 21 ransomware leak-site entries). 21 CVEs enriched via CISA KEV (5 KEVs), FIRST.org EPSS, and MITRE CVE.org CNA/ADP. Blocked/Partial at 19:00: BleepingComputer web/RSS (CF 403; covered via @BleepinComputer), CyberCX & InnovationAus (CF 403), Cyber Security News RSS (HTTP 520; covered via @The_Cyber_News), The Hacker News article web (CF 403; RSS OK), Reuters/SMH/The Australian/HKEJ daily (paywalled; headlines/leads captured), and unrendered SPA shells (The Standard, CyberDefender, CISC, AFR, Conflictly).",
+    "enrichmentSummary": "2300 Live hybrid rolling collection (06:30–23:00 +08:00 Dec 30; 11:00+15:00+19:00+23:00 merged). 99 unique incidents (6 HK, 1 AU [Nullset Origin Cranes Group Pty Ltd], 3 Transportation Direct, 3 Adjacent [+SUCHAI Flight Software]; 28 ransomware entries). 29 CVEs enriched via CISA KEV (5 KEVs), FIRST.org EPSS, and MITRE CVE.org CNA/ADP. At 23:00, HTTP/RSS/WP-JSON succeeded across 31 feeds while Chrome DevToolsActivePort was unavailable for X.com (@MsftSecIntel, @TheCyberSecHub, @BleepinComputer, @DailyDarkWeb) and browser-only/403/401 sources (BleepingComputer, Hackmanac, Ransom-DB, Reuters, SCMP SPA).",
     "incidents": [
+      {
+        "id": "rw-rhysida-waller-county-sheriff-dec30",
+        "title": "Unverified Ransomware Claim: Rhysida Lists Waller County Sheriff Office (Texas; 7,897 Inmates, 5,735 SSNs & 133k 911 Records)",
+        "timestamp": "2026-12-30 22:59 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States",
+          "North America"
+        ],
+        "sectors": [
+          "Government",
+          "Law Enforcement"
+        ],
+        "summary": "Rhysida ransomware group listed Waller County Sheriff Office (Texas) on its leak site, claiming exfiltration of 7,897 inmate records, 11,131 arrests, 5,735 SSNs, 6,630 driver licenses, 24,522 mugshots, 133,471 911 call records, 212.9M GPS AVL points, internal affairs files, and budget/credit-card data. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/rhysida"
+          }
+        ]
+      },
+      {
+        "id": "cve-2026-147485-alchemy-phraseanet-path-traversal-dec30",
+        "title": "CVE-2026-147485: Alchemy Phraseanet (<= 4.1.20) Path Traversal & Arbitrary File Write RCE (CVSS 9.8)",
+        "timestamp": "2026-12-30 22:45 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Enterprise Software"
+        ],
+        "summary": "Alchemy Phraseanet 4.1.20 and lower contains a path traversal vulnerability (CVE-2026-147485, CVSS 3.1 9.8 / CVSS 4.0 9.3, CWE-23) in subdefs_service_callback allowing an authenticated remote attacker to overwrite www/api.php and execute arbitrary code; patched in 4.1.21.",
+        "cves": [
+          "CVE-2026-147485"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/cve-2026-147485-path-traversal-in-alchemy-phraseanet-4-1-20-and-lower/"
+          }
+        ]
+      },
+      {
+        "id": "cve-2026-159755-wp-salon-booking-priv-esc-dec30",
+        "title": "CVE-2026-159755: WordPress Salon Booking System Plugin (<= 10.33.2) Privilege Escalation (CVSS 9.8)",
+        "timestamp": "2026-12-30 22:00 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Web / CMS"
+        ],
+        "summary": "Dimitri Grassi WordPress Salon Booking System plugin (<= 10.33.2) contains an incorrect privilege assignment flaw (CVE-2026-159755, CVSS 3.1 9.8, CWE-266) enabling unauthenticated privilege escalation; fixed in version 10.33.3.",
+        "cves": [
+          "CVE-2026-159755"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/cve-2026-159755-incorrect-privilege-assignment-vulnerability-in-dimitri/"
+          }
+        ]
+      },
+      {
+        "id": "threatmon-disnyloggerr-c2-996-sessions-dec30",
+        "title": "ThreatMon Exposes DisnyLoggerr Corporate Access Trading and C2 Panel With 996 Active Sessions",
+        "timestamp": "2026-12-30 21:56 +08:00",
+        "status": "RESEARCH",
+        "severity": "HIGH",
+        "category": "Research & Policy",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Cybercrime"
+        ],
+        "summary": "ThreatMon published research detailing DisnyLoggerr corporate initial-access trading operations, exposing a command-and-control (C2) panel containing 996 compromised sessions and linked threat actor accounts.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "ThreatMon (@MonThreat)",
+            "url": "https://threatmon.io/disnyloggerr-corporate-access-trading-c2-panel/"
+          }
+        ]
+      },
+      {
+        "id": "rw-qilin-carmel-catholic-high-school-dec30",
+        "title": "Unverified Ransomware Claim: Qilin Lists Carmel Catholic High School",
+        "timestamp": "2026-12-30 21:33 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States",
+          "North America"
+        ],
+        "sectors": [
+          "Education"
+        ],
+        "summary": "Qilin ransomware group listed Carmel Catholic High School on its extortion leak site. Observed across both Ransomware.live and RansomLook. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/Q2FybWVsIENhdGhvbGljIEhpZ2ggU2Nob29sQHFpbGlu"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/qilin"
+          }
+        ]
+      },
+      {
+        "id": "csn-elastic-stolen-aws-cyberstrikeai-hk-dec30",
+        "title": "Hong Kong Cluster Linked to Automated AWS Credential Exploitation Using CyberStrikeAI Framework",
+        "timestamp": "2026-12-30 20:50 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Global",
+          "Hong Kong"
+        ],
+        "sectors": [
+          "Cloud",
+          "Cross-Sector"
+        ],
+        "summary": "Elastic Threat Command traced automated exploitation of stolen AWS credentials (8 identities across 4 accounts; up to 56 EC2 user-data requests in 141 ms) to a three-server infrastructure cluster in Hong Kong running the open-source CyberStrikeAI offensive security framework.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Cyber Security News (@The_Cyber_News)",
+            "url": "https://cybersecuritynews.com/hackers-use-stolen-aws-credentials/"
+          }
+        ]
+      },
+      {
+        "id": "cccs-halo-av26-1308-cve-2026-160777-dec30",
+        "title": "CCCS Advisory (AV26-1308): HaloPSA Authentication Bypass (CVE-2026-160777, CVSS 9.8) Exploited in the Wild",
+        "timestamp": "2026-12-30 20:44 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "isZeroDay": true,
+        "regions": [
+          "Global",
+          "Canada"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "IT / MSP"
+        ],
+        "summary": "The Canadian Centre for Cyber Security issued advisory AV26-1308 warning that HaloPSA (< 2.250.115 and Beta < 2.264.9) is affected by an unauthenticated Slack-import authentication bypass in /api/Tickets (CVE-2026-160777, CVSS 3.1 9.8) that Halo confirms is being exploited in the wild.",
+        "cves": [
+          "CVE-2026-160777"
+        ],
+        "sources": [
+          {
+            "name": "Canadian Centre for Cyber Security (@cybercentre_ca)",
+            "url": "https://cyber.gc.ca/en/alerts-advisories/halo-security-advisory-av26-1308"
+          }
+        ]
+      },
+      {
+        "id": "cve-2026-162487-copadata-zenon-default-creds-dec30",
+        "title": "CVE-2026-162487: COPA-DATA zenon (< 16 build 714421) Default SQL Server Credentials (CVSS 9.8)",
+        "timestamp": "2026-12-30 20:30 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "ICS / OT",
+          "Critical Infrastructure"
+        ],
+        "summary": "COPA-DATA zenon prior to version 16 build 714421 uses default credentials for the built-in zenOnSrv account in its ZENON_2022 SQL Server instance (CVE-2026-162487, CVSS 3.1 9.8, CWE-1392), allowing unauthenticated network attackers to access product databases.",
+        "cves": [
+          "CVE-2026-162487"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/cve-2026-162487-copa-data-zenon-uses-default-credentials-for-the-built-in/"
+          }
+        ]
+      },
+      {
+        "id": "rw-nullset-origin-cranes-au-dec30",
+        "title": "Australia: Unverified Ransomware Claim — Nullset Lists Origin Cranes Group Pty Ltd (145 GB; TFN/ABN/Payroll & Site SWMS)",
+        "timestamp": "2026-12-30 19:59 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Australia"
+        ],
+        "sectors": [
+          "Construction",
+          "Industrial Services"
+        ],
+        "summary": "Nullset extortion group published an alleged 145 GB archive from Australian crane-hire firm Origin Cranes Group Pty Ltd (estate reportedly encrypted Dec 23), claiming exposure of BAS lodgements, TFN/ABN records, PAYG/superannuation payroll, lift plans, SWMS, contracts, and operator inductions. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/T3JpZ2luIENyYW5lcyBHcm91cCBQdHkgTHRkQE51bGxTZXQ"
+          }
+        ]
+      },
+      {
+        "id": "rw-nullset-nab-accounting-tax-dec30",
+        "title": "Unverified Ransomware Claim: Nullset Lists N.A.B Accounting and Tax Services LLC (~412,000 SSNs & Tax Returns)",
+        "timestamp": "2026-12-30 19:59 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States",
+          "North America"
+        ],
+        "sectors": [
+          "Financial",
+          "Accounting / Tax"
+        ],
+        "summary": "Nullset extortion group published an alleged archive from Texas CPA firm N.A.B Accounting and Tax Services LLC (estate encrypted Nov 7), claiming ~412,000 Social Security numbers, multi-year tax returns, W-2/1099 batches, payroll, bank routing data, and tax software credentials. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/Ti5BLkIgQWNjb3VudGluZyBhbmQgVGF4IFNlcnZpY2VzQE51bGxTZXQ"
+          }
+        ]
+      },
+      {
+        "id": "cve-2026-162124-suchai-flight-software-cmd-inj-dec30",
+        "title": "CVE-2026-162124: SUCHAI Flight Software (<= 3.0.0.rc-2) Remote OS Command Injection (CVSS 10.0)",
+        "timestamp": "2026-12-30 19:45 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Aerospace",
+          "Satellite Software"
+        ],
+        "summary": "[Transportation Adjacent — Aerospace / Nanosatellite Flight Software] Universidad de Chile SUCHAI Flight Software up to 3.0.0.rc-2 contains a critical remote OS command injection flaw (CVE-2026-162124, CVSS 4.0/3.1 10.0, CWE-78/77) in tm_merge_file() (src/system/cmdTM.c) via the file_name argument, with public exploit PoC.",
+        "cves": [
+          "CVE-2026-162124"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/cve-2026-162124-suchai-flight-software-remote-os-command-injection-via/"
+          }
+        ]
+      },
+      {
+        "id": "thn-macos-rpg-stealer-chrome-updater-dec30",
+        "title": "New macOS RPG Stealer Poses as Google Chrome Update to Steal Passwords, Crypto & AI Coding Credentials",
+        "timestamp": "2026-12-30 19:42 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "AI / Developer"
+        ],
+        "summary": "Jamf Threat Labs disclosed RPG Stealer, a new macOS information stealer masquerading as a Google Chrome updater that harvests browser passwords, cryptocurrency wallet data, and credentials for AI coding tools including Claude Code and Codex.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "The Hacker News (@TheHackersNews)",
+            "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html"
+          }
+        ]
+      },
+      {
+        "id": "gbh-bunkerbuster-linux-kernel-cve-2026-157642-dec30",
+        "title": "CVE-2026-157642: \"BunkerBuster\" Linux Kernel IPv6 Netfilter Flaw Allows Host Firewall Bypass",
+        "timestamp": "2026-12-30 19:42 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Cloud / Linux"
+        ],
+        "summary": "Researchers disclosed \"BunkerBuster\" (CVE-2026-157642), a Linux kernel IPv6 netfilter flaw in nf_ct_frag6_reasm() (net/ipv6/netfilter/nf_conntrack_reasm.c) that resets the transport header to the fragment header, allowing remote attackers to bypass host firewalls on Ubuntu/Arch Linux and reach protected services; fixed in 6.6.166, 6.12.123, 6.18.69, 7.3.10, and 7.4.",
+        "cves": [
+          "CVE-2026-157642"
+        ],
+        "sources": [
+          {
+            "name": "Cyber Threat Intelligence (@gbhackers_news)",
+            "url": "https://gbhackers.com/bunkerbuster-linux-kernel-flaw/"
+          }
+        ]
+      },
+      {
+        "id": "csn-bytedance-ui-tars-cve-2026-81735-dec30",
+        "title": "CVE-2026-81735: Critical ByteDance UI-TARS Unauthenticated MCP RCE (CVSS 10.0) Exploited in Attacks",
+        "timestamp": "2026-12-30 19:35 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "isZeroDay": true,
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "AI / Developer"
+        ],
+        "summary": "Attackers are actively exploiting CVE-2026-81735 (CVSS 4.0/3.1 10.0; VulnCheck KEV), an unauthenticated MCP HTTP/SSE server binding flaw in ByteDance open-source UI-TARS-desktop (@agent-infra) allowing remote command execution on developer machines. While fixed on GitHub, the patch had not reached the published npm package.",
+        "cves": [
+          "CVE-2026-81735"
+        ],
+        "sources": [
+          {
+            "name": "Cyber Security News (@The_Cyber_News)",
+            "url": "https://cybersecuritynews.com/bytedance-ui-tars-vulnerability/"
+          }
+        ]
+      },
+      {
+        "id": "gbh-msft-ios27-defender-bypass-dec30",
+        "title": "Microsoft Warns iOS 27 Connectivity Assist Can Bypass Defender for Endpoint Web Protection",
+        "timestamp": "2026-12-30 19:34 +08:00",
+        "status": "ADVISORY",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Mobile",
+          "Enterprise IT"
+        ],
+        "summary": "Microsoft warned via Microsoft 365 Message Center that websites blocked by Microsoft Defender for Endpoint Web Protection can still be opened on iPhones running iOS 27 when Apple Connectivity Assist is enabled, leaving phishing and policy-blocked destinations reachable.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Cyber Threat Intelligence (@gbhackers_news)",
+            "url": "https://gbhackers.com/microsoft-warns-ios-27-connectivity-assist/"
+          }
+        ]
+      },
+      {
+        "id": "csn-voided-cybercrime-forum-breach-dec30",
+        "title": "Voided Cybercrime Forum Breached: 14,435 Accounts and 10,402 Unique Private Messages Leaked",
+        "timestamp": "2026-12-30 19:18 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cybercrime"
+        ],
+        "summary": "Threat actor \"dlresv\" leaked a MyBB database dump from English-language cybercrime forum Voided (spanning Feb 2025–Dec 27, 2026), exposing 14,435 accounts and 14,079 private message records (10,402 unique messages). Unverified forum dump claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Cyber Security News (@The_Cyber_News)",
+            "url": "https://cybersecuritynews.com/hackers-breach-cybercrime-forum/"
+          }
+        ]
+      },
+      {
+        "id": "cve-2026-162357-unifi-os-auth-bypass-dec30",
+        "title": "CVE-2026-162357: Ubiquiti UniFi OS Critical Session Isolation Authentication Bypass (CVSS 9.0)",
+        "timestamp": "2026-12-30 19:03 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Networking"
+        ],
+        "summary": "Ubiquiti Security Advisory Bulletin 075 patched 10 UniFi OS flaws including CVE-2026-162357 (CVSS 3.1 9.0, CWE-488), a session-isolation authentication bypass affecting Cloud Keys and NVRs (< 6.1.13), Dream Machines, Cloud Gateways, and self-hosted UniFi OS Servers.",
+        "cves": [
+          "CVE-2026-162357"
+        ],
+        "sources": [
+          {
+            "name": "Cyber Security News (@The_Cyber_News)",
+            "url": "https://cybersecuritynews.com/ubiquiti-unifi-os-login-bypass/"
+          }
+        ]
+      },
+      {
+        "id": "gbh-fortinet-brazil-banking-extensions-dec30",
+        "title": "Fortinet Uncovers Malicious Chrome & Edge Extensions Stealing Banking Credentials and OTPs (Brazil)",
+        "timestamp": "2026-12-30 18:54 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Brazil",
+          "Latin America"
+        ],
+        "sectors": [
+          "Financial",
+          "Banking"
+        ],
+        "summary": "FortiGuard Labs documented a multistage campaign masquerading as Microsoft components to deploy malicious Chrome and Edge browser extensions paired with a remote-access module to steal banking credentials, session cookies, and OTPs primarily from Brazilian targets.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Cyber Threat Intelligence (@gbhackers_news)",
+            "url": "https://gbhackers.com/malicious-browser-extensions-3/"
+          }
+        ]
+      },
       {
         "id": "rw-kodot-moveciti-dec30",
         "title": "Unverified Ransomware Claim: Kodot Lists Urban Mobility & Public Bus Platform moveciti.com",
@@ -780,6 +1224,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "The Hacker News (@TheHackersNews)",
             "url": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html"
+          },
+          {
+            "name": "Cyber Security News (@The_Cyber_News)",
+            "url": "https://cybersecuritynews.com/hackers-hide-malware-servers-2/"
           }
         ]
       },
@@ -879,6 +1327,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Reuters",
             "url": "https://www.reuters.com/world/india/india-asks-banks-simulate-cyberattacks-ai-powered-threats-mount-sources-say-2026-12-30/"
+          },
+          {
+            "name": "Cyber Threat Intelligence (@gbhackers_news)",
+            "url": "https://gbhackers.com/indian-banks-to-test-defenses-against-cyberattacks/"
           }
         ]
       },
@@ -2546,12 +2998,156 @@ export const DIGEST_ARCHIVES = [
         "exploitStatus": "Vendor Advisory (GovCERT.HK A26-12-62)",
         "isZeroDay": false,
         "action": "Upgrade to OpenSSL 3.0.25, 3.5.11, 4.0.5, 4.1.2, 1.0.2zu, or 1.1.1zl."
+      },
+      {
+        "cve": "CVE-2026-160777",
+        "cnvd": null,
+        "product": "HaloPSA (< 2.250.115 / Beta < 2.264.9)",
+        "flaw": "Unauthenticated authentication bypass in /api/Tickets via Slack import flags (_isimport / _importtype)",
+        "cvss": 9.8,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-288",
+        "epss": 1.45,
+        "epssPercentile": 74.93,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Active Exploitation in the Wild (CCCS AV26-1308)",
+        "isZeroDay": true,
+        "action": "Upgrade HaloPSA to >= 2.250.115 or Beta >= 2.264.9 immediately and audit /api/Tickets logs for unauthorized access."
+      },
+      {
+        "cve": "CVE-2026-81735",
+        "cnvd": null,
+        "product": "ByteDance UI-TARS-desktop (@agent-infra MCP Server)",
+        "flaw": "MCP HTTP/SSE transports bind to all interfaces (::) with missing authentication enabling unauthenticated RCE",
+        "cvss": 10,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-306",
+        "epss": 0.56,
+        "epssPercentile": 47.8,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Active Exploitation (VulnCheck KEV; Not in CISA KEV)",
+        "isZeroDay": true,
+        "action": "Build from patched GitHub commit c2ad42e3, bind MCP HTTP/SSE servers to localhost only, and disable unauthenticated HTTP mode."
+      },
+      {
+        "cve": "CVE-2026-162357",
+        "cnvd": null,
+        "product": "Ubiquiti UniFi OS (Cloud Keys & NVRs < 6.1.13)",
+        "flaw": "Session isolation failure enabling unauthenticated network-based login bypass (Advisory Bulletin 075)",
+        "cvss": 9,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-488",
+        "epss": 0.66,
+        "epssPercentile": 53.28,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Critical Disclosure (Not in CISA KEV)",
+        "isZeroDay": false,
+        "action": "Upgrade UniFi OS / Cloud Keys / NVRs to >= 6.1.13 and restrict management plane network exposure."
+      },
+      {
+        "cve": "CVE-2026-157642",
+        "cnvd": null,
+        "product": "Linux Kernel (\"BunkerBuster\" netfilter IPv6)",
+        "flaw": "nf_ct_frag6_reasm() resets transport header to fragment header allowing host firewall bypass over IPv6",
+        "cvss": null,
+        "cvssVersion": "Advisory",
+        "severity": "HIGH",
+        "cwe": null,
+        "epss": 0.84,
+        "epssPercentile": 59.62,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public Disclosure & PoC (Fixed in 6.6.166 / 6.12.123 / 6.18.69 / 7.3.10 / 7.4)",
+        "isZeroDay": false,
+        "action": "Upgrade Linux kernels to >= 6.6.166 / 6.12.123 / 6.18.69 / 7.3.10 / 7.4 or distro security backports."
+      },
+      {
+        "cve": "CVE-2026-147485",
+        "cnvd": null,
+        "product": "Alchemy Phraseanet (<= 4.1.20)",
+        "flaw": "Path traversal in subdefs_service_callback allowing arbitrary file write (www/api.php) and RCE",
+        "cvss": 9.8,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-23",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Critical Disclosure (Fixed in 4.1.21)",
+        "isZeroDay": false,
+        "action": "Upgrade Alchemy Phraseanet to >= 4.1.21 and audit www/api.php integrity."
+      },
+      {
+        "cve": "CVE-2026-159755",
+        "cnvd": null,
+        "product": "WordPress Salon Booking System Plugin (<= 10.33.2)",
+        "flaw": "Incorrect privilege assignment allowing unauthenticated privilege escalation",
+        "cvss": 9.8,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-266",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Critical Disclosure (Fixed in 10.33.3)",
+        "isZeroDay": false,
+        "action": "Update Salon Booking System plugin to >= 10.33.3 immediately."
+      },
+      {
+        "cve": "CVE-2026-162487",
+        "cnvd": null,
+        "product": "COPA-DATA zenon (< 16 build 714421)",
+        "flaw": "Default credentials for built-in zenOnSrv account in ZENON_2022 SQL Server instance",
+        "cvss": 9.8,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-1392",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Critical Disclosure (Not in CISA KEV)",
+        "isZeroDay": false,
+        "action": "Upgrade COPA-DATA zenon to >= 16 build 714421, rotate zenOnSrv SQL credentials, and isolate OT/SQL ports."
+      },
+      {
+        "cve": "CVE-2026-162124",
+        "cnvd": null,
+        "product": "Universidad de Chile SUCHAI Flight Software (<= 3.0.0.rc-2)",
+        "flaw": "Remote OS command injection in tm_merge_file() (src/system/cmdTM.c) via file_name argument",
+        "cvss": 10,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-78 / CWE-77",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Critical Disclosure (Public Exploit PoC E:P; Not in CISA KEV)",
+        "isZeroDay": false,
+        "action": "Sanitize file_name parameters in cmdTM.c tm_merge_file() and isolate telemetry command interfaces."
       }
     ],
     "sourceStats": [
       {
         "name": "Dark Web Informer (@DarkWebInformer)",
-        "group": "X.com (14)",
+        "group": "X.com (16)",
         "raw": 0,
         "excl": 0,
         "merged": 0,
@@ -2561,77 +3157,77 @@ export const DIGEST_ARCHIVES = [
       },
       {
         "name": "Dark Web Intelligence (@DailyDarkWeb)",
-        "group": "X.com (14)",
+        "group": "X.com (16)",
         "raw": 18,
         "excl": 0,
         "merged": 6,
         "unique": 20,
         "exclusive": 14,
-        "status": "OK (X.com @DailyDarkWeb; RSS stale Apr 2026)"
+        "status": "PARTIAL at 23:00 (RSS stale Apr 2026; Browser unavailable)"
       },
       {
         "name": "Cyber Security News (@The_Cyber_News)",
-        "group": "X.com (14)",
-        "raw": 4,
+        "group": "X.com (16)",
+        "raw": 9,
         "excl": 0,
-        "merged": 3,
-        "unique": 3,
-        "exclusive": 0,
-        "status": "OK (X.com @The_Cyber_News; RSS HTTP 520, web unrendered)"
+        "merged": 4,
+        "unique": 8,
+        "exclusive": 4,
+        "status": "OK (WP-JSON 200; RSS HTTP 520)"
       },
       {
         "name": "The Hacker News (@TheHackersNews)",
-        "group": "X.com (14)",
-        "raw": 3,
+        "group": "X.com (16)",
+        "raw": 4,
         "excl": 0,
-        "merged": 2,
-        "unique": 3,
+        "merged": 3,
+        "unique": 4,
         "exclusive": 1,
-        "status": "OK (HTTP/RSS; web article CF 403)"
+        "status": "OK (HTTP/RSS)"
       },
       {
         "name": "BleepingComputer (@BleepinComputer)",
-        "group": "X.com (14)",
+        "group": "X.com (16)",
         "raw": 2,
         "excl": 1,
         "merged": 0,
         "unique": 1,
         "exclusive": 1,
-        "status": "BLOCKED Web/RSS (CF 403); OK via @BleepinComputer (1 prior-cycle dup excl.)"
+        "status": "BLOCKED at 23:00 (CF 403; Browser unavailable for @BleepinComputer)"
       },
       {
         "name": "Hackmanac (@H4ckmanac)",
-        "group": "X.com (14)",
+        "group": "X.com (16)",
         "raw": 0,
         "excl": 0,
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser; 0 In Window)"
+        "status": "BLOCKED at 23:00 (HTTP 403; Browser unavailable)"
       },
       {
         "name": "Cyber Threat Intelligence (@gbhackers_news)",
-        "group": "X.com (14)",
-        "raw": 5,
+        "group": "X.com (16)",
+        "raw": 9,
         "excl": 1,
-        "merged": 1,
-        "unique": 4,
-        "exclusive": 3,
-        "status": "OK (HTTP/RSS; 1 prior-cycle PaperCut dup excl.)"
+        "merged": 2,
+        "unique": 8,
+        "exclusive": 6,
+        "status": "OK (HTTP/RSS)"
       },
       {
         "name": "Microsoft Threat Intelligence (@MsftSecIntel)",
-        "group": "X.com (14)",
+        "group": "X.com (16)",
         "raw": 0,
         "excl": 0,
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (X.com @MsftSecIntel; 0 In Window)"
+        "status": "BLOCKED at 23:00 (Browser DevToolsActivePort unavailable)"
       },
       {
         "name": "HKEPC (@hkepcmedia)",
-        "group": "X.com (14)",
+        "group": "X.com (16)",
         "raw": 4,
         "excl": 0,
         "merged": 2,
@@ -2641,27 +3237,27 @@ export const DIGEST_ARCHIVES = [
       },
       {
         "name": "The Cyber Security Hub (@TheCyberSecHub)",
-        "group": "X.com (14)",
+        "group": "X.com (16)",
         "raw": 0,
         "excl": 0,
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (X.com @TheCyberSecHub; 0 In Window)"
+        "status": "BLOCKED at 23:00 (Browser DevToolsActivePort unavailable)"
       },
       {
         "name": "The Hacker Wire (@TheHackerWire)",
-        "group": "X.com (14)",
-        "raw": 8,
+        "group": "X.com (16)",
+        "raw": 12,
         "excl": 0,
         "merged": 0,
-        "unique": 8,
-        "exclusive": 8,
+        "unique": 12,
+        "exclusive": 12,
         "status": "OK (HTTP/RSS)"
       },
       {
         "name": "CISA Cyber (@CISACyber)",
-        "group": "X.com (14)",
+        "group": "X.com (16)",
         "raw": 0,
         "excl": 0,
         "merged": 0,
@@ -2671,23 +3267,43 @@ export const DIGEST_ARCHIVES = [
       },
       {
         "name": "Canadian Centre for Cyber Security (@cybercentre_ca)",
-        "group": "X.com (14)",
-        "raw": 0,
+        "group": "X.com (16)",
+        "raw": 1,
         "excl": 0,
         "merged": 0,
-        "unique": 0,
-        "exclusive": 0,
-        "status": "OK (HTTP/RSS; 0 In Window)"
+        "unique": 1,
+        "exclusive": 1,
+        "status": "OK (HTTP/RSS; AV26-1308)"
       },
       {
         "name": "The Darkweb News (@TheDarkwebNews)",
-        "group": "X.com (14)",
+        "group": "X.com (16)",
         "raw": 0,
         "excl": 0,
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser thedarkwebnews.com; 0 In Window)"
+        "status": "OK (HTTP 200; 0 In Window)"
+      },
+      {
+        "name": "ThreatMon (@MonThreat)",
+        "group": "X.com (16)",
+        "raw": 1,
+        "excl": 0,
+        "merged": 0,
+        "unique": 1,
+        "exclusive": 1,
+        "status": "OK (HTTP/RSS; DisnyLoggerr C2)"
+      },
+      {
+        "name": "SecurityWeek (@SecurityWeek)",
+        "group": "X.com (16)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS; 0 In 18:30–23:00 Window)"
       },
       {
         "name": "HK01",
@@ -2697,17 +3313,17 @@ export const DIGEST_ARCHIVES = [
         "merged": 1,
         "unique": 1,
         "exclusive": 0,
-        "status": "OK (Browser /latest; /zone hydration failed)"
+        "status": "PARTIAL at 23:00 (SSR __NEXT_DATA__ 0 cyber; /zone browser unavailable)"
       },
       {
         "name": "HKEJ",
         "group": "Hong Kong (18)",
-        "raw": 62,
-        "excl": 58,
+        "raw": 66,
+        "excl": 62,
         "merged": 4,
         "unique": 4,
         "exclusive": 0,
-        "status": "OK (Browser /landing + instantnews; daily paywalled)"
+        "status": "OK (HTTP instantnews; 4 non-cyber excl. at 23:00; daily paywalled)"
       },
       {
         "name": "HKCERT",
@@ -2727,7 +3343,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 1,
         "unique": 2,
         "exclusive": 1,
-        "status": "OK (Browser; 0 additional post-1500)"
+        "status": "BLOCKED at 23:00 (SPA unrendered + Browser unavailable)"
       },
       {
         "name": "The Standard HK",
@@ -2842,12 +3458,12 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "Ming Pao",
         "group": "Hong Kong (18)",
-        "raw": 6,
-        "excl": 4,
+        "raw": 7,
+        "excl": 5,
         "merged": 2,
         "unique": 2,
         "exclusive": 0,
-        "status": "OK (HTTP/RSS; 1 non-cyber excl.)"
+        "status": "OK (HTTP/RSS; 1 non-cyber visa scam excl. at 23:00)"
       },
       {
         "name": "Now News HK",
@@ -2942,12 +3558,12 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "Cyber Daily AU",
         "group": "Australia (17)",
-        "raw": 0,
-        "excl": 0,
+        "raw": 2,
+        "excl": 2,
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser; 0 In Window)"
+        "status": "OK (HTTP 200; 2 non-incident editorial/podcast excl. at 23:00)"
       },
       {
         "name": "Australian Cyber Security Magazine",
@@ -3041,7 +3657,7 @@ export const DIGEST_ARCHIVES = [
       },
       {
         "name": "Symantec Threat Intelligence",
-        "group": "Global / Regional (8)",
+        "group": "Global / Regional (9)",
         "raw": 0,
         "excl": 0,
         "merged": 0,
@@ -3051,17 +3667,17 @@ export const DIGEST_ARCHIVES = [
       },
       {
         "name": "iThome Taiwan",
-        "group": "Global / Regional (8)",
-        "raw": 13,
-        "excl": 3,
+        "group": "Global / Regional (9)",
+        "raw": 16,
+        "excl": 6,
         "merged": 3,
         "unique": 10,
         "exclusive": 7,
-        "status": "OK (HTTP/RSS; 3 already in 1500)"
+        "status": "OK (HTTP/RSS; 3 pre-18:30/business/roundup excl. at 23:00)"
       },
       {
         "name": "SANS ISC",
-        "group": "Global / Regional (8)",
+        "group": "Global / Regional (9)",
         "raw": 0,
         "excl": 0,
         "merged": 0,
@@ -3071,7 +3687,7 @@ export const DIGEST_ARCHIVES = [
       },
       {
         "name": "Nikkei Asia",
-        "group": "Global / Regional (8)",
+        "group": "Global / Regional (9)",
         "raw": 1,
         "excl": 1,
         "merged": 0,
@@ -3081,17 +3697,17 @@ export const DIGEST_ARCHIVES = [
       },
       {
         "name": "Reuters",
-        "group": "Global / Regional (8)",
+        "group": "Global / Regional (9)",
         "raw": 18,
         "excl": 8,
-        "merged": 2,
+        "merged": 3,
         "unique": 9,
-        "exclusive": 7,
-        "status": "PAYWALLED (Listing headlines/leads OK; 1 dup in 1500)"
+        "exclusive": 6,
+        "status": "BLOCKED at 23:00 (HTTP 401 + Browser unavailable; earlier headlines kept)"
       },
       {
         "name": "Conflictly",
-        "group": "Global / Regional (8)",
+        "group": "Global / Regional (9)",
         "raw": 0,
         "excl": 0,
         "merged": 0,
@@ -3101,23 +3717,33 @@ export const DIGEST_ARCHIVES = [
       },
       {
         "name": "RansomLook",
-        "group": "Global / Regional (8)",
-        "raw": 25,
+        "group": "Global / Regional (9)",
+        "raw": 27,
         "excl": 0,
-        "merged": 21,
-        "unique": 22,
-        "exclusive": 1,
+        "merged": 22,
+        "unique": 24,
+        "exclusive": 2,
         "status": "OK (HTTP/RSS)"
       },
       {
         "name": "Ransomware.live (incl. map/HKG & map/AUS)",
-        "group": "Global / Regional (8)",
-        "raw": 26,
+        "group": "Global / Regional (9)",
+        "raw": 29,
         "excl": 0,
-        "merged": 21,
-        "unique": 23,
-        "exclusive": 2,
-        "status": "OK (HTTP/RSS + HK/AU API; 0 HK/AU In Window)"
+        "merged": 22,
+        "unique": 26,
+        "exclusive": 4,
+        "status": "OK (HTTP/RSS + map/HKG & map/AUS HTML; 1 AU Nullset victim)"
+      },
+      {
+        "name": "Ransom-DB (@Ransom_DB)",
+        "group": "Global / Regional (9)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "BLOCKED at 23:00 (HTTP 403 WAF; Browser unavailable)"
       }
     ]
   },

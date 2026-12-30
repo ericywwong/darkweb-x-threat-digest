@@ -2,25 +2,787 @@
 export const DIGEST_ARCHIVES = [
   {
     "id": "2026-12-31-live",
-    "label": "Dec 30, 2026 (1500 Live)",
-    "window": "2026-12-30 06:30 to 2026-12-30 15:00 (+08:00)",
-    "edition": "LIVE ROLLING EDITION (1500)",
+    "label": "Dec 30, 2026 (1900 Live)",
+    "window": "2026-12-30 06:30 to 2026-12-30 19:00 (+08:00)",
+    "edition": "LIVE ROLLING EDITION (1900)",
     "sansInfocon": "GREEN",
-    "cybercxAuLevel": "DEFERRED (19:00/07:00)",
+    "cybercxAuLevel": "BLOCKED (CF 403)",
     "totals": {
-      "raw": 215,
-      "excluded": 148,
-      "merged": 21,
-      "unique": 46,
-      "hk": 2,
+      "raw": 297,
+      "excluded": 162,
+      "merged": 54,
+      "unique": 81,
+      "hk": 5,
       "au": 0,
-      "transportDirect": 0,
+      "transportDirect": 3,
       "transportAdjacent": 2,
-      "cves": 9,
+      "cves": 21,
       "inKev": 5
     },
-    "enrichmentSummary": "1500 Live incremental fast-source hybrid collection (06:30–15:00 +08:00 Dec 30; 11:00+15:00 merged). 46 unique incidents (2 HK, 0 AU, 0 Transportation Direct, 2 Adjacent: UK On the Beach travel agency & Chinese e-Passport weak RSA keys; 12 ransomware leak-site claims). 9 CVEs enriched via FIRST.org EPSS, CISA KEV (5 KEVs incl. 4 Dec 29 additions: CVE-2026-161211, CVE-2026-52728, CVE-2020-15175, CVE-2026-149358 + CVE-2026-142748), and MITRE CVE.org CNA/ADP. Blocked/Partial at 15:00: BleepingComputer web/RSS (Cloudflare HTTP 403 Ray ID a71f2dc19d3309b8; covered via @BleepinComputer), Cyber Security News RSS (HTTP 520; covered via /amp/ + @The_Cyber_News), HK01 client-side hydration error ([object DOMException]; SSR /latest inspected), HKEJ daily edition paywalled (instantnews & ejtech.ai full text OK); PCPD media_statements.html HTTP 404 (index.html OK).",
+    "enrichmentSummary": "1900 Live full 57-source hybrid collection (06:30–19:00 +08:00 Dec 30; 11:00+15:00+19:00 merged). 81 unique incidents (5 HK, 0 AU, 3 Transportation Direct: moveciti.com, Cambodia mpwt.gov.kh & Spain Traffic Authority arrest; 2 Adjacent: UK On the Beach travel agency & Chinese e-Passport weak RSA keys; 21 ransomware leak-site entries). 21 CVEs enriched via CISA KEV (5 KEVs), FIRST.org EPSS, and MITRE CVE.org CNA/ADP. Blocked/Partial at 19:00: BleepingComputer web/RSS (CF 403; covered via @BleepinComputer), CyberCX & InnovationAus (CF 403), Cyber Security News RSS (HTTP 520; covered via @The_Cyber_News), The Hacker News article web (CF 403; RSS OK), Reuters/SMH/The Australian/HKEJ daily (paywalled; headlines/leads captured), and unrendered SPA shells (The Standard, CyberDefender, CISC, AFR, Conflictly).",
     "incidents": [
+      {
+        "id": "rw-kodot-moveciti-dec30",
+        "title": "Unverified Ransomware Claim: Kodot Lists Urban Mobility & Public Bus Platform moveciti.com",
+        "timestamp": "2026-12-30 18:55 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Transportation",
+          "Mobility Tech"
+        ],
+        "summary": "[Transportation Direct — Public Bus / Urban Mobility] Kodot ransomware group listed urban mobility and public bus route/schedule app platform moveciti.com on its leak site. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/bW92ZWNpdGkuY29tQEtvZG90"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/kodot"
+          }
+        ]
+      },
+      {
+        "id": "rw-kodot-mpwt-cambodia-dec30",
+        "title": "Unverified Ransomware Claim: Kodot Lists Cambodia Ministry of Public Works & Transport (mpwt.gov.kh; 2.4M Records Claimed)",
+        "timestamp": "2026-12-30 18:55 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Cambodia",
+          "Asia-Pacific"
+        ],
+        "sectors": [
+          "Government",
+          "Transportation"
+        ],
+        "summary": "[Transportation Direct — Ministry of Transport / Vehicle & Road Infrastructure] Kodot listed Cambodia's Ministry of Public Works and Transport (mpwt.gov.kh), claiming ~2.4 million citizen records tied to vehicle registration, driving licenses, and transport infrastructure. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/bXB3dC5nb3Yua2hAS29kb3Q"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/kodot"
+          }
+        ]
+      },
+      {
+        "id": "rw-kodot-interior-cambodia-dec30",
+        "title": "Unverified Ransomware Claim: Kodot Lists Cambodia Ministry of Interior (interior.gov.kh)",
+        "timestamp": "2026-12-30 18:55 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Cambodia",
+          "Asia-Pacific"
+        ],
+        "sectors": [
+          "Government"
+        ],
+        "summary": "Kodot extortion group listed Cambodia's Ministry of Interior (interior.gov.kh) on its leak site alongside mpwt.gov.kh. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/aW50ZXJpb3IuZ292LmtoQEtvZG90"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/kodot"
+          }
+        ]
+      },
+      {
+        "id": "reuters-pakistan-central-bank-cyber-risk-suspension-dec30",
+        "title": "Pakistan: State Bank of Pakistan Says Financial Firms May Suspend Online Services Due to Cyber Risks",
+        "timestamp": "2026-12-30 18:45 +08:00",
+        "status": "ADVISORY",
+        "severity": "HIGH",
+        "category": "Research & Policy",
+        "regions": [
+          "Pakistan",
+          "Asia-Pacific"
+        ],
+        "sectors": [
+          "Financial",
+          "Banking"
+        ],
+        "summary": "Pakistan's central bank issued an advisory stating that financial institutions may temporarily suspend online banking services as a precaution amid heightened cyberattack risks.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/world/asia-pacific/pakistan-central-bank-says-financial-firms-may-suspend-online-services-due-cyber-2026-12-30/"
+          }
+        ]
+      },
+      {
+        "id": "hk-hkma-endpoint-scan-10-incidents-dec30",
+        "title": "Hong Kong: HKMA Discloses 10+ Bank Cyber Incident Reports Since Endpoint Scans; 80% Direct Attacks on Bank Systems",
+        "timestamp": "2026-12-30 18:41 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Hong Kong"
+        ],
+        "sectors": [
+          "Financial",
+          "Banking"
+        ],
+        "summary": "HKMA Deputy Chief Executive Arthur Yuen disclosed in \"inSight\" that following mid-December mandatory internet-facing endpoint scans, Hong Kong banks reported 10+ cyber incidents—about 80% directly targeting bank systems rather than third-party vendors. Two unauthorized transactions were blocked/recovered, one corporate client suffered major financial loss after its own system was breached, and one bank reported leakage of several historical e-statements.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "HKEJ",
+            "url": "https://www.hkej.com/instantnews/hongkong/article/4603351"
+          },
+          {
+            "name": "Now News HK",
+            "url": "https://news.now.com/home/local/player?newsId=675053"
+          },
+          {
+            "name": "RTHK News",
+            "url": "https://news.rthk.hk/rthk/ch/component/k2/1883411-20261230.htm"
+          },
+          {
+            "name": "Ming Pao",
+            "url": "https://finance.mingpao.com/fin/instantf/20261230/1798622275167/ai%e7%b6%b2%e7%b5%a1%e6%94%bb%e6%93%8a%e6%80%a5%e5%a2%9e-%e9%87%91%e7%ae%a1%e5%b1%80%e9%98%ae%e5%9c%8b%e6%81%92-%e9%a0%88%e6%8c%81%e7%ba%8c%e5%bc%b7%e5%8c%96%e9%8a%80%e8%a1%8c%e5%a4%9a%e9%87%8d%e9%98%b2%e7%b7%9a-%e7%b1%b2%e5%85%ac%e7%9c%be%e5%9a%b4%e9%98%b2%e7%b2%be%e6%ba%96%e8%a9%90%e9%a8%99"
+          }
+        ]
+      },
+      {
+        "id": "reuters-malta-biggest-bank-partial-resume-cyberattack-dec30",
+        "title": "Malta: Country's Largest Bank Partially Resumes Services After 3-Day Suspension Over Suspected Cyberattack",
+        "timestamp": "2026-12-30 18:39 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Malta",
+          "Europe"
+        ],
+        "sectors": [
+          "Financial",
+          "Banking"
+        ],
+        "summary": "Malta's largest bank began partially restoring online services after suspending digital channels for three days due to a suspected cyberattack.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/technology/maltas-biggest-bank-keeps-online-services-suspended-third-day-over-cyber-fears-2026-12-30/"
+          }
+        ]
+      },
+      {
+        "id": "ddw-numeripharm-france-pharmacy-57k-leak-dec30",
+        "title": "Unverified Leak Claim: Actor Leaks Alleged 679 MB Database of French Online Pharmacy Numeripharm (57,736 Emails)",
+        "timestamp": "2026-12-30 18:36 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "France",
+          "Europe"
+        ],
+        "sectors": [
+          "Healthcare",
+          "E-Commerce"
+        ],
+        "summary": "A forum actor leaked a 679 MB CSV archive allegedly from French online pharmacy numeripharm[.]com (Pharmacie Druon) containing 57,736 emails, 4,163 phone numbers, postal addresses, DOBs, order totals, parcel tracking IDs, and MD5-style password hashes. Unverified claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138222711688114407"
+          }
+        ]
+      },
+      {
+        "id": "cve-2026-162356-unifi-os-missing-auth-dec30",
+        "title": "CVE-2026-162356: Ubiquiti UniFi OS (Cloud Keys & NVRs) Missing Authorization Vulnerability (CVSS 9.6)",
+        "timestamp": "2026-12-30 18:15 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Networking / IoT"
+        ],
+        "summary": "Ubiquiti UniFi OS on Cloud Keys and Network Video Recorders contains a critical Missing Authorization flaw (CVE-2026-162356, CVSS 3.1 9.6, CWE-862) allowing a low-privileged network actor to extract sensitive information and make unauthorized account changes.",
+        "cves": [
+          "CVE-2026-162356"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/cve-2026-162356-a-malicious-actor-with-access-to-the-network/"
+          }
+        ]
+      },
+      {
+        "id": "rw-redjohn-redacted-batch-dec30",
+        "title": "Unverified Ransomware Claim: Red John Lists Four Redacted Targets (RJ-007, RJ-013, RJ-014, RJ-015)",
+        "timestamp": "2026-12-30 18:03 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Financial",
+          "Software"
+        ],
+        "summary": "Red John extortion group listed four redacted victim entries across safety/compliance (RJ-007), accounting software (RJ-013), title insurance/escrow (RJ-014), and wealth management (RJ-015) with undisclosed data sizes. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/UkotMDA3IFJlZGFjdGVkQFJlZCBKb2hu"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/red%20john"
+          }
+        ]
+      },
+      {
+        "id": "rw-redjohn-profex-dec30",
+        "title": "Unverified Ransomware Claim: Red John Lists Profex (RJ-008; 113k Accounts & 1.19M Visit Records Claimed)",
+        "timestamp": "2026-12-30 18:01 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Pharmaceutical",
+          "Healthcare"
+        ],
+        "summary": "Red John extortion group listed pharmaceutical firm Profex (RJ-008) with a 30-day deadline, claiming 27.3 MB covering 347 employee records, 113,114 accounts, 25,589 doctor records, and 1,198,694 visit records. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/UHJvZmV4QFJlZCBKb2hu"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/red%20john"
+          }
+        ]
+      },
+      {
+        "id": "reuters-belgian-dutch-banks-limit-services-cyber-dec30",
+        "title": "Europe: Belgian & Dutch Banks Continue Limiting Online Services Amid Ongoing Cyber Threats",
+        "timestamp": "2026-12-30 18:00 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Belgium",
+          "Netherlands",
+          "Europe"
+        ],
+        "sectors": [
+          "Financial",
+          "Banking"
+        ],
+        "summary": "Reuters reported that Belgian and Dutch banking institutions continued restricting online services in response to ongoing cyber threat activity.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/technology/belgian-dutch-banks-continue-limit-services-due-cyber-threats-2026-12-30/"
+          }
+        ]
+      },
+      {
+        "id": "rw-redjohn-chiesi-dec30",
+        "title": "Unverified Ransomware Claim: Red John Lists Chiesi (RJ-009; 1,787 Employee & 43,818 HCP Rows Claimed)",
+        "timestamp": "2026-12-30 18:00 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Italy",
+          "Europe"
+        ],
+        "sectors": [
+          "Pharmaceutical",
+          "Healthcare"
+        ],
+        "summary": "Red John listed pharmaceutical firm Chiesi (RJ-009) with a 30-day deadline, claiming 35.3 MB including 1,787 employee records, 43,818 HCP accounts, and 474,249 remote-visit events. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/Q2hpZXNpQFJlZCBKb2hu"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/red%20john"
+          }
+        ]
+      },
+      {
+        "id": "rw-redjohn-astrazeneca-dec30",
+        "title": "Unverified Ransomware Claim: Red John Lists AstraZeneca (RJ-010; 19,052 Staff & 75,228 Meeting Rows Claimed)",
+        "timestamp": "2026-12-30 17:59 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United Kingdom",
+          "Global"
+        ],
+        "sectors": [
+          "Pharmaceutical",
+          "Healthcare"
+        ],
+        "summary": "Red John listed AstraZeneca (RJ-010) with a 30-day deadline, claiming 4.2 MB including 19,052 field-force staff records, 75,228 meeting attendee rows, 378 KOL profiles, and 3 CRM admin accounts. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/QXN0cmFaZW5lY2FAUmVkIEpvaG4"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/red%20john"
+          }
+        ]
+      },
+      {
+        "id": "rw-redjohn-takeda-dec30",
+        "title": "Unverified Ransomware Claim: Red John Lists Takeda (RJ-011; 106,704 Doctor & 9,015 Staff Rows Claimed)",
+        "timestamp": "2026-12-30 17:59 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Japan",
+          "Global"
+        ],
+        "sectors": [
+          "Pharmaceutical",
+          "Healthcare"
+        ],
+        "summary": "Red John listed Takeda (RJ-011) with a 30-day deadline, claiming 12.0 MB covering 106,704 doctor records, 9,015 personnel records, 20 CRM admin accounts, and 109 legal/compliance rows. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/VGFrZWRhQFJlZCBKb2hu"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/red%20john"
+          }
+        ]
+      },
+      {
+        "id": "rw-redjohn-sanofi-dec30",
+        "title": "Unverified Ransomware Claim: Red John Lists Sanofi (RJ-012; 42,625 Core Employee Rows Claimed)",
+        "timestamp": "2026-12-30 17:58 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "France",
+          "Global"
+        ],
+        "sectors": [
+          "Pharmaceutical",
+          "Healthcare"
+        ],
+        "summary": "Red John listed Sanofi (RJ-012) with a 30-day deadline, claiming 24.7 MB covering 42,625 core employee rows, 11,674 HR snapshot rows, 9 CRM admin accounts, and 172 legal/compliance rows. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/U2Fub2ZpQFJlZCBKb2hu"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/red%20john"
+          }
+        ]
+      },
+      {
+        "id": "rw-nothing-miba-college-dec30",
+        "title": "Unverified Ransomware Claim: Nothing Lists MIBA College (693 User & 312 Student PII Records Claimed)",
+        "timestamp": "2026-12-30 17:38 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Education"
+        ],
+        "summary": "Nothing extortion operation listed MIBA College, claiming 693 user records (names, emails, phone numbers, NRC, DOBs, addresses) and 312 student/enrollment records. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/TUlCQSBDb2xsZWdlQE5vdGhpbmc"
+          }
+        ]
+      },
+      {
+        "id": "ddw-toss-nightfall-dlp-4507-employees-dec30",
+        "title": "South Korea: Fintech Giant Toss Confirms 4,507 Employee Records Accessed via Stolen Nightfall DLP Key",
+        "timestamp": "2026-12-30 17:35 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "South Korea",
+          "Asia-Pacific"
+        ],
+        "sectors": [
+          "Financial",
+          "Supply Chain"
+        ],
+        "summary": "South Korean fintech Toss confirmed that an access key stolen during the Dec 24 breach of US DLP vendor Nightfall was used to view or download personal details of 4,507 affiliate and partner employees from Toss workplace tools (customer banking systems were unaffected; reported to PIPC and KISA).",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138207228356104300"
+          }
+        ]
+      },
+      {
+        "id": "cve-2026-162355-unifi-os-path-traversal-dec30",
+        "title": "CVE-2026-162355: Ubiquiti UniFi OS (Cloud Keys & NVRs) Path Traversal Vulnerability (CVSS 9.6)",
+        "timestamp": "2026-12-30 17:30 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Networking / IoT"
+        ],
+        "summary": "Ubiquiti UniFi OS on Cloud Keys and Network Video Recorders contains a critical External Control of File Name or Path flaw (CVE-2026-162355, CVSS 3.1 9.6, CWE-73) enabling low-privileged network attackers to obtain sensitive data and modify user accounts.",
+        "cves": [
+          "CVE-2026-162355"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/cve-2026-162355-a-malicious-actor-with-access-to-the-network/"
+          }
+        ]
+      },
+      {
+        "id": "bleeping-coinbase-christmas-solana-hack-dec30",
+        "title": "Coinbase Confirms Christmas Day Solana Deposit Bug Exploit (~$80M–$87.5M Corporate Loss; Customer Funds Safe)",
+        "timestamp": "2026-12-30 17:18 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Confirmed Breach",
+        "regions": [
+          "United States",
+          "Global"
+        ],
+        "sectors": [
+          "Financial",
+          "Cryptocurrency"
+        ],
+        "summary": "Coinbase confirmed attackers exploited a Christmas Day Solana deposit-processing bug to credit hundreds of fake deposits (blockchain trackers estimate $80M–$87.5M in corporate USDC/cbBTC stolen). Customer funds and accounts were unaffected, and the bug was patched.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "BleepingComputer (@BleepinComputer)",
+            "url": "https://x.com/BleepinComputer/status/2138202986312548582"
+          }
+        ]
+      },
+      {
+        "id": "rw-exodus-softok2-dec30",
+        "title": "Unverified Ransomware Claim: Exodus Claims Compromise & Subdomain Defacement of Developer Softok2",
+        "timestamp": "2026-12-30 17:15 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Mexico",
+          "Global"
+        ],
+        "sectors": [
+          "Software"
+        ],
+        "summary": "Exodus extortion group claimed access to servers of software developer Softok (softok2.com/.mx) and defaced multiple subdomains. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/exodus"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/U29mdG9rMkBFeG9kdXM"
+          }
+        ]
+      },
+      {
+        "id": "ddw-myhome-ie-cyberattack-phishing-6600-dec30",
+        "title": "Ireland: Property Portal MyHome.ie Takes Site Offline After Cyberattack Used to Phish ~6,600 Users",
+        "timestamp": "2026-12-30 17:01 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Ireland",
+          "Europe"
+        ],
+        "sectors": [
+          "Real Estate",
+          "E-Commerce"
+        ],
+        "summary": "Irish property portal MyHome.ie (owned by The Irish Times) took its website offline and notified Ireland's DPC after unauthorized access to user names and emails was leveraged to send fraudulent phishing emails to ~6,600 users.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138198709548581305"
+          }
+        ]
+      },
+      {
+        "id": "reuters-chinese-banks-payment-controls-ai-attacks-dec30",
+        "title": "China: Banks & Payment Association Tighten Controls After AI-Powered Attacks Target Corporate Financial Systems",
+        "timestamp": "2026-12-30 17:00 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "China",
+          "Asia-Pacific"
+        ],
+        "sectors": [
+          "Financial",
+          "Banking"
+        ],
+        "summary": "Chinese banks tightened payment controls after AI-powered cyberattacks targeted corporate-side financial systems linked via bank-enterprise direct settlement channels; the Payment & Clearing Association of China confirmed sporadic corporate compromises and urged immediate patching.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/legal/litigation/chinese-banks-tighten-payment-controls-after-ai-powered-cyberattacks-sources-say-2026-12-30/"
+          },
+          {
+            "name": "Now News HK",
+            "url": "https://news.now.com/home/finance/player?newsId=675035"
+          },
+          {
+            "name": "HKEJ",
+            "url": "https://www.hkej.com/landing/index"
+          }
+        ]
+      },
+      {
+        "id": "reuters-singapore-banks-pledge-cyberattack-compensation-dec30",
+        "title": "Singapore: Banks Pledge Customer Compensation for Losses From Cyberattacks",
+        "timestamp": "2026-12-30 17:00 +08:00",
+        "status": "ADVISORY",
+        "severity": "MEDIUM",
+        "category": "Research & Policy",
+        "regions": [
+          "Singapore",
+          "Asia-Pacific"
+        ],
+        "sectors": [
+          "Financial",
+          "Banking"
+        ],
+        "summary": "Singaporean banks pledged customer compensation commitments for losses resulting from cyberattacks amid heightened regional banking cyber threats.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/legal/transactional/singapore-banks-pledge-compensation-losses-cyberattacks-2026-12-30/"
+          }
+        ]
+      },
+      {
+        "id": "cve-2026-159722-woocommerce-csomagpontok-deserialization-dec30",
+        "title": "CVE-2026-159722: WooCommerce Pickup Points & Shipping Labels Plugin Critical Deserialization (CVSS 9.8)",
+        "timestamp": "2026-12-30 17:00 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "E-Commerce",
+          "Software"
+        ],
+        "summary": "Viszt Peter's \"Csomagpontok es szallitasi cimkek WooCommerce-hez\" (Hungarian pickup points and shipping labels) plugin contains a critical PHP deserialization / object injection flaw (CVE-2026-159722, CVSS 3.1 9.8, CWE-502).",
+        "cves": [
+          "CVE-2026-159722"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/cve-2026-159722-csomagpontok-es-szallitasi-cimkek-woocommerce-hez/"
+          }
+        ]
+      },
+      {
+        "id": "ddw-dbhunter-lawpavilion-nigeria-63k-dec30",
+        "title": "Unverified Leak Claim: \"DBHunter\" Claims Leak of 63,000 User Accounts From Nigerian Legal Platform LawPavilion",
+        "timestamp": "2026-12-30 16:29 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Nigeria",
+          "Africa"
+        ],
+        "sectors": [
+          "Legal"
+        ],
+        "summary": "Forum actor \"DBHunter\" claimed a Jan 2026 breach of Nigerian legal research platform LawPavilion covering 63,000+ accounts (IDs, names, emails, phones; samples show 2013–2017 registration dates). Unverified claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138190731437080821"
+          }
+        ]
+      },
+      {
+        "id": "cve-2026-61522-cohere-terrarium-pyodide-rce-dec30",
+        "title": "CVE-2026-61522: Cohere-Terrarium (<= 1.0.1) Pyodide Sandbox Escape Yields Host Node.js RCE (CVSS 9.3)",
+        "timestamp": "2026-12-30 16:01 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "AI / Cloud",
+          "Software"
+        ],
+        "summary": "cohere-terrarium through 1.0.1 fails to block the Python ctypes module inside its Pyodide sandbox (CVE-2026-61522, CVSS 4.0 9.3, CWE-693), allowing attackers submitting code to escape into the host Node.js runtime.",
+        "cves": [
+          "CVE-2026-61522"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/cve-2026-61522-cohere-terrarium-pyodide-sandbox-escape-yields-host-node-js/"
+          }
+        ]
+      },
+      {
+        "id": "reuters-spain-traffic-authority-ai-cyberattack-arrest-dec30",
+        "title": "Spain: Police Arrest Suspect Over Alleged AI-Powered Cyberattack on National Traffic Authority",
+        "timestamp": "2026-12-30 16:00 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Spain",
+          "Europe"
+        ],
+        "sectors": [
+          "Government",
+          "Transportation"
+        ],
+        "summary": "[Transportation Direct — Road & Traffic Authority] Spanish authorities arrested a suspect accused of conducting an AI-powered cyberattack against Spain's national traffic authority.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/technology/spain-arrests-man-suspected-ai-powered-cyberattack-traffic-authority-2026-12-30/"
+          }
+        ]
+      },
+      {
+        "id": "reuters-rs-group-uk-profit-hit-cyber-incident-dec30",
+        "title": "UK: Industrial Supplier RS Group Expects Profit & Sales Hit Following Cybersecurity Incident",
+        "timestamp": "2026-12-30 16:00 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "United Kingdom",
+          "Europe"
+        ],
+        "sectors": [
+          "Manufacturing",
+          "Industrial"
+        ],
+        "summary": "UK industrial and electronics supplier RS Group warned investors of expected revenue and profit impacts following a cybersecurity incident.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/world/uk/uk-industrial-supplier-rs-group-expects-profit-sales-hit-after-cyber-security-2026-12-30/"
+          }
+        ]
+      },
+      {
+        "id": "thn-iphone-p7-stealer-brand-logos-steganography-dec30",
+        "title": "Active iOS Campaign: P7 Data Stealer Infects Thousands of iPhones Across 90+ Countries via Brand-Logo C2 Steganography",
+        "timestamp": "2026-12-30 15:57 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Mobile",
+          "Cross-Sector"
+        ],
+        "summary": "A DarkSword-derived iOS exploit campaign deployed the P7 data stealer onto thousands of unpatched iPhones across 90+ countries via malvertising and fake media sites, reading rotated C2 addresses hidden via LSB steganography inside Nike, Facebook, and Telegram PNG logos hosted on AWS/Alibaba/Tencent buckets.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "The Hacker News (@TheHackersNews)",
+            "url": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html"
+          }
+        ]
+      },
       {
         "id": "scmp-china-widening-ai-cyberattacks-dec30",
         "title": "China Races to Contain Widening AI-Assisted Cyberattacks as Businesses Struggle to Keep Pace",
@@ -83,12 +845,16 @@ export const DIGEST_ARCHIVES = [
           "Financial",
           "Banking"
         ],
-        "summary": "Jio Financial Services disclosed a Dec 19 cyber incident affecting a vendor-managed system at its Jio Payments Bank unit. The company stated the issue was shut down within 32 minutes, reported to regulators, and had no material financial impact (media reports alleged an unconfirmed INR 36.3M / ~US$388k theft).",
+        "summary": "Jio Financial Services disclosed a Dec 19 cyber incident affecting a vendor-managed system at its Jio Payments Bank unit. The company stated the issue was shut down within 32 minutes, reported to regulators, and had no material financial impact (media reports alleged an unconfirmed INR 36.3M / ~US$388k theft). Reports alleged INR 3.63 crore was moved across 111 unauthorized transfers over 17 minutes via a vendor system managing business correspondents.",
         "cves": [],
         "sources": [
           {
             "name": "Reuters",
             "url": "https://www.reuters.com/legal/government/indias-jio-financial-services-reports-cyber-incident-payments-bank-unit-2026-12-30/"
+          },
+          {
+            "name": "Cyber Security News (@The_Cyber_News)",
+            "url": "https://x.com/The_Cyber_News/status/2138190600637948305"
           }
         ]
       },
@@ -117,6 +883,29 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
+        "id": "gbhackers-laravel-livewire-unauth-rce-dec30",
+        "title": "Laravel Livewire Patches Critical Unauthenticated PHP Remote Code Execution Flaw (GHSA-cj62-77f8-5j8p)",
+        "timestamp": "2026-12-30 14:39 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Software",
+          "Web Applications"
+        ],
+        "summary": "Laravel Livewire maintainers patched a critical vulnerability (GHSA-cj62-77f8-5j8p, disclosed Dec 29) enabling unauthenticated attackers to execute arbitrary PHP code on affected Laravel servers.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Cyber Threat Intelligence (@gbhackers_news)",
+            "url": "https://gbhackers.com/critical-laravel-livewire-vulnerability/"
+          }
+        ]
+      },
+      {
         "id": "ddw-group001-tijuana-prosecutor-leak-dec30",
         "title": "Unverified Leak Claim: New \"Group 001\" Shares Alleged Tijuana Municipal Prosecutor's Office Leak (Mexico)",
         "timestamp": "2026-12-30 14:30 +08:00",
@@ -136,6 +925,31 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Dark Web Intelligence (@DailyDarkWeb)",
             "url": "https://x.com/DailyDarkWeb/status/2138160748043833498"
+          }
+        ]
+      },
+      {
+        "id": "cve-2026-126502-tplink-omada-controller-rce-dec30",
+        "title": "CVE-2026-126502: TP-Link Omada Software Controller Critical Unauthenticated RCE (CVSS 9.3)",
+        "timestamp": "2026-12-30 14:23 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Networking"
+        ],
+        "summary": "TP-Link disclosed six vulnerabilities in Omada Software Controller led by CVE-2026-126502 (CVSS 4.0 9.3, CWE-470), an unsafe reflection flaw in its cluster-coordination service allowing unauthenticated remote code execution.",
+        "cves": [
+          "CVE-2026-126502"
+        ],
+        "sources": [
+          {
+            "name": "Cyber Threat Intelligence (@gbhackers_news)",
+            "url": "https://gbhackers.com/critical-tp-link-omada-controller-flaw/"
           }
         ]
       },
@@ -163,6 +977,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Ransomware.live (incl. map/HKG & map/AUS)",
             "url": "https://www.ransomware.live/id/Q29tbW9uU3Bpcml0QE9CU09GVA"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138176555473932557"
           }
         ]
       },
@@ -185,6 +1003,31 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Dark Web Intelligence (@DailyDarkWeb)",
             "url": "https://x.com/DailyDarkWeb/status/2138153811789152734"
+          }
+        ]
+      },
+      {
+        "id": "cve-2026-157840-linux-confusedtcp-dos-dec30",
+        "title": "CVE-2026-157840: 14-Year-Old Linux Kernel \"ConfusedTCP\" Flaw Crashes Dual-Stack IPv4/IPv6 Servers (CVSS 8.1)",
+        "timestamp": "2026-12-30 13:48 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Enterprise IT / Linux"
+        ],
+        "summary": "A 14-year-old Linux kernel networking flaw dubbed ConfusedTCP (CVE-2026-157840, CVSS 3.1 8.1) affects kernels 2.6.12–7.3.11 where tcp_v4_err() and udp_err() mishandle ICMP errors for dual-stack IPv6 sockets, enabling remote crashes of exposed dual-stack servers.",
+        "cves": [
+          "CVE-2026-157840"
+        ],
+        "sources": [
+          {
+            "name": "Cyber Threat Intelligence (@gbhackers_news)",
+            "url": "https://gbhackers.com/confusedtcp-14-year-old-linux-kernel-flaw/"
           }
         ]
       },
@@ -232,6 +1075,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Hong Kong Free Press (HKFP)",
             "url": "https://hongkongfp.com/2026/12/30/matilda-international-hospital-hit-by-data-breach-affecting-more-than-1100-people/"
+          },
+          {
+            "name": "Oriental Daily",
+            "url": "https://orientaldaily.on.cc/content/%E8%A6%81%E8%81%9E%E6%B8%AF%E8%81%9E/odn-20261230-1230_00176_023/%E6%98%8E%E5%BE%B7%E9%86%AB%E9%99%A2%E7%B6%B2%E7%AB%99--%E9%83%A8%E5%88%86%E7%97%85%E4%BA%BA%E5%80%8B%E8%B3%87%E5%A4%96%E6%B4%A9"
           }
         ]
       },
@@ -461,6 +1308,61 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
+        "id": "hk-govcert-openssl-a26-12-62-dec30",
+        "title": "Hong Kong: GovCERT.HK Issues Security Alert (A26-12-62) for Four OpenSSL Vulnerabilities",
+        "timestamp": "2026-12-30 12:00 +08:00",
+        "status": "ADVISORY",
+        "severity": "MEDIUM",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Hong Kong",
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Cryptography / TLS"
+        ],
+        "summary": "GovCERT.HK published Security Alert A26-12-62 covering four OpenSSL vulnerabilities (CVE-2026-72896, CVE-2026-133887, CVE-2026-136763, CVE-2026-107495) fixed in OpenSSL 3.0.25, 3.5.11, 4.0.5, 4.1.2, 1.0.2zu, and 1.1.1zl (scheduled Jan 26, 2027).",
+        "cves": [
+          "CVE-2026-72896",
+          "CVE-2026-133887",
+          "CVE-2026-136763",
+          "CVE-2026-107495"
+        ],
+        "sources": [
+          {
+            "name": "GovCERT.HK",
+            "url": "https://www.govcert.gov.hk/en/alerts_detail.php?id=2283"
+          }
+        ]
+      },
+      {
+        "id": "hk-govcert-f5-a26-12-61-dec30",
+        "title": "Hong Kong: GovCERT.HK Issues Security Alert (A26-12-61) for F5 BIG-IP & Traffix SDC Vulnerability (CVE-2026-23303)",
+        "timestamp": "2026-12-30 12:00 +08:00",
+        "status": "ADVISORY",
+        "severity": "MEDIUM",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Hong Kong",
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Networking"
+        ],
+        "summary": "GovCERT.HK published Security Alert A26-12-61 addressing F5 BIG-IP (16.1.0–21.1.0) and Traffix SDC (5.2.0) exposure to Linux kernel CIFS plaintext-credential logging flaw CVE-2026-23303 (per F5 K000161897).",
+        "cves": [
+          "CVE-2026-23303"
+        ],
+        "sources": [
+          {
+            "name": "GovCERT.HK",
+            "url": "https://www.govcert.gov.hk/en/alerts_detail.php?id=2282"
+          }
+        ]
+      },
+      {
         "id": "hk-hkma-ai-cyber-risk-guidelines-dec30",
         "title": "Hong Kong: HKMA AI Cyber Risk Task Force Releases Practical Defense Guidelines & Plans 2027 \"GenA.I. Sandbox++\" Trials",
         "timestamp": "2026-12-30 11:55 +08:00",
@@ -488,6 +1390,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "SCMP",
             "url": "https://www.scmp.com/business/banking-finance/article/3379776/ai-vs-ai-hong-kong-plans-cyber-defence-trials-financial-security-threats-grow"
+          },
+          {
+            "name": "Now News HK",
+            "url": "https://news.now.com/home/finance/player?newsId=675031"
           }
         ]
       },
@@ -681,6 +1587,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "HKEJ",
             "url": "https://www.ejtech.ai/%e7%a7%91%e6%8a%80%e5%8b%95%e6%85%8b/ai-%e7%a7%81%e9%9a%b1-claude-%e6%9a%97%e4%b8%ad-%e6%94%b6%e9%9b%86-%e7%94%a8%e6%88%b6-%e6%95%b8%e6%93%9a/"
+          },
+          {
+            "name": "SMH",
+            "url": "https://www.smh.com.au/technology/claude-users-furious-over-hidden-scanner-in-ai-giant-s-app-20261230-p61par.html"
           }
         ]
       },
@@ -741,6 +1651,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "iThome Taiwan",
             "url": "https://www.ithome.com.tw/news/181796"
+          },
+          {
+            "name": "Cyber Threat Intelligence (@gbhackers_news)",
+            "url": "https://gbhackers.com/26-year-old-linux-glibc-flaw/"
           }
         ]
       },
@@ -787,6 +1701,14 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "The Hacker News (@TheHackersNews)",
             "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html"
+          },
+          {
+            "name": "Cyber Security News (@The_Cyber_News)",
+            "url": "https://x.com/The_Cyber_News/status/2138173231466979583"
+          },
+          {
+            "name": "HKEPC (@hkepcmedia)",
+            "url": "https://www.hkepc.com/27604/Apache_%E8%BB%9F%E9%AB%94%E5%9F%BA%E9%87%91%E6%9C%83%E9%81%AD%E9%BB%91%E5%AE%A2%E5%85%A5%E4%BE%B5_Demo_%E5%AD%98%E6%BC%8F%E6%B4%9E__%E5%85%A7%E9%83%A8%E5%82%99%E4%BB%BD%E5%8F%8A%E6%86%91%E8%AD%89%E5%A4%96%E6%B4%A9"
           }
         ]
       },
@@ -908,6 +1830,31 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
+        "id": "cve-2026-161581-mercury-b360g-auth-bypass-dec30",
+        "title": "CVE-2026-161581: Mercury B360G Router uhttpdSetPassword Authorization Bypass (CVSS 10.0)",
+        "timestamp": "2026-12-30 09:15 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Networking"
+        ],
+        "summary": "Mercury B360G (1.0.5 Build 20241220 Rel.16619) contains an authorization bypass (CVE-2026-161581, CVSS 4.0 10.0, CWE-863) in uhttpdSetPassword of Dms Web Management Daemon allowing remote compromise.",
+        "cves": [
+          "CVE-2026-161581"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/cve-2026-161581-mercury-b360g-uhttpdsetpassword-authorization-bypass-enables/"
+          }
+        ]
+      },
+      {
         "id": "rw-wasp-coop-kyushu-dec30",
         "title": "Unverified Ransomware Claim: Wasp Lists Co-op Kyushu (Japan Retail Cooperative; Jan 12 Deadline)",
         "timestamp": "2026-12-30 08:40 +08:00",
@@ -964,6 +1911,14 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "iThome Taiwan",
             "url": "https://www.ithome.com.tw/news/181793"
+          },
+          {
+            "name": "HK01",
+            "url": "https://www.hk01.com/latest"
+          },
+          {
+            "name": "The Australian (/business/technology)",
+            "url": "https://www.theaustralian.com.au/business/the-wall-street-journal/hackers-steal-code-from-googles-gemini-ai-models/news-story/c577f0260e7473f5f63319d81fdbfd74"
           }
         ]
       },
@@ -1375,6 +2330,222 @@ export const DIGEST_ARCHIVES = [
         "exploitStatus": "Public Disclosure & Exploit Analysis (GLIBC-SA-2026-0033)",
         "isZeroDay": false,
         "action": "Apply upstream glibc patch (commit 360590d3) or vendor security updates across Linux hosts."
+      },
+      {
+        "cve": "CVE-2026-161581",
+        "cnvd": null,
+        "product": "Mercury B360G (1.0.5 Build 20241220 Rel.16619)",
+        "flaw": "Incorrect authorization in uhttpdSetPassword of Dms Web Management Daemon allowing remote compromise",
+        "cvss": 10,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-863",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Critical Disclosure (Not in CISA KEV)",
+        "isZeroDay": false,
+        "action": "Restrict router management interfaces from untrusted networks and apply vendor firmware updates."
+      },
+      {
+        "cve": "CVE-2026-159722",
+        "cnvd": null,
+        "product": "WooCommerce Pickup Points & Shipping Labels Plugin (Csomagpontok)",
+        "flaw": "Deserialization of untrusted data enabling PHP object injection",
+        "cvss": 9.8,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-502",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Critical Disclosure (Not in CISA KEV)",
+        "isZeroDay": false,
+        "action": "Update or disable the hungarian-pickup-points-for-woocommerce plugin immediately."
+      },
+      {
+        "cve": "CVE-2026-162356",
+        "cnvd": null,
+        "product": "Ubiquiti UniFi OS (Cloud Keys & Network Video Recorders)",
+        "flaw": "Missing authorization allowing low-privileged network attackers to access data and alter accounts",
+        "cvss": 9.6,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-862",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Critical Disclosure (Not in CISA KEV)",
+        "isZeroDay": false,
+        "action": "Apply Ubiquiti UniFi OS security updates and segment management interfaces from untrusted networks."
+      },
+      {
+        "cve": "CVE-2026-162355",
+        "cnvd": null,
+        "product": "Ubiquiti UniFi OS (Cloud Keys & Network Video Recorders)",
+        "flaw": "External control of file name/path allowing low-privileged network attackers to tamper with user accounts",
+        "cvss": 9.6,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-73",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Critical Disclosure (Not in CISA KEV)",
+        "isZeroDay": false,
+        "action": "Apply Ubiquiti UniFi OS security updates and enforce strict network segmentation."
+      },
+      {
+        "cve": "CVE-2026-61522",
+        "cnvd": null,
+        "product": "Cohere cohere-terrarium (<= 1.0.1)",
+        "flaw": "Pyodide Python sandbox escape via unblocked ctypes module leading to host Node.js RCE",
+        "cvss": 9.3,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-693",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Critical Disclosure (Not in CISA KEV)",
+        "isZeroDay": false,
+        "action": "Upgrade cohere-terrarium past 1.0.1 and isolate code-execution sandboxes."
+      },
+      {
+        "cve": "CVE-2026-126502",
+        "cnvd": null,
+        "product": "TP-Link Omada Software Controller",
+        "flaw": "Unsafe reflective method invocation in internal cluster-coordination service enabling unauthenticated RCE",
+        "cvss": 9.3,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-470",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Critical Disclosure (Not in CISA KEV)",
+        "isZeroDay": false,
+        "action": "Apply TP-Link Omada Software Controller Dec 29 security updates and restrict cluster ports."
+      },
+      {
+        "cve": "CVE-2026-157840",
+        "cnvd": null,
+        "product": "Linux Kernel (2.6.12–7.3.11, \"ConfusedTCP\")",
+        "flaw": "Improper ICMP error lookup for dual-stack IPv6 sockets in tcp_v4_err() / udp_err() causing remote server crash",
+        "cvss": 8.1,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "HIGH",
+        "cwe": null,
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public Disclosure (Not in CISA KEV)",
+        "isZeroDay": false,
+        "action": "Update Linux kernel to >= 7.4 or distro backports fixing ipv4 ICMP handling for IPv6 sockets."
+      },
+      {
+        "cve": "CVE-2026-23303",
+        "cnvd": null,
+        "product": "F5 BIG-IP (16.1–21.1) & Traffix SDC (5.2.0) / Linux Kernel SMB Client",
+        "flaw": "cifs_set_cifscreds() logs plaintext credentials when debug logging is enabled",
+        "cvss": null,
+        "cvssVersion": "Advisory",
+        "severity": "MEDIUM",
+        "cwe": null,
+        "epss": 0.18,
+        "epssPercentile": 7.73,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Vendor Advisory (GovCERT.HK A26-12-61 / F5 K000161897)",
+        "isZeroDay": false,
+        "action": "Apply F5 K000161897 / Linux kernel fixes and disable CIFS debug logging."
+      },
+      {
+        "cve": "CVE-2026-72896",
+        "cnvd": null,
+        "product": "OpenSSL (3.0 / 3.5 / 4.0 / 4.1)",
+        "flaw": "Silent nonce truncation in provider CCM ciphers when parameters are set after key installation",
+        "cvss": null,
+        "cvssVersion": "Advisory",
+        "severity": "LOW",
+        "cwe": "CWE-323",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Vendor Advisory (GovCERT.HK A26-12-62)",
+        "isZeroDay": false,
+        "action": "Apply OpenSSL 3.0.25 / 3.5.11 / 4.0.5 / 4.1.2 updates and configure CCM parameters before key setup."
+      },
+      {
+        "cve": "CVE-2026-133887",
+        "cnvd": null,
+        "product": "OpenSSL (1.0.2 / 1.1.1 / 3.0 / 3.5 / 4.0 / 4.1)",
+        "flaw": "NULL pointer dereference when verifying RSA signatures with X9.31 padding on zero results",
+        "cvss": null,
+        "cvssVersion": "Advisory",
+        "severity": "LOW",
+        "cwe": "CWE-476",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Vendor Advisory (GovCERT.HK A26-12-62)",
+        "isZeroDay": false,
+        "action": "Upgrade to OpenSSL 3.0.25, 3.5.11, 4.0.5, 4.1.2, 1.0.2zu, or 1.1.1zl when released."
+      },
+      {
+        "cve": "CVE-2026-136763",
+        "cnvd": null,
+        "product": "OpenSSL (1.1.1 / 3.0 / 3.5)",
+        "flaw": "GOST key exchange flag persists across renegotiation, bypassing client CertificateVerify check",
+        "cvss": null,
+        "cvssVersion": "Advisory",
+        "severity": "LOW",
+        "cwe": "CWE-295",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Vendor Advisory (GovCERT.HK A26-12-62)",
+        "isZeroDay": false,
+        "action": "Upgrade OpenSSL to 3.0.25, 3.5.11, or 1.1.1zl and disable legacy GOST cipher suites."
+      },
+      {
+        "cve": "CVE-2026-107495",
+        "cnvd": null,
+        "product": "OpenSSL (1.0.2 / 1.1.1 / 3.0 / 3.5 / 4.0 / 4.1)",
+        "flaw": "Multi-call CCM AAD authentication only authenticates the final EVP_EncryptUpdate/DecryptUpdate chunk",
+        "cvss": null,
+        "cvssVersion": "Advisory",
+        "severity": "LOW",
+        "cwe": "CWE-354",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Vendor Advisory (GovCERT.HK A26-12-62)",
+        "isZeroDay": false,
+        "action": "Upgrade to OpenSSL 3.0.25, 3.5.11, 4.0.5, 4.1.2, 1.0.2zu, or 1.1.1zl."
       }
     ],
     "sourceStats": [
@@ -1391,42 +2562,42 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "Dark Web Intelligence (@DailyDarkWeb)",
         "group": "X.com (14)",
-        "raw": 12,
+        "raw": 18,
         "excl": 0,
-        "merged": 2,
-        "unique": 15,
-        "exclusive": 10,
+        "merged": 6,
+        "unique": 20,
+        "exclusive": 14,
         "status": "OK (X.com @DailyDarkWeb; RSS stale Apr 2026)"
       },
       {
         "name": "Cyber Security News (@The_Cyber_News)",
         "group": "X.com (14)",
-        "raw": 2,
+        "raw": 4,
         "excl": 0,
-        "merged": 2,
-        "unique": 1,
+        "merged": 3,
+        "unique": 3,
         "exclusive": 0,
-        "status": "OK (Browser /amp/ + @The_Cyber_News; RSS HTTP 520)"
+        "status": "OK (X.com @The_Cyber_News; RSS HTTP 520, web unrendered)"
       },
       {
         "name": "The Hacker News (@TheHackersNews)",
         "group": "X.com (14)",
-        "raw": 2,
+        "raw": 3,
         "excl": 0,
-        "merged": 1,
-        "unique": 2,
+        "merged": 2,
+        "unique": 3,
         "exclusive": 1,
-        "status": "OK (HTTP/RSS)"
+        "status": "OK (HTTP/RSS; web article CF 403)"
       },
       {
         "name": "BleepingComputer (@BleepinComputer)",
         "group": "X.com (14)",
-        "raw": 0,
-        "excl": 0,
+        "raw": 2,
+        "excl": 1,
         "merged": 0,
-        "unique": 0,
-        "exclusive": 0,
-        "status": "BLOCKED Web/RSS (CF 403 Ray ID a71f2dc19d3309b8); OK via @BleepinComputer (0 In Window)"
+        "unique": 1,
+        "exclusive": 1,
+        "status": "BLOCKED Web/RSS (CF 403); OK via @BleepinComputer (1 prior-cycle dup excl.)"
       },
       {
         "name": "Hackmanac (@H4ckmanac)",
@@ -1441,12 +2612,12 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "Cyber Threat Intelligence (@gbhackers_news)",
         "group": "X.com (14)",
-        "raw": 0,
-        "excl": 0,
-        "merged": 0,
-        "unique": 0,
-        "exclusive": 0,
-        "status": "OK (HTTP/RSS; 0 In Window)"
+        "raw": 5,
+        "excl": 1,
+        "merged": 1,
+        "unique": 4,
+        "exclusive": 3,
+        "status": "OK (HTTP/RSS; 1 prior-cycle PaperCut dup excl.)"
       },
       {
         "name": "Microsoft Threat Intelligence (@MsftSecIntel)",
@@ -1456,15 +2627,15 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (X.com; 0 In Window)"
+        "status": "OK (X.com @MsftSecIntel; 0 In Window)"
       },
       {
         "name": "HKEPC (@hkepcmedia)",
         "group": "X.com (14)",
-        "raw": 3,
+        "raw": 4,
         "excl": 0,
-        "merged": 1,
-        "unique": 3,
+        "merged": 2,
+        "unique": 4,
         "exclusive": 2,
         "status": "OK (HTTP/RSS)"
       },
@@ -1476,16 +2647,16 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (X.com; 0 In Window)"
+        "status": "OK (X.com @TheCyberSecHub; 0 In Window)"
       },
       {
         "name": "The Hacker Wire (@TheHackerWire)",
         "group": "X.com (14)",
-        "raw": 3,
+        "raw": 8,
         "excl": 0,
         "merged": 0,
-        "unique": 3,
-        "exclusive": 3,
+        "unique": 8,
+        "exclusive": 8,
         "status": "OK (HTTP/RSS)"
       },
       {
@@ -1516,27 +2687,27 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser; 0 In Window)"
+        "status": "OK (Browser thedarkwebnews.com; 0 In Window)"
       },
       {
         "name": "HK01",
         "group": "Hong Kong (18)",
-        "raw": 26,
+        "raw": 27,
         "excl": 26,
-        "merged": 0,
-        "unique": 0,
+        "merged": 1,
+        "unique": 1,
         "exclusive": 0,
-        "status": "PARTIAL (Browser; client hydration error; 26 Non-Cyber Excl.)"
+        "status": "OK (Browser /latest; /zone hydration failed)"
       },
       {
         "name": "HKEJ",
         "group": "Hong Kong (18)",
-        "raw": 60,
+        "raw": 62,
         "excl": 58,
-        "merged": 1,
-        "unique": 2,
-        "exclusive": 1,
-        "status": "PARTIAL / Paywalled Daily (Browser instantnews + ejtech.ai OK; 58 Excl.)"
+        "merged": 4,
+        "unique": 4,
+        "exclusive": 0,
+        "status": "OK (Browser /landing + instantnews; daily paywalled)"
       },
       {
         "name": "HKCERT",
@@ -1556,7 +2727,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 1,
         "unique": 2,
         "exclusive": 1,
-        "status": "OK (Browser; 52 Non-Cyber Excl.)"
+        "status": "OK (Browser; 0 additional post-1500)"
       },
       {
         "name": "The Standard HK",
@@ -1566,16 +2737,16 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+        "status": "PARTIAL (Browser Next.js shell unrendered; 0 In Window)"
       },
       {
         "name": "Hong Kong Free Press (HKFP)",
         "group": "Hong Kong (18)",
         "raw": 1,
         "excl": 0,
-        "merged": 0,
+        "merged": 1,
         "unique": 1,
-        "exclusive": 1,
+        "exclusive": 0,
         "status": "OK (HTTP/RSS)"
       },
       {
@@ -1586,7 +2757,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+        "status": "OK (Browser; 0 Cyber In Window)"
       },
       {
         "name": "Sing Tao Headline",
@@ -1596,37 +2767,37 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+        "status": "OK (Browser; 0 Cyber In Window)"
       },
       {
         "name": "Oriental Daily",
-        "group": "Hong Kong (18)",
-        "raw": 0,
-        "excl": 0,
-        "merged": 0,
-        "unique": 0,
-        "exclusive": 0,
-        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
-      },
-      {
-        "name": "RTHK News",
         "group": "Hong Kong (18)",
         "raw": 2,
         "excl": 1,
         "merged": 1,
         "unique": 1,
         "exclusive": 0,
-        "status": "OK (HTTP/RSS; 1 Non-Cyber Excl.)"
+        "status": "OK (Browser; 1 prior-cycle PolyU dup excl.)"
+      },
+      {
+        "name": "RTHK News",
+        "group": "Hong Kong (18)",
+        "raw": 5,
+        "excl": 3,
+        "merged": 2,
+        "unique": 2,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS; 2 non-cyber excl.)"
       },
       {
         "name": "GovCERT.HK",
         "group": "Hong Kong (18)",
-        "raw": 0,
+        "raw": 2,
         "excl": 0,
         "merged": 0,
-        "unique": 0,
-        "exclusive": 0,
-        "status": "OK (HTTP/RSS; 0 In Window)"
+        "unique": 2,
+        "exclusive": 2,
+        "status": "OK (HTTP/RSS; A26-12-61 & A26-12-62)"
       },
       {
         "name": "PCPD HK",
@@ -1636,7 +2807,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (HTTP/HTML + Browser; 1 Non-Cyber Excl.)"
+        "status": "OK (HTTP/HTML; 0 In Window)"
       },
       {
         "name": "CyberDefender HK",
@@ -1646,7 +2817,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+        "status": "PARTIAL (Browser unrendered body; 0 In Window)"
       },
       {
         "name": "HKMA",
@@ -1671,22 +2842,22 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "Ming Pao",
         "group": "Hong Kong (18)",
-        "raw": 4,
-        "excl": 3,
-        "merged": 1,
-        "unique": 1,
+        "raw": 6,
+        "excl": 4,
+        "merged": 2,
+        "unique": 2,
         "exclusive": 0,
-        "status": "OK (HTTP/RSS; 3 Non-Cyber Excl.)"
+        "status": "OK (HTTP/RSS; 1 non-cyber excl.)"
       },
       {
         "name": "Now News HK",
         "group": "Hong Kong (18)",
-        "raw": 0,
-        "excl": 0,
-        "merged": 0,
-        "unique": 0,
+        "raw": 6,
+        "excl": 3,
+        "merged": 3,
+        "unique": 3,
         "exclusive": 0,
-        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+        "status": "OK (Browser; 2 prior-cycle dups & 1 R&D excl.)"
       },
       {
         "name": "Unwire.hk / Unwire.pro",
@@ -1716,7 +2887,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+        "status": "OK (Browser; Holiday Shutdown Notice Dec 25–Jan 3)"
       },
       {
         "name": "CISC AU",
@@ -1726,7 +2897,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+        "status": "PARTIAL (Browser SharePoint shell unrendered; 0 In Window)"
       },
       {
         "name": "Scamwatch AU",
@@ -1736,7 +2907,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+        "status": "OK (Browser; ACCC Cyber Precaution Notice Dec 24–Jan 4)"
       },
       {
         "name": "AusCERT",
@@ -1766,7 +2937,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+        "status": "BLOCKED (Cloudflare HTTP 403)"
       },
       {
         "name": "Cyber Daily AU",
@@ -1811,12 +2982,12 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "The Australian (/business/technology)",
         "group": "Australia (17)",
-        "raw": 0,
+        "raw": 1,
         "excl": 0,
-        "merged": 0,
-        "unique": 0,
+        "merged": 1,
+        "unique": 1,
         "exclusive": 0,
-        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+        "status": "PAYWALLED (Headline/lead only; earlier undated items skipped)"
       },
       {
         "name": "The Daily Telegraph AU",
@@ -1826,7 +2997,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+        "status": "OK (Browser; 0 Cyber In Window)"
       },
       {
         "name": "AFR",
@@ -1836,17 +3007,17 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+        "status": "PARTIAL (Browser unrendered body; 0 In Window)"
       },
       {
         "name": "SMH",
         "group": "Australia (17)",
-        "raw": 0,
+        "raw": 1,
         "excl": 0,
-        "merged": 0,
-        "unique": 0,
+        "merged": 1,
+        "unique": 1,
         "exclusive": 0,
-        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+        "status": "PAYWALLED (Headline/lead only; Claude scanner story)"
       },
       {
         "name": "InnovationAus",
@@ -1856,7 +3027,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+        "status": "BLOCKED (Cloudflare HTTP 403)"
       },
       {
         "name": "iTWire",
@@ -1866,7 +3037,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+        "status": "OK (Browser; 0 In Window)"
       },
       {
         "name": "Symantec Threat Intelligence",
@@ -1876,17 +3047,17 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+        "status": "OK (Browser; 0 In Window)"
       },
       {
         "name": "iThome Taiwan",
         "group": "Global / Regional (8)",
-        "raw": 10,
-        "excl": 0,
+        "raw": 13,
+        "excl": 3,
         "merged": 3,
         "unique": 10,
         "exclusive": 7,
-        "status": "OK (HTTP/RSS)"
+        "status": "OK (HTTP/RSS; 3 already in 1500)"
       },
       {
         "name": "SANS ISC",
@@ -1901,22 +3072,22 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "Nikkei Asia",
         "group": "Global / Regional (8)",
-        "raw": 0,
-        "excl": 0,
+        "raw": 1,
+        "excl": 1,
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+        "status": "OK (Browser; 1 geopolitical analysis excl.)"
       },
       {
         "name": "Reuters",
         "group": "Global / Regional (8)",
-        "raw": 9,
-        "excl": 7,
-        "merged": 0,
-        "unique": 2,
-        "exclusive": 2,
-        "status": "OK (Browser /technology/cybersecurity; 7 Non-Cyber Excl.)"
+        "raw": 18,
+        "excl": 8,
+        "merged": 2,
+        "unique": 9,
+        "exclusive": 7,
+        "status": "PAYWALLED (Listing headlines/leads OK; 1 dup in 1500)"
       },
       {
         "name": "Conflictly",
@@ -1926,26 +3097,26 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+        "status": "PARTIAL (Browser SPA unrendered; 0 In Window)"
       },
       {
         "name": "RansomLook",
         "group": "Global / Regional (8)",
-        "raw": 12,
+        "raw": 25,
         "excl": 0,
-        "merged": 11,
-        "unique": 12,
+        "merged": 21,
+        "unique": 22,
         "exclusive": 1,
         "status": "OK (HTTP/RSS)"
       },
       {
         "name": "Ransomware.live (incl. map/HKG & map/AUS)",
         "group": "Global / Regional (8)",
-        "raw": 12,
+        "raw": 26,
         "excl": 0,
-        "merged": 8,
-        "unique": 12,
-        "exclusive": 4,
+        "merged": 21,
+        "unique": 23,
+        "exclusive": 2,
         "status": "OK (HTTP/RSS + HK/AU API; 0 HK/AU In Window)"
       }
     ]

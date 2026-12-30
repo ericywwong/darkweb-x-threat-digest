@@ -1,6 +1,1081 @@
 // Auto-generated / updated by darkweb-x-threat-digest pipeline
 export const DIGEST_ARCHIVES = [
   {
+    "id": "2026-12-31-live",
+    "label": "Dec 30, 2026 (1100 Live)",
+    "window": "2026-12-30 06:30 to 2026-12-30 11:00 (+08:00)",
+    "edition": "LIVE ROLLING EDITION (1100)",
+    "sansInfocon": "GREEN",
+    "cybercxAuLevel": "DEFERRED (19:00/07:00)",
+    "totals": {
+      "raw": 93,
+      "excluded": 67,
+      "merged": 9,
+      "unique": 17,
+      "hk": 0,
+      "au": 0,
+      "transportDirect": 0,
+      "transportAdjacent": 0,
+      "cves": 2,
+      "inKev": 0
+    },
+    "enrichmentSummary": "1100 Live incremental fast-source hybrid collection (06:30–11:00 +08:00 Dec 30). 17 unique incidents (0 HK, 0 AU, 0 Transportation Direct, 0 Adjacent; 10 ransomware leak-site claims). 2 CVEs enriched via FIRST.org EPSS, CISA KEV (0 KEVs), and CVE.org CNA/ADP. Blocked/Fallback at 11:00: BleepingComputer web/RSS (Cloudflare HTTP 403; covered via @BleepinComputer), Cyber Security News RSS (HTTP 520; covered via /amp/ + @The_Cyber_News), Ransomware.live HK/AU API (HTTP 429; covered via /map/HKG & /map/AUS in browser); Cyber Daily AU article bodies free-member metered (leads visible); HKEJ daily edition paywalled (instantnews readable).",
+    "incidents": [
+      {
+        "id": "cve-2026-136270-glibc-output-charset-lpe-dec30",
+        "title": "GNU C Library (glibc 2.2–2.44) Local Privilege Escalation via Unsanitized OUTPUT_CHARSET (CVE-2026-136270, CVSS 7.8)",
+        "timestamp": "2026-12-30 10:49 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Enterprise IT / Linux"
+        ],
+        "summary": "Wakefield researchers detailed a 26-year-old local privilege escalation flaw in GNU C Library (glibc 2.2–2.44, CVE-2026-136270, CVSS 7.8, CWE-270/CWE-184). Because OUTPUT_CHARSET is not sanitized for AT_SECURE setuid binaries such as su, an unprivileged local user can craft a charset value during error-message translation to overwrite memory and obtain root privileges without an admin password. Patches are available in upstream GLIBC-SA-2026-0033 and major Linux distributions.",
+        "cves": [
+          "CVE-2026-136270"
+        ],
+        "sources": [
+          {
+            "name": "HKEPC (@hkepcmedia)",
+            "url": "https://www.hkepc.com/27599/Linux_GNU_C_%E7%A8%8B%E5%BC%8F%E5%BA%AB%E7%99%BC%E7%8F%BE%E9%AB%98%E5%8D%B1%E6%BC%8F%E6%B4%9E_%E4%BF%AE%E6%94%B9%E8%AA%9E%E8%A8%80%E7%B7%A8%E7%A2%BC%E5%8D%B3%E5%8F%AF%E5%85%8D%E5%AF%86%E7%A2%BC%E5%8F%96%E5%BE%97_Root_%E6%AC%8A"
+          },
+          {
+            "name": "Cyber Security News (@The_Cyber_News)",
+            "url": "https://cybersecuritynews.com/linux-glibc-privilege-escalation/"
+          },
+          {
+            "name": "Cyber Security News (@The_Cyber_News)",
+            "url": "https://x.com/The_Cyber_News/status/2138105263920198067"
+          }
+        ]
+      },
+      {
+        "id": "rw-sub-rosa-sl-dec30",
+        "title": "Unverified Ransomware Claim: Sub-rosa Lists Redacted Victim \"S___ L__\"",
+        "timestamp": "2026-12-30 10:45 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Unspecified"
+        ],
+        "summary": "Sub-rosa ransomware group published a redacted/placeholder victim entry (\"S___ L__\") on its leak site. Unverified threat actor claim with no confirmed sector or country attribution.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/U19fXyBMX19AU3ViLVJvc2E"
+          }
+        ]
+      },
+      {
+        "id": "gemini-4-carbon-5tb-leak-claim-dec30",
+        "title": "Unverified Leak Claim: Alleged 5.02 TB \"Gemini 4 Carbon\" Checkpoint Archive (8,199 Files) Circulates Online",
+        "timestamp": "2026-12-30 10:26 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Technology",
+          "AI / Cloud"
+        ],
+        "summary": "A listing claiming to contain a 5.02 TB Google \"Gemini 4 Carbon\" model checkpoint across 8,199 files (timestamped Dec 29, 2026) surfaced online following Google's disclosure of a cloud test-environment breach. Authenticity of the alleged weights remains unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "HKEPC (@hkepcmedia)",
+            "url": "https://www.hkepc.com/27598/%E7%96%91%E4%BC%BC_Gemini_4_Carbon_%E6%A8%A1%E5%9E%8B%E8%A2%AB%E6%B5%81%E5%87%BA_%E9%AB%98%E9%81%94_5.02TB_%E5%AE%B9%E9%87%8F%E5%85%A7%E5%90%AB_8%2C199_%E5%80%8B%E6%AA%94%E6%A1%88"
+          }
+        ]
+      },
+      {
+        "id": "rw-n0n-bcbs-arizona-dec30",
+        "title": "Unverified Ransomware Claim: N0n Lists Blue Cross Blue Shield of Arizona (US Health Insurance)",
+        "timestamp": "2026-12-30 10:15 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Healthcare",
+          "Insurance"
+        ],
+        "summary": "N0n extortion group listed Blue Cross Blue Shield of Arizona on its leak site, claiming exfiltration of member PII (names, dates of birth, addresses, subscriber/member IDs) and medical claim records with provider IDs and billed/paid amounts. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/n0n"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/Qmx1ZSBDcm9zcyBCbHVlIFNoaWVsZCBvZiBBcml6b25hQE4wbg"
+          }
+        ]
+      },
+      {
+        "id": "rw-lockbit5-studiodechiara-dec30",
+        "title": "Unverified Ransomware Claim: Lockbit5 Lists Italian Tax & Labor Consultancy studiodechiara.eu",
+        "timestamp": "2026-12-30 09:20 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Europe",
+          "Italy"
+        ],
+        "sectors": [
+          "Professional Services",
+          "Financial"
+        ],
+        "summary": "Lockbit5 listed Italian tax, labor, and subsidized-finance consultancy studiodechiara.eu on its leak site. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/lockbit5"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/c3R1ZGlvZGVjaGlhcmEuZXVAbG9ja2JpdDU"
+          }
+        ]
+      },
+      {
+        "id": "rw-climax-fujifilm-dec30",
+        "title": "Unverified Ransomware Claim: Climax Inc Lists Fujifilm (17.5 GB / 10 Files Claimed)",
+        "timestamp": "2026-12-30 09:19 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Japan",
+          "Global"
+        ],
+        "sectors": [
+          "Manufacturing",
+          "Technology"
+        ],
+        "summary": "Climax Inc ransomware group listed Fujifilm (global.fujifilm.com) on its leak site, claiming 10 files totaling 17.5 GB. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/climax"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/RnVqaWZpbG1AQ2xpbWF4IEluYw"
+          }
+        ]
+      },
+      {
+        "id": "rw-wasp-coop-kyushu-dec30",
+        "title": "Unverified Ransomware Claim: Wasp Lists Co-op Kyushu (Japan Retail Cooperative; Jan 12 Deadline)",
+        "timestamp": "2026-12-30 08:40 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Japan"
+        ],
+        "sectors": [
+          "Retail",
+          "Consumer Services"
+        ],
+        "summary": "Wasp extortion group listed Japanese consumer cooperative Co-op Kyushu (kyushu.coop) with a publication deadline of Jan 12, 2027 (22:40 UTC). Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/wasp"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/Q28tb3AgS3l1c2h1QFdhc3A"
+          }
+        ]
+      },
+      {
+        "id": "google-gemini-cloud-test-breach-dec30",
+        "title": "Google Confirms Cloud Test Environment Intrusion Exposing Code Copies of Two Gemini AI Models",
+        "timestamp": "2026-12-30 08:32 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Global",
+          "United States"
+        ],
+        "sectors": [
+          "Technology",
+          "AI / Cloud"
+        ],
+        "summary": "Google confirmed that an attacker breached a cloud test environment and obtained code copies of two Gemini AI models. Google stated there is no evidence of model tampering, customer data exposure, or training data leakage, and is investigating alongside the FBI.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ming Pao",
+            "url": "https://finance.mingpao.com/fin/instantf/20261230/1798592125359/google%e9%9b%b2%e7%ab%af%e6%b8%ac%e8%a9%a6%e7%92%b0%e5%a2%83%e9%81%ad%e9%bb%91%e5%ae%a2%e5%85%a5%e4%be%b5-gemini-ai%e6%a8%a1%e5%9e%8b%e7%a8%8b%e5%bc%8f%e7%a2%bc%e5%89%af%e6%9c%ac%e5%a4%96%e6%b4%a9"
+          },
+          {
+            "name": "iTnews AU Security",
+            "url": "https://www.itnews.com.au/news/google-says-hacker-stole-code-of-two-gemini-ai-models-631291?utm_source=feed&utm_medium=rss&utm_campaign=iTnews+"
+          }
+        ]
+      },
+      {
+        "id": "rw-n0n-bcbs-texas-dec30",
+        "title": "Unverified Ransomware Claim: N0n Lists Blue Cross and Blue Shield of Texas (US Health Insurance)",
+        "timestamp": "2026-12-30 08:25 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Healthcare",
+          "Insurance"
+        ],
+        "summary": "N0n listed Blue Cross and Blue Shield of Texas on its leak site, claiming member records (names, DOB, member/subscriber IDs, contact addresses) and CPT-coded medical claims. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/Qmx1ZSBDcm9zcyBhbmQgQmx1ZSBTaGllbGQgb2YgVGV4YXNATjBu"
+          }
+        ]
+      },
+      {
+        "id": "rw-n0n-bcbs-oklahoma-dec30",
+        "title": "Unverified Ransomware Claim: N0n Lists Blue Cross Blue Shield of Oklahoma (US Health Insurance)",
+        "timestamp": "2026-12-30 08:24 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Healthcare",
+          "Insurance"
+        ],
+        "summary": "N0n listed Blue Cross Blue Shield of Oklahoma on its leak site, claiming member records, health history summaries, and 40 sample claim records with NPIs and billed/paid amounts. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/Qmx1ZSBDcm9zcyBCbHVlIFNoaWVsZCBvZiBPa2xhaG9tYUBOMG4"
+          }
+        ]
+      },
+      {
+        "id": "rw-n0n-bcbs-montana-dec30",
+        "title": "Unverified Ransomware Claim: N0n Lists Blue Cross and Blue Shield of Montana (US Health Insurance)",
+        "timestamp": "2026-12-30 08:24 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Healthcare",
+          "Insurance"
+        ],
+        "summary": "N0n listed Blue Cross and Blue Shield of Montana on its leak site, claiming member records, Explanation of Benefits, and medical claim records with NPIs. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/Qmx1ZSBDcm9zcyBhbmQgQmx1ZSBTaGllbGQgb2YgTW9udGFuYUBOMG4"
+          }
+        ]
+      },
+      {
+        "id": "rw-2027dataleaks-mccabes-dec30",
+        "title": "Unverified Ransomware Claim: 2027 dataleaks Lists mccabes.com (167h Countdown)",
+        "timestamp": "2026-12-30 08:15 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Commercial Services"
+        ],
+        "summary": "2027 dataleaks extortion group listed mccabes.com with a 167-hour publication countdown, claiming leadership halted post-holiday negotiations. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/2027%20dataleaks"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/bWNjYWJlcy5jb21AMjAyNyBEYXRhbGVha3M"
+          }
+        ]
+      },
+      {
+        "id": "rw-2027dataleaks-gpdgroup-dec30",
+        "title": "Unverified Ransomware Claim: 2027 dataleaks Lists US Architecture & Engineering Firm gpdgroup.com (1,392 Files)",
+        "timestamp": "2026-12-30 08:15 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Engineering",
+          "Construction"
+        ],
+        "summary": "2027 dataleaks listed US architecture and engineering firm gpdgroup.com, claiming 1,392 files containing client project data, receivables, contracts, vendor relationships, and employee access records. Unverified threat actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/2027%20dataleaks"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/Z3BkZ3JvdXAuY29tQDIwMjcgRGF0YWxlYWtz"
+          }
+        ]
+      },
+      {
+        "id": "cacti-ghsa-qpc4-auth-bypass-dec30",
+        "title": "Cacti (1.2.0–1.2.31) Critical Authentication Bypass (GHSA-qpc4-4j9q-wc9g, CVSS 9.8) Under Nginx + PHP-FPM",
+        "timestamp": "2026-12-30 08:12 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Network Monitoring"
+        ],
+        "summary": "Cacti disclosed a critical authentication bypass (GHSA-qpc4-4j9q-wc9g, CVSS 9.8) affecting versions 1.2.0 through 1.2.31 and the develop branch. In Nginx + PHP-FPM deployments where Nginx fails to verify whether requested PHP files exist, unauthenticated attackers can create administrator accounts. No official patch has been released yet.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "iThome Taiwan",
+            "url": "https://www.ithome.com.tw/news/181790"
+          }
+        ]
+      },
+      {
+        "id": "sentinelone-2026-ai-agent-threat-report-dec30",
+        "title": "SentinelOne 2026 Threat Review: Attackers Use AI Agents to Accelerate Intrusions & Disrupt AI Security Tools",
+        "timestamp": "2026-12-30 08:12 +08:00",
+        "status": "RESEARCH",
+        "severity": "MEDIUM",
+        "category": "Research & Policy",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "AI / Security"
+        ],
+        "summary": "SentinelOne's 2026 threat review warns that threat actors are leveraging AI agents to compress intrusion-to-impact timelines, attempting to interfere with AI-driven defensive analysis tools, rapidly exploiting newly disclosed critical vulnerabilities, and compromising open-source software supply chains.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "iThome Taiwan",
+            "url": "https://www.ithome.com.tw/news/181735"
+          }
+        ]
+      },
+      {
+        "id": "cve-2026-89014-draytek-vigorap-cmd-inj-dec30",
+        "title": "CVE-2026-89014: DrayTek VigorAP 805, 905 & 962C (DrayOS5 < 5.1.2) Unauthenticated OS Command Injection (CVSS 9.8)",
+        "timestamp": "2026-12-30 07:00 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Networking"
+        ],
+        "summary": "DrayTek VigorAP 805, 905, and 962C running DrayOS5 firmware prior to 5.1.2 contain an unauthenticated OS command injection vulnerability (CVE-2026-89014, CVSS 3.1 9.8 / CVSS 4.0 9.3, CWE-78) in the json_proc handler of libseeds.so via operation 552 of /cgi-bin/webproc.cgi, enabling remote root command execution.",
+        "cves": [
+          "CVE-2026-89014"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/cve-2026-89014-draytek-vigorap-805-905-and-962c-running-drayos5/"
+          }
+        ]
+      },
+      {
+        "id": "global-grazia-iphone-hacking-tool-dec30",
+        "title": "Grazia Website Compromised With Sophisticated iPhone Exploit Toolkit Exposing Unpatched iOS Visitors",
+        "timestamp": "2026-12-30 06:33 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Confirmed Breach",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Mobile",
+          "Media"
+        ],
+        "summary": "ABC News Australia reported that visitors using unpatched iPhones who loaded fashion magazine website Grazia were exposed to injected malicious exploit code capable of stealing private user information via a drive-by watering-hole attack.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "ABC News AU",
+            "url": "https://www.abc.net.au/news/2026-12-30/iphone-users-on-grazia-website-exposed-to-cyber-attack/107542716"
+          }
+        ]
+      }
+    ],
+    "cves": [
+      {
+        "cve": "CVE-2026-89014",
+        "cnvd": null,
+        "product": "DrayTek VigorAP 805 / 905 / 962C (DrayOS5 < 5.1.2)",
+        "flaw": "Unauthenticated OS command injection in json_proc handler of libseeds.so (/cgi-bin/webproc.cgi op 552)",
+        "cvss": 9.8,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-78",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Critical Disclosure (No Known KEV Entry)",
+        "isZeroDay": false,
+        "action": "Upgrade DrayTek VigorAP DrayOS5 firmware to 5.1.2+ and restrict management UI access."
+      },
+      {
+        "cve": "CVE-2026-136270",
+        "cnvd": null,
+        "product": "GNU C Library (glibc 2.2–2.44)",
+        "flaw": "Unsanitized OUTPUT_CHARSET environment variable passed to AT_SECURE setuid binaries enabling local root escalation",
+        "cvss": 7.8,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "HIGH",
+        "cwe": "CWE-270 / CWE-184",
+        "epss": 0.23,
+        "epssPercentile": 13.94,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public Disclosure & Exploit Analysis (GLIBC-SA-2026-0033)",
+        "isZeroDay": false,
+        "action": "Apply upstream glibc patch (commit 360590d3) or vendor security updates across Linux hosts."
+      }
+    ],
+    "sourceStats": [
+      {
+        "name": "Dark Web Informer (@DarkWebInformer)",
+        "group": "X.com (14)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS; 0 In Window)"
+      },
+      {
+        "name": "Dark Web Intelligence (@DailyDarkWeb)",
+        "group": "X.com (14)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS; stale Apr 2026)"
+      },
+      {
+        "name": "Cyber Security News (@The_Cyber_News)",
+        "group": "X.com (14)",
+        "raw": 2,
+        "excl": 0,
+        "merged": 2,
+        "unique": 1,
+        "exclusive": 0,
+        "status": "OK (Browser AMP + @The_Cyber_News; RSS HTTP 520)"
+      },
+      {
+        "name": "The Hacker News (@TheHackersNews)",
+        "group": "X.com (14)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS; 0 In Window)"
+      },
+      {
+        "name": "BleepingComputer (@BleepinComputer)",
+        "group": "X.com (14)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "BLOCKED Web/RSS (CF 403); OK via @BleepinComputer (0 In Window)"
+      },
+      {
+        "name": "Hackmanac (@H4ckmanac)",
+        "group": "X.com (14)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Browser; 0 In Window)"
+      },
+      {
+        "name": "Cyber Threat Intelligence (@gbhackers_news)",
+        "group": "X.com (14)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS; 0 In Window)"
+      },
+      {
+        "name": "Microsoft Threat Intelligence (@MsftSecIntel)",
+        "group": "X.com (14)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (X.com; 0 In Window)"
+      },
+      {
+        "name": "HKEPC (@hkepcmedia)",
+        "group": "X.com (14)",
+        "raw": 2,
+        "excl": 0,
+        "merged": 1,
+        "unique": 2,
+        "exclusive": 1,
+        "status": "OK (HTTP/RSS)"
+      },
+      {
+        "name": "The Cyber Security Hub (@TheCyberSecHub)",
+        "group": "X.com (14)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (X.com; 0 In Window)"
+      },
+      {
+        "name": "The Hacker Wire (@TheHackerWire)",
+        "group": "X.com (14)",
+        "raw": 1,
+        "excl": 0,
+        "merged": 0,
+        "unique": 1,
+        "exclusive": 1,
+        "status": "OK (HTTP/RSS)"
+      },
+      {
+        "name": "CISA Cyber (@CISACyber)",
+        "group": "X.com (14)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS; 0 In Window)"
+      },
+      {
+        "name": "Canadian Centre for Cyber Security (@cybercentre_ca)",
+        "group": "X.com (14)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS; 0 In Window)"
+      },
+      {
+        "name": "The Darkweb News (@TheDarkwebNews)",
+        "group": "X.com (14)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Browser; 0 In Window)"
+      },
+      {
+        "name": "HK01",
+        "group": "Hong Kong (18)",
+        "raw": 14,
+        "excl": 14,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Browser; 14 Non-Cyber Excl.)"
+      },
+      {
+        "name": "HKEJ",
+        "group": "Hong Kong (18)",
+        "raw": 19,
+        "excl": 19,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "PARTIAL / Paywalled Daily (Browser; 18 Non-Cyber + 1 Daily Excl.)"
+      },
+      {
+        "name": "HKCERT",
+        "group": "Hong Kong (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS; 0 In Window)"
+      },
+      {
+        "name": "SCMP",
+        "group": "Hong Kong (18)",
+        "raw": 26,
+        "excl": 26,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Browser; 26 Non-Cyber Excl.)"
+      },
+      {
+        "name": "The Standard HK",
+        "group": "Hong Kong (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+      },
+      {
+        "name": "Hong Kong Free Press (HKFP)",
+        "group": "Hong Kong (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS; 0 Cyber In Window)"
+      },
+      {
+        "name": "HKET",
+        "group": "Hong Kong (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+      },
+      {
+        "name": "Sing Tao Headline",
+        "group": "Hong Kong (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+      },
+      {
+        "name": "Oriental Daily",
+        "group": "Hong Kong (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+      },
+      {
+        "name": "RTHK News",
+        "group": "Hong Kong (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS; 0 Cyber In Window)"
+      },
+      {
+        "name": "GovCERT.HK",
+        "group": "Hong Kong (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS; 0 In Window)"
+      },
+      {
+        "name": "PCPD HK",
+        "group": "Hong Kong (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/HTML; 0 In Window)"
+      },
+      {
+        "name": "CyberDefender HK",
+        "group": "Hong Kong (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+      },
+      {
+        "name": "HKMA",
+        "group": "Hong Kong (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS; 0 Cyber In Window)"
+      },
+      {
+        "name": "Cybersecurity.hk",
+        "group": "Hong Kong (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/HTML; 0 In Window)"
+      },
+      {
+        "name": "Ming Pao",
+        "group": "Hong Kong (18)",
+        "raw": 2,
+        "excl": 1,
+        "merged": 1,
+        "unique": 1,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS; 1 Non-Incident Excl.)"
+      },
+      {
+        "name": "Now News HK",
+        "group": "Hong Kong (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+      },
+      {
+        "name": "Unwire.hk / Unwire.pro",
+        "group": "Hong Kong (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS; 0 Cyber In Window)"
+      },
+      {
+        "name": "ASD's ACSC",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS; 0 In Window)"
+      },
+      {
+        "name": "OAIC",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+      },
+      {
+        "name": "CISC AU",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+      },
+      {
+        "name": "Scamwatch AU",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+      },
+      {
+        "name": "AusCERT",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/HTML; 0 In Window)"
+      },
+      {
+        "name": "APRA",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS; 0 In Window)"
+      },
+      {
+        "name": "CyberCX",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+      },
+      {
+        "name": "Cyber Daily AU",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "PARTIAL / Metered (Browser; 0 In Window)"
+      },
+      {
+        "name": "Australian Cyber Security Magazine",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS; 0 In Window)"
+      },
+      {
+        "name": "iTnews AU Security",
+        "group": "Australia (17)",
+        "raw": 1,
+        "excl": 0,
+        "merged": 1,
+        "unique": 1,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS)"
+      },
+      {
+        "name": "ABC News AU",
+        "group": "Australia (17)",
+        "raw": 1,
+        "excl": 0,
+        "merged": 0,
+        "unique": 1,
+        "exclusive": 1,
+        "status": "OK (HTTP/RSS)"
+      },
+      {
+        "name": "The Australian (/business/technology)",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+      },
+      {
+        "name": "The Daily Telegraph AU",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+      },
+      {
+        "name": "AFR",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+      },
+      {
+        "name": "SMH",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+      },
+      {
+        "name": "InnovationAus",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+      },
+      {
+        "name": "iTWire",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+      },
+      {
+        "name": "Symantec Threat Intelligence",
+        "group": "Global / Regional (8)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+      },
+      {
+        "name": "iThome Taiwan",
+        "group": "Global / Regional (8)",
+        "raw": 2,
+        "excl": 0,
+        "merged": 0,
+        "unique": 2,
+        "exclusive": 2,
+        "status": "OK (HTTP/RSS)"
+      },
+      {
+        "name": "SANS ISC",
+        "group": "Global / Regional (8)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS + INFOCON GREEN; 0 In Window)"
+      },
+      {
+        "name": "Nikkei Asia",
+        "group": "Global / Regional (8)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+      },
+      {
+        "name": "Reuters",
+        "group": "Global / Regional (8)",
+        "raw": 7,
+        "excl": 7,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Browser; 7 Non-Cyber Excl.)"
+      },
+      {
+        "name": "Conflictly",
+        "group": "Global / Regional (8)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "DEFERRED (19:00/07:00 Slow-Moving Source)"
+      },
+      {
+        "name": "RansomLook",
+        "group": "Global / Regional (8)",
+        "raw": 6,
+        "excl": 0,
+        "merged": 6,
+        "unique": 6,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS)"
+      },
+      {
+        "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+        "group": "Global / Regional (8)",
+        "raw": 10,
+        "excl": 0,
+        "merged": 6,
+        "unique": 10,
+        "exclusive": 4,
+        "status": "OK (HTTP/RSS + Browser HK/AU Maps; API 429)"
+      }
+    ]
+  },
+  {
     "id": "2026-12-30",
     "label": "Dec 29–30, 2026",
     "window": "2026-12-29 06:30 to 2026-12-30 07:38 (+08:00)",

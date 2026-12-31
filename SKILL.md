@@ -249,7 +249,7 @@ After deduplication, vulnerability enrichment, and filtering (and before composi
 
 ### 9. Update Dashboard Data & Save to GitHub (Auto-Deploy GitHub Pages)
 
-After each **4-hourly rolling run** (updating/prepending the `<upcoming_YYYY-MM-DD>-live` entry) and after sending the **daily 07:00 AM HTML digest email** (replacing `<today>-live` with the final enriched `<today>` edition):
+After each **4-hourly rolling run** (updating/prepending the `<upcoming_YYYY-MM-DD>-live` entry) and after sending the **daily 07:00 AM HTML digest email** (replacing `<today>-live` with the final enriched `<today>` edition and setting its `label` to `<Month Day1–Day2, Year> (Final)` — or `<Month1 Day1, Year1 – Month2 Day2, Year2> (Final)` across month/year boundaries):
 1. Update `<local-repo-path>\web\src\data\digests.js` by prepending the newly merged daily digest archive (keeping previous daily editions in the archive list) and sync `SKILL.md` into `<local-repo-path>\SKILL.md` if modified.
 2. Verify the web app still builds cleanly (`npm.cmd run build --prefix "<local-repo-path>\web"`).
 3. Stage and commit the updated files in `<local-repo-path>` on branch `main`, and push to `https://github.com/ericywwong/darkweb-x-threat-digest.git` (`git push origin main`), which automatically triggers `.github/workflows/deploy-pages.yml` to update `https://cyberdigestdaily.com/`.

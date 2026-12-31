@@ -92,6 +92,12 @@ function getCardAccent(item) {
   return '';
 }
 
+function formatArchiveLabel(archive) {
+  const raw = String(archive?.label || '');
+  if (String(archive?.id || '').endsWith('-live')) return raw;
+  return `${raw.replace(/\s*\(Final(?:\s+\d{4})?\)\s*$/i, '').trim()} (Final)`;
+}
+
 export default function App() {
   const [archives, setArchives] = useState(DIGEST_ARCHIVES);
   const [selectedArchiveId, setSelectedArchiveId] = useState(DIGEST_ARCHIVES[0].id);
@@ -215,7 +221,7 @@ export default function App() {
             >
               {archives.map((a) => (
                 <option key={a.id} value={a.id}>
-                  {a.label}
+                  {formatArchiveLabel(a)}
                 </option>
               ))}
             </select>

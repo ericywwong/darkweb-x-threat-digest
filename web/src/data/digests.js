@@ -2,24 +2,24 @@
 export const DIGEST_ARCHIVES = [
   {
     "id": "2027-01-02-live",
-    "label": "Jan 1–2, 2027 (Live 11:00)",
-    "window": "2027-01-01 06:30 to 2027-01-01 11:15 (+08:00)",
-    "edition": "LIVE 1100 EDITION",
+    "label": "Jan 1–2, 2027 (Live 15:00)",
+    "window": "2027-01-01 06:30 to 2027-01-01 15:10 (+08:00)",
+    "edition": "LIVE 1500 EDITION",
     "sansInfocon": "GREEN",
-    "cybercxAuLevel": "NOT RUN (11:00 Fast Run)",
+    "cybercxAuLevel": "NOT RUN (15:00 Fast Run)",
     "totals": {
-      "raw": 222,
-      "excluded": 137,
-      "merged": 52,
-      "unique": 33,
+      "raw": 297,
+      "excluded": 189,
+      "merged": 55,
+      "unique": 53,
       "hk": 1,
-      "au": 1,
-      "transportDirect": 6,
-      "transportAdjacent": 2,
-      "cves": 4,
-      "inKev": 0
+      "au": 3,
+      "transportDirect": 7,
+      "transportAdjacent": 4,
+      "cves": 9,
+      "inKev": 1
     },
-    "enrichmentSummary": "11:00 4-hourly hybrid run (crawl_feeds.mjs + 2 built-in browser collectors). 33 unique incidents (1 HK [MTR], 1 AU [Cabrini Health], 6 Transportation Direct [MTR, CEVA Logistics, Dachser, EasyShip, ShopWeDo, Cambodia MPWT], 2 Adjacent [Volvo Car Retail Solutions, AAA Northeast]). 4 CVEs enriched via NVD 2.0, FIRST.org EPSS & CISA KEV (0 in KEV). Blocked/fallback: BleepingComputer site (CF 403 -> @BleepinComputer OK), Ransom-DB /live-updates DOM empty (-> @Ransom_DB OK).",
+    "enrichmentSummary": "15:00 4-hourly hybrid run merged with 11:00 cache (crawl_feeds.mjs + 2 built-in browser collectors). 53 unique incidents (1 HK [MTR], 3 AU [Cabrini Health, Chemist Warehouse, Peter Alexander/Smiggle/mycar], 7 Transportation Direct [MTR, CEVA, Dachser, EasyShip, ShopWeDo, Cambodia MPWT, UNIS LLC], 4 Adjacent [Volvo TACDIS, AAA Northeast, mycar, Aman Iraq driver DB]). 9 CVEs enriched via NVD 2.0, FIRST.org EPSS & CISA KEV (1 in KEV: HaloPSA Halo2Shell CVE-2026-160777 due Jan 3). Blocked/timeout at 15:00: BleepingComputer (CF 403 -> @BleepinComputer), CybersecurityNews (520/empty -> @The_Cyber_News), Ransom-DB SPA (-> @Ransom_DB), ThreatMon SPA (-> @MonThreat), CISA SPA (-> @CISACyber), HKEPC empty (-> @hkepcmedia), SecurityWeek, HKCERT, SCMP, iThome, RansomLook.",
     "incidents": [
       {
         "id": "hk-rthk-mtr-cybersecurity-ai-jan01",
@@ -42,6 +42,60 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "RTHK News",
             "url": "https://news.rthk.hk/rthk/ch/video-gallery.htm?vid=1883639"
+          }
+        ]
+      },
+      {
+        "id": "au-itnews-chemist-warehouse-breach-jan01",
+        "title": "Australia: Chemist Warehouse Discloses Breach of Declined Payments Dataset (~4,300 Customers)",
+        "timestamp": "2027-01-01 13:58 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "Australia",
+          "New Zealand"
+        ],
+        "sectors": [
+          "Retail & Pharmacy"
+        ],
+        "summary": "Australian pharmacy giant Chemist Warehouse confirmed an intrusion into a \"declined online payment attempts\" dataset affecting ~4,300 Australian and New Zealand customers, exposing personal details plus card last-four digits and expiry dates. The unauthorized access was contained Dec 29 and its website remains offline for security enhancements.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "iTnews AU Security",
+            "url": "https://www.itnews.com.au/news/chemist-warehouse-finds-breach-of-declined-payments-dataset-631300"
+          },
+          {
+            "name": "ABC News AU",
+            "url": "https://www.abc.net.au/news/2027-01-01/smiggle-peter-alexander-hacks-customer-data-taken/107549748"
+          }
+        ]
+      },
+      {
+        "id": "au-abc-peter-alexander-smiggle-mycar-jan01",
+        "title": "Australia / Transportation (Adjacent): Peter Alexander, Smiggle & mycar Tyre & Auto Disclose Customer Data Breaches",
+        "timestamp": "2027-01-01 12:01 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "Australia"
+        ],
+        "sectors": [
+          "Retail",
+          "Automotive Services"
+        ],
+        "summary": "Australian automotive servicing chain mycar Tyre & Auto disclosed unauthorized access (detected Dec 23) exposing customer names, contact details, and partial card numbers for online bookings, while Premier Investments brands Peter Alexander and Smiggle confirmed third-party theft of customer names, emails, and mobile numbers (no passwords or payment details).",
+        "cves": [],
+        "sources": [
+          {
+            "name": "ABC News AU",
+            "url": "https://www.abc.net.au/news/2027-01-01/smiggle-peter-alexander-hacks-customer-data-taken/107549748"
+          },
+          {
+            "name": "iTnews AU Security",
+            "url": "https://www.itnews.com.au/news/chemist-warehouse-finds-breach-of-declined-payments-dataset-631300"
           }
         ]
       },
@@ -77,6 +131,30 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Ransom-DB (@Ransom_DB)",
             "url": "https://x.com/Ransom_DB/status/2138798264468045845"
+          }
+        ]
+      },
+      {
+        "id": "tr-rw-majinahanashi-unis-logistics-jan01",
+        "title": "Transportation: Unverified Ransomware Claim — Majinahanashi Lists US 3PL Firm UNIS LLC",
+        "timestamp": "2027-01-01 13:59 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Transportation",
+          "Logistics & Supply Chain"
+        ],
+        "summary": "Majinahanashi ransomware added California-headquartered third-party logistics, fulfillment, and transportation provider UNIS LLC (unisco.com; 1,200+ customers) as a pending \"part 1\" listing scheduled for Jan 1 without specifying volume or data types. UNIS has not confirmed the claim (previously listed by Royal in Feb 2023).",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138877750265909618"
           }
         ]
       },
@@ -219,6 +297,31 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
+        "id": "tr-adj-ddw-aman-iraq-reshare-jan01",
+        "title": "Transportation (Adjacent): Unverified Dark Web Re-Share — Aman Iraq Database (10,700 Driver Records)",
+        "timestamp": "2027-01-01 11:29 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Iraq",
+          "Middle East"
+        ],
+        "sectors": [
+          "Government",
+          "Insurance",
+          "Driver Records & Licensing"
+        ],
+        "summary": "Forum account \"iraqosintw4\" circulated a free 58 MB archive allegedly from semi-governmental accreditation and insurance platform Aman Iraq containing ~16,900 member records, 10,700 driver records, 5,400 insurance accounts, and 133 staff accounts; likely a re-share of an October 2026 dump. Unverified claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138839887843369184"
+          }
+        ]
+      },
+      {
         "id": "tr-adj-rw-wasp-volvo-tacdis-jan01",
         "title": "Transportation (Adjacent): Unverified Ransomware Claim — Wasp Lists Volvo Car Retail Solutions (TACDIS)",
         "timestamp": "2027-01-01 10:38 +08:00",
@@ -281,6 +384,396 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
+        "id": "thn-cisa-kev-halopsa-halo2shell-cve-2026-160777-jan01",
+        "title": "Active Exploitation / CISA KEV: HaloPSA \"Halo2Shell\" Authentication Bypass Actively Exploited (CVE-2026-160777)",
+        "timestamp": "2027-01-01 13:47 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "isZeroDay": true,
+        "regions": [
+          "Global",
+          "United States"
+        ],
+        "sectors": [
+          "IT Services & MSP",
+          "Enterprise Software"
+        ],
+        "summary": "CISA added HaloPSA authentication bypass CVE-2026-160777 (\"Halo2Shell\", CVSS 4.0 9.3 / 3.1 9.8, EPSS 1.45%) to the KEV catalog on Dec 31 with an aggressive Jan 3, 2027 deadline amid active exploitation. Anonymous callers can abuse Slack import flags (_isimport/_importtype) on /api/Tickets to execute arbitrary SQL via sqllookup and create rogue Administrator API apps.",
+        "cves": [
+          "CVE-2026-160777"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker News (@TheHackersNews)",
+            "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html"
+          }
+        ]
+      },
+      {
+        "id": "thw-guaardvark-rce-cve-2026-163464-jan01",
+        "title": "Critical Guaardvark Missing Authentication in Swarm Launch Enables Unauthenticated RCE (CVE-2026-163464)",
+        "timestamp": "2027-01-01 13:45 +08:00",
+        "status": "ADVISORY",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Software & AI Agents"
+        ],
+        "summary": "Guaardvark prior to 3.6.0 omits POST /api/swarm/launch from auth_guard.py protected routes (CVE-2026-163464, CVSS 4.0 9.3 / 3.1 9.8), letting unauthenticated attackers submit plans executed by swarm coding agents with permission prompts disabled for full host RCE.",
+        "cves": [
+          "CVE-2026-163464"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/cve-2026-163464-guaardvark-missing-authentication-flaw-enables/"
+          }
+        ]
+      },
+      {
+        "id": "thw-dolibarr-ldap-bypass-cve-2026-163740-jan01",
+        "title": "Critical Dolibarr ERP CRM LDAP Empty-Password Authentication Bypass (CVE-2026-163740)",
+        "timestamp": "2027-01-01 11:30 +08:00",
+        "status": "ADVISORY",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Enterprise Software",
+          "ERP & CRM"
+        ],
+        "summary": "Dolibarr ERP CRM 8.0.0–24.0.4 contains an LDAP authentication bypass in check_user_password_ldap() (CVE-2026-163740, CVSS 4.0 9.3 / 3.1 9.8) allowing unauthenticated attackers knowing a login name (including admin) to hijack sessions via WebDAV, SOAP, or OpenID with an empty password.",
+        "cves": [
+          "CVE-2026-163740"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/cve-2026-163740-dolibarr-ldap-authentication-bypass-enables-unauthenticated/"
+          }
+        ]
+      },
+      {
+        "id": "thw-wgdashboard-reset-bypass-cve-2026-163768-jan01",
+        "title": "Critical WGDashboard Password Reset Brute-Force Exposes WireGuard Private Keys (CVE-2026-163768)",
+        "timestamp": "2027-01-01 11:17 +08:00",
+        "status": "ADVISORY",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Networking & VPN Infrastructure"
+        ],
+        "summary": "WGDashboard 4.3.0 before 4.3.5 fails to rate-limit 6-digit reset tokens on /client/api/resetPassword (CVE-2026-163768, CVSS 4.0 9.3 / 3.1 9.1), enabling unauthenticated brute-force account takeover, TOTP reset, and WireGuard private key theft.",
+        "cves": [
+          "CVE-2026-163768"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/vulnerability/CVE-2026-163768/"
+          }
+        ]
+      },
+      {
+        "id": "thw-opengrc-vendor-auth-cve-2026-163741-jan01",
+        "title": "Critical OpenGRC Vendor Portal Missing Authentication Enables Account Takeover (CVE-2026-163741)",
+        "timestamp": "2027-01-01 11:17 +08:00",
+        "status": "ADVISORY",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Governance, Risk & Compliance"
+        ],
+        "summary": "OpenGRC before 1.1.0 lacks authentication on setPassword() in the vendor portal survey access page (CVE-2026-163741, CVSS 4.0 9.3 / 3.1 9.1), allowing attackers who enumerate a survey ID to overwrite vendor passwords and read/modify vendor questionnaires and documents.",
+        "cves": [
+          "CVE-2026-163741"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/vulnerability/CVE-2026-163741/"
+          }
+        ]
+      },
+      {
+        "id": "ddw-tcn-zapier-looker-breach-jan01",
+        "title": "Zapier Confirms Data Breach via Staff Looker Account Exposing Plaintext Zap API Keys & Customer Records",
+        "timestamp": "2027-01-01 13:36 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "United States",
+          "Global"
+        ],
+        "sectors": [
+          "Technology",
+          "SaaS & Automation"
+        ],
+        "summary": "Zapier disclosed on Dec 31 that an intruder used a compromised employee account to query its internal Looker analytics tool between March 30 and July 27, 2026, exposing customer names, emails, hashed passwords, support ticket text, and any API keys/bearer tokens/credentials pasted directly into Webhooks, Code by Zapier, or URL steps. Standard App Connections were not confirmed affected; Zapier enforced SSO/MFA and shipped a credential cleanup tool.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138871848704090371"
+          },
+          {
+            "name": "Cyber Security News (@The_Cyber_News)",
+            "url": "https://x.com/The_Cyber_News/status/2138841748340441187"
+          }
+        ]
+      },
+      {
+        "id": "breach-trihealth-confirmed-jan01",
+        "title": "TriHealth Confirms Unauthorized Access & File Exfiltration Following Wasp Ransomware Listing",
+        "timestamp": "2027-01-01 14:28 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Breaches & Incidents",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Healthcare"
+        ],
+        "summary": "Cincinnati-based integrated health system TriHealth (6 hospitals, 130+ sites) confirmed on Dec 31 that files and documents were viewed, copied, and removed following unauthorized access discovered Dec 28. TriHealth stated patient care was unaffected and the intrusion is contained while investigating patient/staff data exposure; Wasp ransomware's earlier leak-site claim remains unattributed by TriHealth.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138885101043830966"
+          }
+        ]
+      },
+      {
+        "id": "hkej-miit-ai-enterprise-attacks-jan01",
+        "title": "China MIIT NVDB Warns Hackers Leveraging AI Tools to Attack Enterprise Finance & Bank-Enterprise Direct-Link Systems",
+        "timestamp": "2027-01-01 11:10 +08:00",
+        "status": "ADVISORY",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "China",
+          "Asia-Pacific"
+        ],
+        "sectors": [
+          "Enterprise IT",
+          "Financial Services"
+        ],
+        "summary": "Reported by HKEJ, China's MIIT Cybersecurity Threat & Vulnerability Information Sharing Platform (NVDB) warned that threat actors are weaponizing AI tools to rapidly discover and exploit high-risk vulnerabilities and weak/unauthenticated APIs in office, financial, and bank-enterprise direct-link systems to forge payment instructions and steal funds.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "HKEJ",
+            "url": "https://www.hkej.com/instantnews/china/article/4605522/%E5%B7%A5%E4%BF%A1%E9%83%A8%E8%AD%A6%E7%A4%BA%E9%BB%91%E5%AE%A2%E5%80%9F%E5%8A%A9AI%E5%B7%A5%E5%85%B7%E6%94%BB%E6%93%8A%E4%BC%81%E6%A5%AD%E7%B3%BB%E7%B5%B1"
+          }
+        ]
+      },
+      {
+        "id": "ddw-openssh-10-7-security-fixes-jan01",
+        "title": "OpenSSH 10.7 Ships Record Batch of Security Fixes Including Proxy Multiplexing UAF & Krb5 Ticket Weakness",
+        "timestamp": "2027-01-01 12:05 +08:00",
+        "status": "ADVISORY",
+        "severity": "MEDIUM",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Infrastructure Software"
+        ],
+        "summary": "OpenSSH 10.7 shipped a record volume of bug and security fixes (driven by community and AI-assisted code audits), patching a remotely exploitable client-side use-after-free in ssh \"-O proxy\" multiplexing mode, a Kerberos 5 ticket substitution issue in sshd requiring an on-path attacker, and VerifyHostKeyDNS LDNS host impersonation risks (downgrading LDNS support to experimental).",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138849145485975901"
+          }
+        ]
+      },
+      {
+        "id": "ddw-fsb-detains-moscow-infosec-ceo-jan01",
+        "title": "Russia's FSB Detains Moscow Cybersecurity CEO on High Treason Charges Over Alleged SBU Client Access",
+        "timestamp": "2027-01-01 14:20 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "Russia",
+          "Ukraine"
+        ],
+        "sectors": [
+          "Cybersecurity",
+          "Government"
+        ],
+        "summary": "Russia's FSB announced the pre-trial detention under Article 275 (high treason) of an unnamed Moscow information security firm's general director, alleging he provided Ukraine's SBU access to client systems including video surveillance feeds in 2025–2026. Claims come from Russian state authorities and highlight MSP/integrator insider-access risks.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138883056807080200"
+          }
+        ]
+      },
+      {
+        "id": "ddw-freedom-mortgage-lead-list-jan01",
+        "title": "Unverified Dark Web Leak: Freedom Mortgage 53,771-Address Lead List Offered (2018–2019 Marketing Sample)",
+        "timestamp": "2027-01-01 14:41 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "LOW",
+        "category": "Dark Web Claim",
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Financial Services",
+          "Mortgage"
+        ],
+        "summary": "A forum user advertised an alleged Freedom Mortgage CSV covering 53,771 borrower addresses, names, emails, phones, home values, and loan amounts; sample timestamps span Dec 2018–Oct 2019, indicating a repackaged historical marketing export rather than a fresh breach. Unverified claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138888363478225230"
+          }
+        ]
+      },
+      {
+        "id": "ddw-a1-srbija-telecom-sale-jan01",
+        "title": "Unverified Dark Web Leak: Seller Offers 92 GB Customer DB & 300+ GB Logs Claimed From Telecom A1 Srbija",
+        "timestamp": "2027-01-01 11:05 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Serbia",
+          "Europe"
+        ],
+        "sectors": [
+          "Telecommunications"
+        ],
+        "summary": "A dark web forum seller offered an unverified 92 GB customer database (names, JMBG national IDs, ID card fields, addresses, phones, bank direct-debit details) and 300+ GB of network logs allegedly from Serbian telco A1 Srbija dated April 29, 2026; A1 Srbija has not confirmed any breach.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138833955126178110"
+          }
+        ]
+      },
+      {
+        "id": "rw-inc-ransom-dfd-russell-medical-jan01",
+        "title": "Unverified Ransomware Claim: INC Ransom Lists US Nonprofit DFD Russell Medical",
+        "timestamp": "2027-01-01 15:05 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Healthcare"
+        ],
+        "summary": "INC Ransom published Maine-based Federally Qualified Health Center DFD Russell Medical (dfdrussell.org) on its leak site. Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138894400021319804"
+          }
+        ]
+      },
+      {
+        "id": "rw-osiris-carrington-colleges-jan01",
+        "title": "Unverified Ransomware Claim: Osiris Lists US Higher-Ed Provider Carrington Colleges Group",
+        "timestamp": "2027-01-01 12:39 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Education"
+        ],
+        "summary": "Osiris ransomware listed US higher-education institution Carrington Colleges Group on its leak site with a Jan 8, 2027 UTC countdown. Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/Q2FycmluZ3RvbiBDb2xsZWdlcyBHcm91cEBvc2lyaXM"
+          }
+        ]
+      },
+      {
+        "id": "rw-osiris-yingli-green-energy-spain-jan01",
+        "title": "Unverified Ransomware Claim: Osiris Lists Yingli Green Energy Spain, S.L.U",
+        "timestamp": "2027-01-01 11:10 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Spain",
+          "Europe"
+        ],
+        "sectors": [
+          "Energy & Solar"
+        ],
+        "summary": "Osiris ransomware listed solar energy firm Yingli Green Energy Spain, S.L.U on its leak site with a Jan 8, 2027 UTC countdown. Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/WWluZ2xpIEdyZWVuIEVuZXJneSBTcGFpbiwgUy5MLlVAb3Npcmlz"
+          }
+        ]
+      },
+      {
+        "id": "rdb-monthly-ransomware-digest-jan01",
+        "title": "Monthly Ransomware Digest: 1,839 Victims Tracked Led by The Gentlemen (201), n0n (183) & 2027 Dataleaks (149)",
+        "timestamp": "2027-01-01 14:01 +08:00",
+        "status": "RESEARCH",
+        "severity": "LOW",
+        "category": "Research & Policy",
+        "isRansomware": true,
+        "regions": [
+          "Global",
+          "United States",
+          "United Kingdom",
+          "Germany"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Manufacturing",
+          "Healthcare",
+          "Education"
+        ],
+        "summary": "Ransom-DB's monthly ransomware recap tracked 1,839 claimed victims led by The Gentlemen (201), n0n (183), 2027 Dataleaks (149), Medusa Locker (113), and Qilin (107), with the US, UK, and Germany most targeted across Manufacturing, Healthcare, Education, and Legal Services.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138878211727430077"
+          }
+        ]
+      },
+      {
         "id": "ddw-ios27-d0wnp0ur-exploit-kit-jan01",
         "title": "Active Exploitation: Attackers Weaponize iOS 27 \"d0wnp0ur\" Safari Exploit Kit Within 14 Hours of GitHub PoC (CVE-2026-132519, CVE-2026-113897)",
         "timestamp": "2027-01-01 07:45 +08:00",
@@ -303,6 +796,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Dark Web Intelligence (@DailyDarkWeb)",
             "url": "https://x.com/DailyDarkWeb/status/2138783731246596128"
+          },
+          {
+            "name": "Cyber Security News (@The_Cyber_News)",
+            "url": "https://x.com/The_Cyber_News/status/2138862804425757095"
           }
         ]
       },
@@ -379,7 +876,7 @@ export const DIGEST_ARCHIVES = [
       {
         "id": "hkepc-unwire-anthropic-umber-finch-jan01",
         "title": "Anthropic Faces Class Action Lawsuit Over Claude Desktop \"Umber Finch\" Inspection Module & Apologizes for Privacy Incidents",
-        "timestamp": "2027-01-01 10:58 +08:00",
+        "timestamp": "2027-01-01 11:14 +08:00",
         "status": "CONFIRMED",
         "severity": "MEDIUM",
         "category": "Breaches & Incidents",
@@ -391,7 +888,7 @@ export const DIGEST_ARCHIVES = [
           "Artificial Intelligence",
           "Software"
         ],
-        "summary": "Two users filed a proposed federal class action in Northern District of California on Dec 30 alleging Anthropic secretly shipped an \"Umber Finch\" device-scanning module in Claude Desktop updates (Dec 15–27); Anthropic engineering head Rahul Patil apologized for two privacy incidents, removed the code in v20.3155.2+, and pledged a user-data audit.",
+        "summary": "Two users filed a proposed federal class action in Northern District of California on Dec 30 alleging Anthropic secretly shipped an \"Umber Finch\" device-scanning module in Claude Desktop updates (Dec 15–27); Anthropic CTO Rahul Patil apologized on Jan 1 for two privacy incidents, removed the code in v20.3155.2+, and announced an audit of data collection practices and vendor ties.",
         "cves": [],
         "sources": [
           {
@@ -401,6 +898,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Unwire.hk / Unwire.pro",
             "url": "https://unwire.hk/2027/01/01/anthropic-claude-privacy-incidents-apology-data-audit/tech-secure/"
+          },
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/business/anthropic-audit-data-practices-vendor-ties-after-privacy-incidents-2027-01-01/"
           }
         ]
       },
@@ -684,8 +1185,8 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
-        "id": "rw-wasp-deloitte-fronius-trihealth-pbc-jan01",
-        "title": "Unverified Ransomware Wave: Wasp Lists Deloitte (UK), Palm Beach County (US Govt), Fronius & TriHealth",
+        "id": "rw-wasp-deloitte-fronius-pbc-jan01",
+        "title": "Unverified Ransomware Wave: Wasp Lists Deloitte (UK), Palm Beach County (US Govt) & Fronius",
         "timestamp": "2027-01-01 07:17 +08:00",
         "status": "UNVERIFIED",
         "severity": "HIGH",
@@ -702,7 +1203,7 @@ export const DIGEST_ARCHIVES = [
           "Energy",
           "Healthcare"
         ],
-        "summary": "Wasp listed Big Four firm Deloitte (UK), Palm Beach County government (Florida), Austrian solar/welding manufacturer Fronius, and Cincinnati health system TriHealth in bare-format leak posts. Unverified claims.",
+        "summary": "Wasp listed Big Four firm Deloitte (UK), Palm Beach County government (Florida), and Austrian solar/welding manufacturer Fronius in bare-format leak posts (TriHealth, also listed in this batch, subsequently confirmed unauthorized access separately). Unverified claims.",
         "cves": [],
         "sources": [
           {
@@ -899,6 +1400,96 @@ export const DIGEST_ARCHIVES = [
     ],
     "cves": [
       {
+        "cve": "CVE-2026-160777",
+        "cnvd": null,
+        "product": "Halo Service Solutions HaloPSA (< 2.250.115 / beta < 2.264.9)",
+        "flaw": "Authentication bypass (\"Halo2Shell\") in /api/Tickets via Slack import flags (_isimport/_importtype) enabling arbitrary SQL via sqllookup and Admin API creation",
+        "cvss": 9.3,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-288",
+        "epss": 1.45,
+        "epssPercentile": 74.95,
+        "inKev": true,
+        "kevDue": "2027-01-03",
+        "ransomware": "Unknown",
+        "exploitStatus": "Active Exploitation (CISA KEV Added 2026-12-31, Due 2027-01-03)",
+        "isZeroDay": true,
+        "action": "Patch HaloPSA to >= 2.250.115 (or beta >= 2.264.9) immediately per CISA BOD 26-04 and run forensic triage for rogue Administrator API apps."
+      },
+      {
+        "cve": "CVE-2026-163464",
+        "cnvd": null,
+        "product": "Guaardvark (< 3.6.0)",
+        "flaw": "Missing authentication in POST /api/swarm/launch (omitted in auth_guard.py) allowing unauthenticated RCE via coding agents",
+        "cvss": 9.3,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-306",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public Advisory & Fix Released (GHSA-r8wc-h9f9-7fj8 / NVD)",
+        "isZeroDay": false,
+        "action": "Upgrade Guaardvark to >= 3.6.0 and restrict network exposure of /api/swarm/launch."
+      },
+      {
+        "cve": "CVE-2026-163740",
+        "cnvd": null,
+        "product": "Dolibarr ERP CRM (8.0.0–24.0.4)",
+        "flaw": "LDAP authentication bypass in check_user_password_ldap() accepting empty passwords over WebDAV, SOAP, or OpenID logins",
+        "cvss": 9.3,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-287",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public Patch & Advisory (NVD / Dolibarr PR #44939)",
+        "isZeroDay": false,
+        "action": "Apply commit 5d83bee60d / upgrade Dolibarr past 24.0.4 and disable anonymous LDAP binds on directory servers."
+      },
+      {
+        "cve": "CVE-2026-163768",
+        "cnvd": null,
+        "product": "WGDashboard (4.3.0 < 4.3.5)",
+        "flaw": "Missing rate limiting on 6-digit password reset tokens in /client/api/resetPassword enabling account takeover and WireGuard private key theft",
+        "cvss": 9.3,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-307",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public Advisory & Fix Released (GHSA-6r42-rh28-558x / NVD)",
+        "isZeroDay": false,
+        "action": "Upgrade WGDashboard to >= 4.3.5 and rotate client WireGuard private keys and TOTP secrets if exposed."
+      },
+      {
+        "cve": "CVE-2026-163741",
+        "cnvd": null,
+        "product": "OpenGRC (< 1.1.0)",
+        "flaw": "Missing authentication in vendor portal survey access setPassword() allowing unauthenticated vendor account takeover by survey ID",
+        "cvss": 9.3,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-306",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public Advisory & Fix Released (OpenGRC v1.1.0 / NVD)",
+        "isZeroDay": false,
+        "action": "Upgrade OpenGRC to >= 1.1.0 and audit vendor portal survey accounts for unauthorized password resets."
+      },
+      {
         "cve": "CVE-2026-113897",
         "cnvd": null,
         "product": "Apple Safari / WebKit (iOS < 27.2, iPadOS < 27.2, macOS < 27.2)",
@@ -985,32 +1576,32 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "Dark Web Intelligence (@DailyDarkWeb)",
         "group": "X.com Accounts (17)",
-        "raw": 6,
+        "raw": 13,
         "excl": 0,
-        "merged": 2,
-        "unique": 6,
-        "exclusive": 4,
-        "status": "OK (X.com fallback; RSS stale Apr 2026; 6 posts incl. iOS 27 d0wnp0ur, Cabrini, Volvo)"
+        "merged": 3,
+        "unique": 13,
+        "exclusive": 9,
+        "status": "OK (X.com fallback; RSS stale Apr 2026; +7 posts incl. UNIS LLC, Zapier, OpenSSH 10.7, Aman Iraq)"
       },
       {
         "name": "Cyber Security News (@The_Cyber_News)",
         "group": "X.com Accounts (17)",
-        "raw": 0,
+        "raw": 2,
         "excl": 0,
-        "merged": 0,
-        "unique": 0,
+        "merged": 2,
+        "unique": 2,
         "exclusive": 0,
-        "status": "OK (Browser /feed/ fallback from HTTP 520 + X.com; 0 In Window)"
+        "status": "PARTIAL (RSS HTTP 520 & site DOM empty; X.com @The_Cyber_News OK: 2 merged [Zapier, iOS 27 d0wnp0ur])"
       },
       {
         "name": "The Hacker News (@TheHackersNews)",
         "group": "X.com Accounts (17)",
-        "raw": 1,
+        "raw": 2,
         "excl": 0,
         "merged": 0,
-        "unique": 1,
-        "exclusive": 1,
-        "status": "OK (HTTP/RSS; ThreatsDay roundup)"
+        "unique": 2,
+        "exclusive": 2,
+        "status": "OK (HTTP/RSS; ThreatsDay + HaloPSA CISA KEV CVE-2026-160777)"
       },
       {
         "name": "BleepingComputer (@BleepinComputer)",
@@ -1030,7 +1621,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser + X.com; 0 In Window)"
+        "status": "OK (Browser; 0 In Window, latest Dec 29)"
       },
       {
         "name": "Cyber Threat Intelligence (@gbhackers_news)",
@@ -1060,7 +1651,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 1,
         "unique": 1,
         "exclusive": 0,
-        "status": "OK (Browser Atom /feed + X.com @hkepcmedia; Anthropic Umber Finch merged with Unwire)"
+        "status": "PARTIAL (RSS failed & site DOM empty; X.com @hkepcmedia OK, 0 new after 10:58)"
       },
       {
         "name": "The Cyber Security Hub (@TheCyberSecHub)",
@@ -1070,17 +1661,17 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (X.com; 1 holiday greeting excluded)"
+        "status": "OK (X.com; 1 holiday greeting excluded at 11:00, 0 new)"
       },
       {
         "name": "The Hacker Wire (@TheHackerWire)",
         "group": "X.com Accounts (17)",
-        "raw": 2,
+        "raw": 6,
         "excl": 0,
         "merged": 0,
-        "unique": 2,
-        "exclusive": 2,
-        "status": "OK (HTTP/RSS; Linksys RE6700 & Stormkit CVEs)"
+        "unique": 6,
+        "exclusive": 6,
+        "status": "OK (Browser; +4 CVEs: Guaardvark, Dolibarr, WGDashboard, OpenGRC)"
       },
       {
         "name": "CISA Cyber (@CISACyber)",
@@ -1090,7 +1681,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (HTTP/RSS; 0 In Window)"
+        "status": "PARTIAL (RSS failed & site SPA empty; X.com @CISACyber OK, 0 new; HaloPSA KEV covered via THN)"
       },
       {
         "name": "Canadian Centre for Cyber Security (@cybercentre_ca)",
@@ -1100,7 +1691,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (HTTP/RSS; 0 In Window)"
+        "status": "OK (Browser /en + X.com @cybercentre_ca; 0 In Window, latest Dec 31)"
       },
       {
         "name": "The Darkweb News (@TheDarkwebNews)",
@@ -1120,7 +1711,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (HTTP/RSS; 0 In Window)"
+        "status": "PARTIAL (RSS failed & site SPA empty; X.com @MonThreat OK, 0 In Window)"
       },
       {
         "name": "SecurityWeek (@SecurityWeek)",
@@ -1130,37 +1721,37 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser /feed/; 0 In Window, latest Dec 31)"
+        "status": "BLOCKED (Cookie banner / article headlines timed out at 15:00)"
       },
       {
         "name": "Ransom-DB (@Ransom_DB)",
         "group": "X.com Accounts (17)",
-        "raw": 59,
+        "raw": 62,
         "excl": 0,
         "merged": 47,
-        "unique": 19,
-        "exclusive": 12,
-        "status": "PARTIAL (Web /live-updates DOM empty; X.com @Ransom_DB OK: 59 posts incl. CEVA, Dachser, EasyShip, Cabrini, Cambodia MPWT)"
+        "unique": 22,
+        "exclusive": 15,
+        "status": "PARTIAL (Web /live-updates DOM empty; X.com @Ransom_DB OK: +3 posts [DFD Russell, TriHealth confirmed, Monthly Digest])"
       },
       {
         "name": "HK01",
-        "group": "Hong Kong (18)",
-        "raw": 7,
-        "excl": 7,
-        "merged": 0,
-        "unique": 0,
-        "exclusive": 0,
-        "status": "OK (Browser /latest; 7 non-cyber excluded)"
-      },
-      {
-        "name": "HKEJ",
         "group": "Hong Kong (18)",
         "raw": 14,
         "excl": 14,
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser /instantnews; 14 non-cyber/out-of-window excluded)"
+        "status": "PARTIAL (Browser /latest; +7 non-cyber excluded; scroll timeout)"
+      },
+      {
+        "name": "HKEJ",
+        "group": "Hong Kong (18)",
+        "raw": 26,
+        "excl": 25,
+        "merged": 0,
+        "unique": 1,
+        "exclusive": 1,
+        "status": "OK (Browser /instantnews; MIIT AI enterprise warning + non-cyber excluded)"
       },
       {
         "name": "HKCERT",
@@ -1170,7 +1761,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (HTTP/RSS; 0 In Window)"
+        "status": "BLOCKED (RSS failed; site /security-bulletin SPA list empty at 15:00)"
       },
       {
         "name": "SCMP",
@@ -1180,7 +1771,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 1,
         "exclusive": 1,
-        "status": "OK (Browser /live & sections; Maybank Singapore analysis)"
+        "status": "PARTIAL (11:00 Maybank SG OK; 15:00 browser page.goto OP_TIMEOUT 30s)"
       },
       {
         "name": "The Standard HK",
@@ -1190,17 +1781,17 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (11:00 Fast Run)"
+        "status": "NOT RUN (15:00 Fast Run)"
       },
       {
         "name": "Hong Kong Free Press (HKFP)",
         "group": "Hong Kong (18)",
-        "raw": 6,
-        "excl": 6,
+        "raw": 7,
+        "excl": 7,
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser /feed/; 6 non-cyber/out-of-window excluded)"
+        "status": "OK (Browser /feed/; +1 non-cyber excluded)"
       },
       {
         "name": "HKET",
@@ -1210,7 +1801,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (11:00 Fast Run)"
+        "status": "NOT RUN (15:00 Fast Run)"
       },
       {
         "name": "Sing Tao Headline",
@@ -1220,7 +1811,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (11:00 Fast Run)"
+        "status": "NOT RUN (15:00 Fast Run)"
       },
       {
         "name": "Oriental Daily",
@@ -1230,17 +1821,17 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (11:00 Fast Run)"
+        "status": "NOT RUN (15:00 Fast Run)"
       },
       {
         "name": "RTHK News",
         "group": "Hong Kong (18)",
-        "raw": 5,
-        "excl": 4,
+        "raw": 8,
+        "excl": 7,
         "merged": 0,
         "unique": 1,
         "exclusive": 1,
-        "status": "OK (Browser /latest-news; MTR Chairman cybersecurity & AI)"
+        "status": "OK (Browser /latest-news; 11:00 MTR Chairman + 3 non-cyber excluded at 15:00)"
       },
       {
         "name": "GovCERT.HK",
@@ -1250,7 +1841,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser /en/; 0 In Window)"
+        "status": "OK (Browser /en/; 0 In Window, latest Dec 30)"
       },
       {
         "name": "PCPD HK",
@@ -1260,7 +1851,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser; 0 In Window)"
+        "status": "OK (Browser media_statements; 0 In Window, latest Dec 30)"
       },
       {
         "name": "CyberDefender HK",
@@ -1270,7 +1861,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (11:00 Fast Run)"
+        "status": "NOT RUN (15:00 Fast Run)"
       },
       {
         "name": "HKMA",
@@ -1280,7 +1871,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser press-releases & scam-alert; 0 In Window)"
+        "status": "OK (Browser press-releases; 0 In Window, latest Dec 31)"
       },
       {
         "name": "Cybersecurity.hk",
@@ -1290,17 +1881,17 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser whatsnew.php; 0 In Window)"
+        "status": "OK (Browser whatsnew.php; 0 In Window, latest Dec 24)"
       },
       {
         "name": "Ming Pao",
         "group": "Hong Kong (18)",
-        "raw": 10,
-        "excl": 10,
+        "raw": 20,
+        "excl": 20,
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser Instant News; 10 non-cyber/out-of-window excluded)"
+        "status": "PARTIAL (Browser Instant News; +10 non-cyber excluded)"
       },
       {
         "name": "Now News HK",
@@ -1310,17 +1901,17 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (11:00 Fast Run)"
+        "status": "NOT RUN (15:00 Fast Run)"
       },
       {
         "name": "Unwire.hk / Unwire.pro",
         "group": "Hong Kong (18)",
-        "raw": 3,
-        "excl": 1,
+        "raw": 8,
+        "excl": 6,
         "merged": 1,
         "unique": 2,
         "exclusive": 1,
-        "status": "OK (Browser; EZTV malware + Anthropic privacy apology merged)"
+        "status": "OK (Browser; 11:00 EZTV + Anthropic; +5 non-cyber/post-cutoff excluded)"
       },
       {
         "name": "ASD's ACSC",
@@ -1330,7 +1921,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser alerts-and-advisories; 0 In Window)"
+        "status": "OK (Browser /alerts-and-advisories; 0 In Window)"
       },
       {
         "name": "OAIC",
@@ -1340,7 +1931,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (11:00 Fast Run)"
+        "status": "NOT RUN (15:00 Fast Run)"
       },
       {
         "name": "CISC AU",
@@ -1350,7 +1941,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (11:00 Fast Run)"
+        "status": "NOT RUN (15:00 Fast Run)"
       },
       {
         "name": "Scamwatch AU",
@@ -1360,7 +1951,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (11:00 Fast Run)"
+        "status": "NOT RUN (15:00 Fast Run)"
       },
       {
         "name": "AusCERT",
@@ -1370,7 +1961,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser portal.auscert.org.au; 0 In Window)"
+        "status": "OK (Browser portal.auscert.org.au; 0 In Window, latest Dec 24)"
       },
       {
         "name": "APRA",
@@ -1390,7 +1981,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (11:00 Fast Run)"
+        "status": "NOT RUN (15:00 Fast Run)"
       },
       {
         "name": "Cyber Daily AU",
@@ -1410,27 +2001,27 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser /feed/; 0 In Window, latest Dec 22)"
+        "status": "OK (Browser /feed/; 0 In Window, latest Dec 23)"
       },
       {
         "name": "iTnews AU Security",
         "group": "Australia (17)",
-        "raw": 15,
+        "raw": 16,
         "excl": 15,
-        "merged": 0,
-        "unique": 0,
+        "merged": 1,
+        "unique": 2,
         "exclusive": 0,
-        "status": "OK (Browser; 0 In Window, latest Dec 31)"
+        "status": "OK (Browser; Chemist Warehouse breach + cross-ref mycar/Smiggle/Peter Alexander)"
       },
       {
         "name": "ABC News AU",
         "group": "Australia (17)",
-        "raw": 25,
-        "excl": 25,
-        "merged": 0,
-        "unique": 0,
+        "raw": 41,
+        "excl": 40,
+        "merged": 1,
+        "unique": 2,
         "exclusive": 0,
-        "status": "OK (Browser /news/justin; 25 non-cyber/out-of-window excluded)"
+        "status": "OK (Browser /news/justin; Peter Alexander/Smiggle/mycar + Chemist Warehouse; 15 non-cyber excluded)"
       },
       {
         "name": "The Australian (/business/technology)",
@@ -1440,7 +2031,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (11:00 Fast Run)"
+        "status": "NOT RUN (15:00 Fast Run)"
       },
       {
         "name": "The Daily Telegraph AU",
@@ -1450,7 +2041,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (11:00 Fast Run)"
+        "status": "NOT RUN (15:00 Fast Run)"
       },
       {
         "name": "AFR",
@@ -1460,7 +2051,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (11:00 Fast Run)"
+        "status": "NOT RUN (15:00 Fast Run)"
       },
       {
         "name": "SMH",
@@ -1470,7 +2061,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (11:00 Fast Run)"
+        "status": "NOT RUN (15:00 Fast Run)"
       },
       {
         "name": "InnovationAus",
@@ -1480,7 +2071,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (11:00 Fast Run)"
+        "status": "NOT RUN (15:00 Fast Run)"
       },
       {
         "name": "iTWire",
@@ -1490,7 +2081,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (11:00 Fast Run)"
+        "status": "NOT RUN (15:00 Fast Run)"
       },
       {
         "name": "Symantec Threat Intelligence",
@@ -1500,7 +2091,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (11:00 Fast Run)"
+        "status": "NOT RUN (15:00 Fast Run)"
       },
       {
         "name": "iThome Taiwan",
@@ -1510,7 +2101,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser /rss; 0 In Window, latest Dec 31)"
+        "status": "BLOCKED (Browser /security timeout & /rss empty at 15:00)"
       },
       {
         "name": "SANS ISC",
@@ -1530,17 +2121,17 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (11:00 Fast Run)"
+        "status": "NOT RUN (15:00 Fast Run)"
       },
       {
         "name": "Reuters",
         "group": "Global / Regional (8)",
-        "raw": 15,
+        "raw": 16,
         "excl": 14,
-        "merged": 0,
-        "unique": 1,
+        "merged": 1,
+        "unique": 2,
         "exclusive": 1,
-        "status": "OK (Browser /technology/cybersecurity/; Datadog partner network updated ~07:00 +08:00)"
+        "status": "OK (Browser /technology/cybersecurity; Datadog + Anthropic audit merged)"
       },
       {
         "name": "Conflictly",
@@ -1550,7 +2141,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (11:00 Fast Run)"
+        "status": "NOT RUN (15:00 Fast Run)"
       },
       {
         "name": "RansomLook",
@@ -1560,17 +2151,17 @@ export const DIGEST_ARCHIVES = [
         "merged": 3,
         "unique": 3,
         "exclusive": 0,
-        "status": "OK (HTTP/RSS; Volvo Car Retail, Cabrini Health, Stryker merged)"
+        "status": "BLOCKED (RSS failed & /recent navigation timeout 10s at 15:00)"
       },
       {
         "name": "Ransomware.live (incl. map/HKG & map/AUS)",
         "group": "Global / Regional (8)",
-        "raw": 8,
+        "raw": 10,
         "excl": 0,
         "merged": 6,
-        "unique": 8,
-        "exclusive": 2,
-        "status": "OK (HTTP/RSS + map/HKG & map/AUS API; ShopWeDo & Carter Ledyard exclusive + 6 merged)"
+        "unique": 10,
+        "exclusive": 4,
+        "status": "OK (Browser /rss.xml + map/HKG + map/AUS; +2 Osiris victims: Carrington Colleges, Yingli Green Energy Spain)"
       }
     ]
   },

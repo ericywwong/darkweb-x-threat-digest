@@ -1,360 +1,983 @@
 // Auto-generated / updated by darkweb-x-threat-digest pipeline
 export const DIGEST_ARCHIVES = [
   {
-    "id": "2027-01-02-live",
-    "label": "Jan 1–2, 2027 (Live 03:00)",
-    "window": "2027-01-01 06:30 to 2027-01-02 03:10 (+08:00)",
-    "edition": "LIVE 0300 EDITION",
+    "id": "2027-01-02",
+    "label": "Jan 1–2, 2027 (Final)",
+    "window": "2027-01-01 06:30 to 2027-01-02 07:25 (+08:00)",
+    "edition": "FINAL 0700 EDITION",
     "sansInfocon": "GREEN",
-    "cybercxAuLevel": "BLOCKED (Cloudflare)",
+    "cybercxAuLevel": "BLOCKED (Cloudflare HTTP 403)",
     "totals": {
-      "raw": 819,
-      "excluded": 534,
-      "merged": 148,
-      "unique": 137,
+      "raw": 1115,
+      "excluded": 731,
+      "merged": 200,
+      "unique": 184,
       "hk": 2,
       "au": 4,
-      "transportDirect": 12,
-      "transportAdjacent": 6,
-      "cves": 19,
+      "transportDirect": 13,
+      "transportAdjacent": 8,
+      "cves": 21,
       "inKev": 1
     },
-    "enrichmentSummary": "03:00 4-hourly incremental fast-source hybrid run merged with 11:00, 15:00, 19:00 & 23:00 caches (crawl_feeds.mjs + 2 built-in browser collectors: X.com 14/14 OK, Web 32/35 OK). 137 unique incidents (2 HK [+Bluewhale summmmer.com on map/HKG], 4 AU [+Rugby Xplorer 850K via Dark Web Informer], 12 Transportation Direct [+Slovakia Transport Ministry, LockBit 5 Poste Italiane, Shree Transport 160K], 6 Adjacent [+Termite Aircraft Finance Germany]; +Finland Kela 8K, Circle Health Group UK, Wayne County Court, Plaud AI AWS, 37signals 76K, Singapore Police PII, Group-IB Uzbekistan AI Exchange, NY RAISE Act, Prada 3M, Saudi Zid, Redpipe 15, AXA Sigorta, Bluewhale 14, Handsome Boy, Securotrop, Termite). 19 CVEs enriched via NVD 2.0, FIRST.org EPSS & CISA KEV (1 in KEV: HaloPSA CVE-2026-160777 due Jan 3; +Ubiquiti UniFi OS CVE-2026-162355/162356/162357 CVSS 9.0–9.6, Strapi5 CVE-2027-26760 CVSS 9.8, OpenLearnX CVE-2026-163975 CVSS 9.1, Data-Analysis-Agent CVE-2026-163973 CVSS 9.8). Blocked at 03:00: BleepingComputer (CF 403 -> @BleepinComputer X.com OK), GovCERT.HK (404), Ransom-DB web (auth-gated -> @Ransom_DB X.com OK).",
+    "enrichmentSummary": "Complete 60-source 24-hour hybrid merge (11:00/15:00/19:00/23:00/03:00/07:00). 184 unique incidents (2 HK, 4 AU, 13 Transportation Direct [+Indonesia Transport Ministry procurement], 8 Adjacent [+Mazda 10,831 accounts, h4x0r LAaB Sanlorenzo & Y.CO]; 64 ransomware entries incl. Ubeeo/ShinyHunters, Paradox Chartwell Law 98GB, WhiteArmor Sovos, Kodot French Ministry & RUPP, LeakNet doTERRA 797GB). 21 CVEs enriched via FIRST.org EPSS, CISA KEV (1 KEV: HaloPSA CVE-2026-160777 due Jan 3), and NVD 2.0 (+D-Link DAP-1360 CVE-2026-163799 CVSS 9.9, WordPress TranslatePress CVE-2026-156503 CVSS 9.8). Blocked at 07:00: CyberCX & InnovationAus (CF/403), BleepingComputer site (CF 403 -> @BleepinComputer OK), Ransom-DB web (auth -> @Ransom_DB OK), Oriental Daily/AFR/RTHK/Ming Pao/News Corp AU/SMH (timeouts at 07:00; RTHK/Ming Pao/News Corp/SMH covered in 03:00 batch).",
     "incidents": [
       {
-        "id": "hk-rthk-mtr-cybersecurity-ai-jan01",
-        "title": "Hong Kong / Transportation: MTR Chairman Kam Chak-pui Emphasizes Cybersecurity Readiness & Human Oversight Over AI",
-        "timestamp": "2027-01-01 08:20 +08:00",
-        "status": "CONFIRMED",
+        "id": "res-unwire-japan-genai-agent-governance-jan02",
+        "title": "Japan Digital Agency GENAI Agent Usage Exceeds Chat; Draft Guidelines Tighten Autonomous Execution & InfoSec Controls",
+        "timestamp": "2027-01-02 07:13 +08:00",
+        "status": "ADVISORY",
         "severity": "LOW",
         "category": "Research & Policy",
         "regions": [
-          "Hong Kong"
+          "Japan",
+          "Asia-Pacific"
         ],
         "sectors": [
-          "Transportation",
-          "Rail & Public Transit",
-          "Critical Infrastructure"
+          "Government",
+          "Artificial Intelligence"
         ],
-        "summary": "In an RTHK interview, MTR Corporation Chairman Kam Chak-pui stated that cybersecurity is a critical priority for MTR and that the rail operator applies dynamically updated industry best-practice risk management to guard against external interference, while ensuring safety-related decisions remain with human professionals rather than being delegated entirely to AI.",
+        "summary": "Japan’s Digital Agency reported AI Agent usage on its shared government GENAI platform surpassed standard chat, prompting draft updated guidelines covering autonomous execution limits, permission management, and information security governance.",
         "cves": [],
         "sources": [
           {
-            "name": "RTHK News",
-            "url": "https://news.rthk.hk/rthk/ch/video-gallery.htm?vid=1883639"
-          },
-          {
-            "name": "RTHK News",
-            "url": "https://news.rthk.hk/rthk/ch/latest-news.htm"
-          },
-          {
-            "name": "HKEJ",
-            "url": "https://www.hkej.com/instantnews/current/article/4605669"
+            "name": "Unwire.hk / Unwire.pro",
+            "url": "https://unwire.pro/2027/01/02/japan-genai-agent-usage/ai/"
           }
         ]
       },
       {
-        "id": "hk-rw-bluewhale-summmmer-jan01",
-        "title": "Hong Kong: Unverified Ransomware Claim — Bluewhale Lists summmmer.com on Ransomware.live HKG Map",
-        "timestamp": "2027-01-02 01:45 +08:00",
+        "id": "rw-paradox-chartwell-law-98gb-jan02",
+        "title": "Unverified Ransomware Claim: Paradox Lists US Insurance-Defense Firm Chartwell Law (97.97 GB / 58,268 Files)",
+        "timestamp": "2027-01-02 07:09 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Legal Services",
+          "Insurance"
+        ],
+        "summary": "Paradox listed US insurance-defense firm Chartwell Law (chartwelllaw.com), claiming 97.97 GB across 58,268 files including 100 case folders, partner emails, HR/benefits records, and State Farm/Allstate/GEICO matters. Unverified claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139136861574410415"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/Q2hhcnR3ZWxsIExhd0BQYXJhZG94"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io/recent"
+          }
+        ]
+      },
+      {
+        "id": "tdwn-mexico-renapo-100gb-76m-jan02",
+        "title": "Unverified Dark Web Leak: 100.4 GB Mexican RENAPO Population Registry Dump (76M+ Citizen Records)",
+        "timestamp": "2027-01-02 07:04 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "CRITICAL",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Mexico",
+          "Latin America"
+        ],
+        "sectors": [
+          "Government",
+          "Population Registry"
+        ],
+        "summary": "Forum actor is distributing a free 100.4 GB dump allegedly from Mexico’s RENAPO National Population Registry claiming 76M+ citizen records across all 32 states (CURP, RFC, DOB, phones, emails, INE voter and IMSS/ISSSTE details in observed samples; unconfirmed by RENAPO).",
+        "cves": [],
+        "sources": [
+          {
+            "name": "The Darkweb News (@TheDarkwebNews)",
+            "url": "https://x.com/TheDarkwebNews/status/2139135667141800098"
+          }
+        ]
+      },
+      {
+        "id": "rw-whitearmor-sovos-usa-jan02",
+        "title": "Unverified Ransomware Claim: WhiteArmor Lists US Tax Compliance Vendor Sovos",
+        "timestamp": "2027-01-02 07:00 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Tax Software",
+          "Financial Services"
+        ],
+        "summary": "WhiteArmor listed Massachusetts-based enterprise tax compliance and regulatory reporting software provider Sovos (sovos.com). Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2139134734147924151"
+          }
+        ]
+      },
+      {
+        "id": "tr-adj-ddw-mazda-internal-auth-10831-jan02",
+        "title": "Transportation (Adjacent): Mazda Discloses Internal Auth Server Exploitation Exposing Up to 10,831 Accounts",
+        "timestamp": "2027-01-02 06:45 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "Japan",
+          "Global"
+        ],
+        "sectors": [
+          "Automotive",
+          "Manufacturing"
+        ],
+        "summary": "Mazda disclosed an external attacker exploited a vulnerability in an internal authentication server on Dec 24–25, potentially exposing up to 10,831 employee, dealer, and business partner accounts (names, emails, user IDs, passwords). Customer and payment card data were unaffected; passwords were reset.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139130857046852053"
+          }
+        ]
+      },
+      {
+        "id": "res-ddw-msft-mai-cyber-2-flash-jan02",
+        "title": "Microsoft Launches MAI Cyber 2 Flash AI Security Model in MDASH Across Three Regions",
+        "timestamp": "2027-01-02 06:44 +08:00",
+        "status": "ADVISORY",
+        "severity": "LOW",
+        "category": "Research & Policy",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Artificial Intelligence",
+          "Cybersecurity"
+        ],
+        "summary": "Microsoft launched MAI Cyber 2 Flash in MDASH across three regions, reporting 85.14% known-vulnerability discovery on CyberWarBench (vs 90.70% for GPT-6 Cyber at ~11% of the inference cost).",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139130604146807078"
+          }
+        ]
+      },
+      {
+        "id": "vuln-thw-dlink-dap1360-cmdi-cve-2026-163799-jan02",
+        "title": "Critical D-Link DAP-1360 UPGCGI_WebShell OS Command Injection With Public Exploit (CVE-2026-163799, CVSS 9.9)",
+        "timestamp": "2027-01-02 06:25 +08:00",
+        "status": "ADVISORY",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Networking & IoT",
+          "Hardware"
+        ],
+        "summary": "Critical OS command injection (CVE-2026-163799, CVSS 3.1: 9.9, CWE-77) in D-Link DAP-1360 6.08b01/6.15E.UB01 UPGCGI_WebShell (/cgi-bin/webupg, cmd argument) allows remote attack; exploit is publicly disclosed.",
+        "cves": [
+          "CVE-2026-163799"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/vulnerability/CVE-2026-163799/"
+          }
+        ]
+      },
+      {
+        "id": "tr-adj-rw-h4x0r-laab-sanlorenzo-yco-jan02",
+        "title": "Transportation (Adjacent): Unverified Extortion Claims — h4x0r LAaB Lists Superyacht Builder Sanlorenzo & Yacht Brokerage Y.CO",
+        "timestamp": "2027-01-02 06:18 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Italy",
+          "Monaco"
+        ],
+        "sectors": [
+          "Maritime & Yachting",
+          "Shipbuilding"
+        ],
+        "summary": "Group h4x0r LAaB listed Italian luxury superyacht builder Sanlorenzo (sanlorenzoyacht.com; claiming 6,017 Appdealer customer/prospect/staff records and credentials) and Monaco yacht brokerage Y.CO (claiming ~452 customer moodboard PII records and gated yacht inventory). Unverified claims.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139124192855441447"
+          },
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2139116612351332737"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/U2FubG9yZW56b3lhY2h0LmNvbSAoQXBwZGVhbGVyIGN1c3RvbWVyIHJlY29yZHMgKyBTdGFmZilAaDR4MHIgTEFhQg"
+          }
+        ]
+      },
+      {
+        "id": "breach-ddw-zoho-social-engineering-jan02",
+        "title": "Zoho Confirms Social Engineering Attack Compromised Employee Accounts & Customer Records",
+        "timestamp": "2027-01-02 06:17 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "Global",
+          "United States"
+        ],
+        "sectors": [
+          "Technology",
+          "Enterprise SaaS"
+        ],
+        "summary": "Zoho confirmed in a Dec 30 notice that social engineering compromised two employee accounts, enabling attackers to copy internal customer contacts, subscription/renewal/invoice/contract details, and sales/support logs. App data, passwords, tokens, and payment cards were unaffected.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139123864424661055"
+          }
+        ]
+      },
+      {
+        "id": "tr-ddw-indonesia-procurement-dephub-735k-jan02",
+        "title": "Transportation: Unverified Dark Web Claim — 735,573 Indonesian Procurement Records Incl. Ministry of Transportation (lpse.dephub.go.id)",
+        "timestamp": "2027-01-02 06:16 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Indonesia",
+          "Asia-Pacific"
+        ],
+        "sectors": [
+          "Transportation",
+          "Government Procurement"
+        ],
+        "summary": "Forum user advertised 735,573 Indonesian procurement records naming the Ministry of Transportation portal (lpse.dephub.go.id) alongside regional procurement portals (tenders, bidders, tax IDs, budgets). May reflect scraped public tender data; unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139123607745835112"
+          }
+        ]
+      },
+      {
+        "id": "ddw-fitness-park-france-6m-jan02",
+        "title": "Unverified Dark Web Claim: Nearly 6M Member Records Allegedly From French Gym Chain Fitness Park",
+        "timestamp": "2027-01-02 06:15 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "France",
+          "Europe"
+        ],
+        "sectors": [
+          "Fitness & Retail"
+        ],
+        "summary": "Forum user claimed nearly 6 million records across three files (names, DOBs, emails, phones, addresses, memberships) allegedly from French gym chain Fitness Park. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139123350182019405"
+          }
+        ]
+      },
+      {
+        "id": "ddw-item-robot-japan-18-65m-jan02",
+        "title": "Unverified Dark Web Re-Share: 18.65M-Line Legacy Database Allegedly From Japan’s item-robot.com",
+        "timestamp": "2027-01-02 06:14 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "LOW",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Japan",
+          "Asia-Pacific"
+        ],
+        "sectors": [
+          "E-Commerce"
+        ],
+        "summary": "Forum reupload of an older database claiming 18,653,758 lines (usernames, emails, full names) allegedly from Japanese e-commerce platform item-robot.com. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139123042509074533"
+          }
+        ]
+      },
+      {
+        "id": "ddw-france-inpi-180gb-registry-jan02",
+        "title": "Unverified Dark Web Claim: 180 GB Collection Allegedly From France’s INPI Business Register",
+        "timestamp": "2027-01-02 06:12 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "LOW",
+        "category": "Dark Web Claim",
+        "regions": [
+          "France",
+          "Europe"
+        ],
+        "sectors": [
+          "Government & Public Registry"
+        ],
+        "summary": "Forum post offered a 180 GB collection allegedly from France’s INPI national business register (26M company records, ~7M individual profiles, 6.5M financial statements; largely mirrors commercial registry data). Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139122536554127727"
+          }
+        ]
+      },
+      {
+        "id": "ddw-saude-amazonas-brazil-309mb-jan02",
+        "title": "Unverified Dark Web Claim: 309 MB Medical Leave Archive Allegedly From Brazil’s Saúde Amazonas Operadora",
+        "timestamp": "2027-01-02 06:08 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Brazil",
+          "Latin America"
+        ],
+        "sectors": [
+          "Healthcare",
+          "Insurance"
+        ],
+        "summary": "Forum user shared a 309 MB archive allegedly from Brazil’s Saúde Amazonas Operadora containing medical leave requests and an employee registry. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139121716496412722"
+          }
+        ]
+      },
+      {
+        "id": "rw-anubis-fpm-heat-treating-jan02",
+        "title": "Unverified Ransomware Claim: Anubis Lists Illinois Aerospace/Auto Supplier FPM Heat Treating",
+        "timestamp": "2027-01-02 06:07 +08:00",
         "status": "UNVERIFIED",
         "severity": "MEDIUM",
         "category": "Dark Web Claim",
         "isRansomware": true,
         "regions": [
-          "Hong Kong",
-          "China"
+          "United States"
+        ],
+        "sectors": [
+          "Manufacturing",
+          "Industrial"
+        ],
+        "summary": "Anubis listed Illinois metal heat-treating supplier FPM Heat Treating (fpmht.com, serving 3,000+ manufacturing/automotive/aerospace clients) without specifying data volume. Unverified claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139121373276782592"
+          }
+        ]
+      },
+      {
+        "id": "res-hub-dprk-state-cybercrime-jan02",
+        "title": "Analysis: How North Korea Uses State-Backed Cybercrime to Fund Regime Operations",
+        "timestamp": "2027-01-02 06:03 +08:00",
+        "status": "RESEARCH",
+        "severity": "LOW",
+        "category": "Research & Policy",
+        "regions": [
+          "North Korea",
+          "Global"
+        ],
+        "sectors": [
+          "Geopolitics & Cybercrime"
+        ],
+        "summary": "SecurityAffairs analysis shared by The Cyber Security Hub examining how North Korea leverages state-sponsored cybercrime, crypto theft, and illicit revenue schemes to finance state operations.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "The Cyber Security Hub (@TheCyberSecHub)",
+            "url": "https://x.com/TheCyberSecHub/status/2139120325556109393"
+          }
+        ]
+      },
+      {
+        "id": "ddw-kingdee-k3cloud-37dbs-11-8m-china-jan02",
+        "title": "Unverified Dark Web Claim: Seller Offers 11.8M Rows From 37 Kingdee K3Cloud ERP DBs Across 30+ Chinese Firms (Incl. Lagardère China)",
+        "timestamp": "2027-01-02 05:59 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "China",
+          "Asia-Pacific"
+        ],
+        "sectors": [
+          "Enterprise Software",
+          "Multi-Sector"
+        ],
+        "summary": "Seller claimed exports through Dec 2026 from 37 Kingdee K3Cloud ERP databases across 30+ Chinese businesses (~11.8M rows: customers, suppliers, hashed-password accounts, sales bills), with largest dataset attributed to Lagardère’s China unit. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139119283951075413"
+          }
+        ]
+      },
+      {
+        "id": "ddw-cfgi-management-salesforce-crm-jan02",
+        "title": "Unverified Dark Web Claim: Seller Offers Alleged Salesforce CRM Export From US Advisory Firm CFGI Management",
+        "timestamp": "2027-01-02 05:54 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Financial Services",
+          "Advisory"
+        ],
+        "summary": "Seller advertised an alleged Salesforce CRM database export from US accounting/advisory firm CFGI Management containing client companies, revenue, headcount, and sales notes. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139118058623087071"
+          }
+        ]
+      },
+      {
+        "id": "ddw-metro-cc-ru-customer-data-jan02",
+        "title": "Unverified Dark Web Claim: Alleged Customer Records From Russia’s metro-cc.ru Offered Underground",
+        "timestamp": "2027-01-02 05:53 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "LOW",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Russia"
         ],
         "sectors": [
           "Retail & E-Commerce"
         ],
-        "summary": "Bluewhale ransomware listed summmmer.com on its leak site (indexed on Ransomware.live's Hong Kong /map/HKG feed with an estimated Sept 27, 2026 attack date), describing it as a Hong Kong/China-based e-commerce operator posing as a US business. Unverified threat-actor claim with no public confirmation.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
-            "url": "https://www.ransomware.live/map/HKG"
-          }
-        ]
-      },
-      {
-        "id": "au-itnews-chemist-warehouse-breach-jan01",
-        "title": "Australia: Chemist Warehouse Discloses Breach of Declined Payments Dataset (~4,300 Customers)",
-        "timestamp": "2027-01-01 13:58 +08:00",
-        "status": "CONFIRMED",
-        "severity": "HIGH",
-        "category": "Breaches & Incidents",
-        "regions": [
-          "Australia",
-          "New Zealand"
-        ],
-        "sectors": [
-          "Retail & Pharmacy"
-        ],
-        "summary": "Australian pharmacy giant Chemist Warehouse confirmed an intrusion into a \"declined online payment attempts\" dataset affecting ~4,300 Australian and New Zealand customers, exposing personal details plus card last-four digits and expiry dates. The unauthorized access was contained Dec 29 and its website remains offline for security enhancements.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "iTnews AU Security",
-            "url": "https://www.itnews.com.au/news/chemist-warehouse-finds-breach-of-declined-payments-dataset-631300"
-          },
-          {
-            "name": "ABC News AU",
-            "url": "https://www.abc.net.au/news/2027-01-01/smiggle-peter-alexander-hacks-customer-data-taken/107549748"
-          },
-          {
-            "name": "SMH",
-            "url": "https://www.smh.com.au/"
-          },
-          {
-            "name": "The Australian (/business/technology)",
-            "url": "https://www.theaustralian.com.au/business/retail/solomon-lews-peter-alexander-and-smiggle-retail-brands-under-cyber-attack/news-story/05d64a4dfd74d2042505b6f790f8f3f9"
-          }
-        ]
-      },
-      {
-        "id": "au-abc-peter-alexander-smiggle-mycar-jan01",
-        "title": "Australia / Transportation (Adjacent): Peter Alexander, Smiggle & mycar Tyre & Auto Disclose Customer Data Breaches",
-        "timestamp": "2027-01-01 12:01 +08:00",
-        "status": "CONFIRMED",
-        "severity": "HIGH",
-        "category": "Breaches & Incidents",
-        "regions": [
-          "Australia"
-        ],
-        "sectors": [
-          "Retail",
-          "Automotive Services"
-        ],
-        "summary": "Australian automotive servicing chain mycar Tyre & Auto disclosed unauthorized access (detected Dec 23) exposing customer names, contact details, and partial card numbers for online bookings, while Premier Investments brands Peter Alexander and Smiggle confirmed third-party theft of customer names, emails, and mobile numbers (no passwords or payment details).",
-        "cves": [],
-        "sources": [
-          {
-            "name": "ABC News AU",
-            "url": "https://www.abc.net.au/news/2027-01-01/smiggle-peter-alexander-hacks-customer-data-taken/107549748"
-          },
-          {
-            "name": "iTnews AU Security",
-            "url": "https://www.itnews.com.au/news/chemist-warehouse-finds-breach-of-declined-payments-dataset-631300"
-          },
-          {
-            "name": "The Australian (/business/technology)",
-            "url": "https://www.theaustralian.com.au/business/retail/solomon-lews-peter-alexander-and-smiggle-retail-brands-under-cyber-attack/news-story/05d64a4dfd74d2042505b6f790f8f3f9"
-          }
-        ]
-      },
-      {
-        "id": "au-rw-wasp-cabrini-health-jan01",
-        "title": "Australia: Unverified Ransomware Claim — Wasp Lists Melbourne-Based Cabrini Health",
-        "timestamp": "2027-01-01 10:26 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "HIGH",
-        "category": "Dark Web Claim",
-        "isRansomware": true,
-        "regions": [
-          "Australia"
-        ],
-        "sectors": [
-          "Healthcare"
-        ],
-        "summary": "Wasp ransomware listed Melbourne-based private hospital operator Cabrini Health (cabrini.com.au) on its leak site with a ~2-week countdown (Jan 15, 2027 UTC) and one blurred attachment without volume/data-type details. Cabrini had previously confirmed a Dec 3, 2026 administrative account breach and was listed by 2027 Dataleaks on Dec 7; Wasp's separate listing remains an unverified threat-actor claim.",
+        "summary": "Forum user offered alleged customer records from metro-cc.ru (names, phones, emails, card/ID numbers; no record count stated). Unverified.",
         "cves": [],
         "sources": [
           {
             "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2138824070942654634"
-          },
-          {
-            "name": "RansomLook",
-            "url": "https://www.ransomlook.io//group/wasp"
-          },
-          {
-            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
-            "url": "https://www.ransomware.live/id/Q2FicmluaSBIZWFsdGhAV2FzcA"
-          },
-          {
-            "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://x.com/Ransom_DB/status/2138798264468045845"
+            "url": "https://x.com/DailyDarkWeb/status/2139117805652103205"
           }
         ]
       },
       {
-        "id": "au-dwi-rugby-xplorer-breach-jan02",
-        "title": "Australia: Unverified Dark Web Claim — Rugby Xplorer Database Allegedly Exposes 849,845 Users",
-        "timestamp": "2027-01-02 01:20 +08:00",
+        "id": "ddw-livpure-india-customer-db-jan02",
+        "title": "Unverified Dark Web Leak: Alleged Customer Database of India’s Livpure Shared Free",
+        "timestamp": "2027-01-02 05:52 +08:00",
         "status": "UNVERIFIED",
-        "severity": "HIGH",
+        "severity": "MEDIUM",
         "category": "Dark Web Claim",
         "regions": [
-          "Australia",
-          "New Zealand",
-          "United States"
+          "India"
         ],
         "sectors": [
-          "Sports & Recreation"
+          "Consumer Appliances",
+          "Retail"
         ],
-        "summary": "An unverified dark web database listing attributed to Rugby Xplorer alleges exposure of 849,845 user records across 18 fields—including sensitive primary and secondary heritage attributes—impacting users across Australia, New Zealand, and the United States.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Dark Web Informer (@DarkWebInformer)",
-            "url": "https://darkwebinformer.com/rugby-xplorer-data-breach-allegedly-exposes-849845-users/"
-          }
-        ]
-      },
-      {
-        "id": "tr-rw-majinahanashi-unis-logistics-jan01",
-        "title": "Transportation: Unverified Ransomware Claim — Majinahanashi Lists US 3PL Firm UNIS LLC",
-        "timestamp": "2027-01-01 13:59 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "HIGH",
-        "category": "Dark Web Claim",
-        "isRansomware": true,
-        "regions": [
-          "United States"
-        ],
-        "sectors": [
-          "Transportation",
-          "Logistics & Supply Chain"
-        ],
-        "summary": "Majinahanashi ransomware added California-headquartered third-party logistics, fulfillment, and transportation provider UNIS LLC (unisco.com; 1,200+ customers) as a pending \"part 1\" listing scheduled for Jan 1 without specifying volume or data types. UNIS has not confirmed the claim (previously listed by Royal in Feb 2023).",
+        "summary": "Forum user distributed an alleged customer database from Indian appliance brand Livpure (names, addresses, phones, emails, serial numbers, dealer details). Unverified.",
         "cves": [],
         "sources": [
           {
             "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2138877750265909618"
+            "url": "https://x.com/DailyDarkWeb/status/2139117552697762086"
           }
         ]
       },
       {
-        "id": "tr-rw-blackledger-ceva-logistics-jan01",
-        "title": "Transportation: Unverified Ransomware Claim — BLACKLEDGER Lists CEVA Logistics (7.56M CSV Rows Claimed)",
-        "timestamp": "2027-01-01 08:55 +08:00",
+        "id": "ddw-catex-io-38k-orders-trades-jan02",
+        "title": "Unverified Dark Web Claim: Seller Offers 38,104 Orders & 10,688 Trades Allegedly Captured From Catex.io Exchange",
+        "timestamp": "2027-01-02 05:51 +08:00",
         "status": "UNVERIFIED",
-        "severity": "HIGH",
+        "severity": "MEDIUM",
         "category": "Dark Web Claim",
-        "isRansomware": true,
         "regions": [
-          "France",
           "Global"
         ],
         "sectors": [
-          "Transportation",
-          "Logistics & Supply Chain"
+          "Cryptocurrency & Web3"
         ],
-        "summary": "BLACKLEDGER listed Marseille-headquartered global freight and contract logistics provider CEVA Logistics (170+ countries), claiming 7,563,482 CSV rows, 5.96M contact records, 1.45M emails, 1.71M phone numbers, 1.365M packing lists, and 137k tracking records dated Dec 21, 2026. Unverified threat-actor claim.",
+        "summary": "Seller claimed capturing 38,104 orders and 10,688 private trades from Catex.io crypto exchange websocket feeds during a Dec 30 one-hour window. Unverified.",
         "cves": [],
         "sources": [
           {
-            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
-            "url": "https://www.ransomware.live/id/Q0VWQSBMb2dpc3RpY3NAQmxhY2tsZWRnZXI"
-          },
-          {
-            "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://x.com/Ransom_DB/status/2138801285222514915"
-          },
-          {
             "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2139006296363852155"
+            "url": "https://x.com/DailyDarkWeb/status/2139117255925366815"
           }
         ]
       },
       {
-        "id": "tr-rw-blackledger-dachser-jan01",
-        "title": "Transportation: Unverified Ransomware Claim — BLACKLEDGER Lists German Logistics Giant Dachser (303K Orders Claimed)",
-        "timestamp": "2027-01-01 09:11 +08:00",
+        "id": "ddw-ucalp-argentina-db-claim-jan02",
+        "title": "Unverified Dark Web Claim: Alleged Database Leak of Argentina’s Universidad Católica de La Plata",
+        "timestamp": "2027-01-02 05:50 +08:00",
         "status": "UNVERIFIED",
-        "severity": "HIGH",
+        "severity": "LOW",
         "category": "Dark Web Claim",
-        "isRansomware": true,
         "regions": [
-          "Germany",
-          "Global"
+          "Argentina",
+          "Latin America"
         ],
         "sectors": [
-          "Transportation",
-          "Logistics & Supply Chain"
+          "Education"
         ],
-        "summary": "BLACKLEDGER listed German road, air, sea, and contract logistics group Dachser (42 countries), claiming 303,261 orders, 41,259 customer accounts, 5,457 invoices, 1,153 agencies, and 1.82M PII field values dated Dec 21, 2026. Unverified threat-actor claim.",
+        "summary": "Forum user claimed leaking a database of Argentina’s Universidad Católica de La Plata without providing record counts or samples. Unverified.",
         "cves": [],
         "sources": [
           {
-            "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://x.com/Ransom_DB/status/2138805314564583859"
-          },
-          {
-            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
-            "url": "https://www.ransomware.live/id/RGFjaHNlckBCbGFja2xlZGdlcg"
-          },
-          {
             "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2139006296363852155"
+            "url": "https://x.com/DailyDarkWeb/status/2139117003180773381"
           }
         ]
       },
       {
-        "id": "tr-rw-blackledger-easyship-jan01",
-        "title": "Transportation: Unverified Ransomware Claim — BLACKLEDGER Lists E-Commerce Shipping Platform EasyShip (24 GB Claimed)",
-        "timestamp": "2027-01-01 09:10 +08:00",
+        "id": "ddw-university-of-pisa-db-claim-jan02",
+        "title": "Unverified Dark Web Claim: Alleged Database Leak of Italy’s University of Pisa",
+        "timestamp": "2027-01-02 05:49 +08:00",
         "status": "UNVERIFIED",
-        "severity": "HIGH",
+        "severity": "LOW",
         "category": "Dark Web Claim",
-        "isRansomware": true,
         "regions": [
-          "United States",
-          "Global"
-        ],
-        "sectors": [
-          "Transportation",
-          "Shipping & Logistics",
-          "E-Commerce Fulfillment"
-        ],
-        "summary": "BLACKLEDGER listed global shipping and fulfillment aggregator EasyShip (550+ couriers), claiming a 24.07 GB dump containing 260,036 unique invoice records, 260,032 air waybill (AWB) numbers, 211k consignee names/emails, and 17,302 shippers dated Dec 23, 2026. Unverified threat-actor claim.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://x.com/Ransom_DB/status/2138805060494565557"
-          },
-          {
-            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
-            "url": "https://www.ransomware.live/id/RWFzeVNoaXBAQmxhY2tsZWRnZXI"
-          },
-          {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2139006296363852155"
-          }
-        ]
-      },
-      {
-        "id": "tr-rw-blackledger-shopwedo-jan01",
-        "title": "Transportation: Unverified Ransomware Claim — BLACKLEDGER Indexes Belgian Logistics Firm ShopWeDo on Ransomware.live",
-        "timestamp": "2027-01-01 08:55 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "HIGH",
-        "category": "Dark Web Claim",
-        "isRansomware": true,
-        "regions": [
-          "Belgium",
+          "Italy",
           "Europe"
         ],
         "sectors": [
-          "Transportation",
-          "Logistics & Fulfillment"
+          "Education"
         ],
-        "summary": "BLACKLEDGER's leak-site listing for Belgian parcel and warehouse e-fulfilment logistics company ShopWeDo was indexed on Ransomware.live, citing customer PII, billing/delivery data, order history, and shipping/tracking records breached Dec 16 and leaked Dec 31, 2026. Unverified threat-actor claim.",
+        "summary": "Forum user claimed leaking a University of Pisa database with download links but no record count, sample, or contents description. Unverified.",
         "cves": [],
         "sources": [
           {
-            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
-            "url": "https://www.ransomware.live/id/U2hvcFdlRG9AQmxhY2tsZWRnZXI"
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139116706962584063"
           }
         ]
       },
       {
-        "id": "tr-rw-kodot-cambodia-mpwt-jan01",
-        "title": "Transportation: Unverified Ransomware Claim — KODOT Lists Cambodia Ministry of Public Works and Transport (mpwt.gov.kh)",
-        "timestamp": "2027-01-01 07:12 +08:00",
+        "id": "ddw-bolivia-sie-education-db-jan02",
+        "title": "Unverified Dark Web Claim: Alleged Database Release From Bolivia’s SIE National Education System",
+        "timestamp": "2027-01-02 05:48 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Bolivia",
+          "Latin America"
+        ],
+        "sectors": [
+          "Government",
+          "Education"
+        ],
+        "summary": "Forum user claimed releasing a database from Bolivia’s SIE national education information system without counts or samples. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139116454255444080"
+          }
+        ]
+      },
+      {
+        "id": "ddw-colombia-diego-echeverria-school-jan02",
+        "title": "Unverified Dark Web Claim: Alleged Student Enrollment Data From Colombian School IE Diego Echeverría",
+        "timestamp": "2027-01-02 05:46 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Colombia",
+          "Latin America"
+        ],
+        "sectors": [
+          "Education"
+        ],
+        "summary": "Forum user claimed student enrollment records from Colombian school Institución Educativa Diego Echeverría (names, document numbers including minors, passwords). Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139116164861080046"
+          }
+        ]
+      },
+      {
+        "id": "ddw-doit-india-marketplace-db-jan02",
+        "title": "Unverified Dark Web Claim: Alleged Registration & KYC Database From DoIT India Marketplace",
+        "timestamp": "2027-01-02 05:45 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "LOW",
+        "category": "Dark Web Claim",
+        "regions": [
+          "India"
+        ],
+        "sectors": [
+          "Online Marketplace"
+        ],
+        "summary": "Forum user claimed leaking a database from Indian services marketplace DoIT India including team registrations, KYC status, and bank fields. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139115873852108864"
+          }
+        ]
+      },
+      {
+        "id": "ddw-softconn-india-crm-db-jan02",
+        "title": "Unverified Dark Web Claim: Alleged Client & Subscription Database From India’s Softconn Technologies",
+        "timestamp": "2027-01-02 05:44 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "LOW",
+        "category": "Dark Web Claim",
+        "regions": [
+          "India"
+        ],
+        "sectors": [
+          "Enterprise Software"
+        ],
+        "summary": "Forum user claimed leaking a customer database from Indian HR/CRM/ERP vendor Softconn Technologies (client companies, contacts, subscribed modules). Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139115621191471481"
+          }
+        ]
+      },
+      {
+        "id": "ddw-studyaccounts-india-students-jan02",
+        "title": "Unverified Dark Web Claim: Alleged Student Database Leak From Indian EdTech Platform StudyAccounts",
+        "timestamp": "2027-01-02 05:43 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "LOW",
+        "category": "Dark Web Claim",
+        "regions": [
+          "India"
+        ],
+        "sectors": [
+          "Education",
+          "EdTech"
+        ],
+        "summary": "Forum user claimed a student database leak from Indian accounting/tax training platform StudyAccounts (names, emails, phones, student IDs). Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139115332111409365"
+          }
+        ]
+      },
+      {
+        "id": "breach-ddw-maharashtra-sbi-375k-arrest-jan02",
+        "title": "India: Maharashtra Cyber Makes Second Arrest Over Telegram Leak of 375,000 SBI Customer Records",
+        "timestamp": "2027-01-02 05:39 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "India"
+        ],
+        "sectors": [
+          "Banking & Finance",
+          "Law Enforcement"
+        ],
+        "summary": "Maharashtra Cyber arrested a 20-year-old suspect from Madhya Pradesh linked to a Telegram channel circulating ~375,000 (3.75 lakh) stolen State Bank of India customer records.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139114371389538694"
+          }
+        ]
+      },
+      {
+        "id": "breach-ddw-virginia-dss-snap-ebt-jan02",
+        "title": "Virginia DSS Confirms Attackers Reached SNAP EBT Card Info & Personal Data Amid Cyber State of Emergency",
+        "timestamp": "2027-01-02 05:38 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Government",
+          "Social Services"
+        ],
+        "summary": "Virginia Department of Social Services (dss.virginia.gov) disclosed attackers accessed SNAP EBT card information and personal data amid Virginia’s escalating cyber emergency; January TANF benefit disbursements were delayed one day during system restoration.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139114115167641904"
+          }
+        ]
+      },
+      {
+        "id": "breach-ddw-cambodia-dprk-scam-1-21b-btc-jan02",
+        "title": "Cambodian Court Detains North Korean Suspect Linked to $1.21B Bitcoin Fraud Targeting US & Canadian Victims",
+        "timestamp": "2027-01-02 05:35 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "Cambodia",
+          "North Korea"
+        ],
+        "sectors": [
+          "Cybercrime",
+          "Law Enforcement"
+        ],
+        "summary": "Phnom Penh Municipal Court ordered pre-trial detention of 25-year-old North Korean national Tong Kang Ryok on online fraud, money laundering, and forged-passport charges tied to 1,154 BTC transactions (~12,889 BTC / $1.21B cumulative volume) defrauding US and Canadian victims.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139113356409942096"
+          }
+        ]
+      },
+      {
+        "id": "ddw-mexico-oaxaca-subdomains-tls-keys-jan02",
+        "title": "Unverified Dark Web Claim: Alleged Oaxaca State (oaxaca.gob.mx) Subdomain DBs & TLS Private Keys Leaked",
+        "timestamp": "2027-01-02 05:34 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Mexico",
+          "Latin America"
+        ],
+        "sectors": [
+          "Government"
+        ],
+        "summary": "Forum user claimed giving away databases from Mexico’s oaxaca.gob.mx subdomains (national IDs, tax IDs, emails) alongside TLS certificates and private keys. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139113103187173489"
+          }
+        ]
+      },
+      {
+        "id": "ddw-binus-university-monev-558k-jan02",
+        "title": "Unverified Dark Web Claim: 558,262 Student & SSO Key Records Allegedly From Indonesia’s BINUS University MONEV",
+        "timestamp": "2027-01-02 05:31 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Indonesia",
+          "Asia-Pacific"
+        ],
+        "sectors": [
+          "Education"
+        ],
+        "summary": "Forum user claimed leaking 558,262 records from Indonesia’s BINUS University MONEV system (15,933 student account records and 542,329 SSO key records). Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139112387869315200"
+          }
+        ]
+      },
+      {
+        "id": "res-ddw-top5-opensource-dfir-tools-jan02",
+        "title": "Resource: Top 5 Free Open-Source DFIR Tools for Blue Teams (Velociraptor, Hayabusa, Chainsaw, Plaso, Timesketch)",
+        "timestamp": "2027-01-02 05:30 +08:00",
+        "status": "RESEARCH",
+        "severity": "LOW",
+        "category": "Research & Policy",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cybersecurity",
+          "DFIR"
+        ],
+        "summary": "Blue-team resource roundup highlighting five free open-source DFIR tools: Velociraptor, Hayabusa, Chainsaw, Plaso (log2timeline), and Timesketch.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139112019655610376"
+          }
+        ]
+      },
+      {
+        "id": "ddw-playerauctions-800k-txns-claim-jan02",
+        "title": "Unverified Dark Web Claim: Seller Offers PlayerAuctions Data (800K+ Transactions & 10K Users)",
+        "timestamp": "2027-01-02 05:28 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Gaming",
+          "Online Marketplace"
+        ],
+        "summary": "New forum account claimed selling PlayerAuctions gaming marketplace data covering 800,000+ transactions and 10,000 unique users (emails, phones, IPs, card details; no samples). Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139111648124104893"
+          }
+        ]
+      },
+      {
+        "id": "res-ddw-italy-acn-1422-incidents-surge-jan02",
+        "title": "Italy Reports 10x Surge to 1,422 Confirmed-Impact Cyber Incidents (60.6% Vuln Exploitation Tied to Agentic AI)",
+        "timestamp": "2027-01-02 05:26 +08:00",
+        "status": "ADVISORY",
+        "severity": "HIGH",
+        "category": "Research & Policy",
+        "regions": [
+          "Italy",
+          "Europe"
+        ],
+        "sectors": [
+          "Government",
+          "Critical Infrastructure"
+        ],
+        "summary": "Italy’s Palazzo Chigi reported 1,422 confirmed-impact cyber incidents from Oct 1–Dec 28, 2026 (up >10x YoY from 137; 101 in Dec 23–28 vs 6). Vulnerability exploitation drove 60.6% (up from 7.1%) tied to agentic AI targeting banks, insurers, energy, telecoms, and financial IT suppliers.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139111029221065149"
+          }
+        ]
+      },
+      {
+        "id": "vuln-thw-wp-translatepress-cve-2026-156503-jan02",
+        "title": "Critical WordPress TranslatePress (<= 3.4.3) Sensitive Information Exposure Exposes Password Reset Emails (CVE-2026-156503)",
+        "timestamp": "2027-01-02 05:08 +08:00",
+        "status": "ADVISORY",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Web & CMS",
+          "Software"
+        ],
+        "summary": "Critical vulnerability (CVE-2026-156503, CVSS 3.1: 9.8, CWE-640) in TranslatePress WordPress plugin <= 3.4.3 via trp-ajax.php language parameter exposes password reset emails stored in the translation dictionary.",
+        "cves": [
+          "CVE-2026-156503"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/vulnerability/CVE-2026-156503/"
+          }
+        ]
+      },
+      {
+        "id": "rw-leaknet-doterra-797gb-jan02",
+        "title": "Unverified Ransomware Claim: LeakNet Lists US Consumer Goods Firm doTERRA (~797 GB)",
+        "timestamp": "2027-01-02 05:00 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Consumer Goods",
+          "Retail"
+        ],
+        "summary": "LeakNet listed Utah-based essential-oils company doTERRA (doterra.com; listing dated Dec 6, 2026) claiming ~797 GB of data with no file samples. Unverified claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139104569116463422"
+          }
+        ]
+      },
+      {
+        "id": "breach-ddw-lithuania-egov-2-9m-jan02",
+        "title": "Lithuania Reports 2.9M User Records Exfiltrated From E-Government Gateway via Geological Survey Pivot",
+        "timestamp": "2027-01-02 04:48 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "Lithuania",
+          "Europe"
+        ],
+        "sectors": [
+          "Government",
+          "Critical Infrastructure"
+        ],
+        "summary": "Lithuania’s State Digital Solutions Agency reported New Year’s Eve attackers breached the Geological Survey network and pivoted into the e-government gateway for ~30 minutes, stealing names, DOBs, and personal ID codes of 2.9M users (AI automation suspected).",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139101416329486486"
+          }
+        ]
+      },
+      {
+        "id": "res-ddw-cmu-agentphishing-benchmark-jan02",
+        "title": "Research: CMU \"AgentPhishing\" Benchmark Shows Adaptive Prompts Bypass LLM Email Assistants",
+        "timestamp": "2027-01-02 04:34 +08:00",
+        "status": "RESEARCH",
+        "severity": "MEDIUM",
+        "category": "Research & Policy",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Artificial Intelligence",
+          "Enterprise Security"
+        ],
+        "summary": "Carnegie Mellon preprint (arxiv.org/abs/2610.31404) demonstrated adaptive phishing prompts raised an LLM email agent’s attack score from 0.12 to 0.95, while a universal attack left 4 of 9 agents detecting <10% and executing malicious requests >45%.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139098027684180328"
+          }
+        ]
+      },
+      {
+        "id": "rw-kodot-rupp-cambodia-645k-jan02",
+        "title": "Unverified Ransomware Claim: Kodot Lists Royal University of Phnom Penh Claiming 645,350 Student Records",
+        "timestamp": "2027-01-02 04:21 +08:00",
         "status": "UNVERIFIED",
         "severity": "HIGH",
         "category": "Dark Web Claim",
@@ -364,68 +987,197 @@ export const DIGEST_ARCHIVES = [
           "Asia-Pacific"
         ],
         "sectors": [
-          "Government",
-          "Public Works & Transport"
+          "Education",
+          "Government"
         ],
-        "summary": "KODOT published Cambodia's Ministry of Public Works and Transport (mpwt.gov.kh), which oversees national roads, ports, railways, vehicle registration, and driver licensing. Listed alongside Cambodia's Ministry of Interior. Unverified threat-actor claim.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://x.com/Ransom_DB/status/2138775367892578548"
-          }
-        ]
-      },
-      {
-        "id": "tr-ddw-kuehne-nagel-shipping-leak-jan01",
-        "title": "Transportation: Unverified Breach Forum Claim — 104.6 GB Kuehne+Nagel Shipping & Sales Order Dump",
-        "timestamp": "2027-01-01 17:24 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "HIGH",
-        "category": "Dark Web Claim",
-        "regions": [
-          "Switzerland",
-          "Global"
-        ],
-        "sectors": [
-          "Transportation",
-          "Logistics & Supply Chain"
-        ],
-        "summary": "A breach forum seller claimed 104.6 GB of shipping and sales order documents (~2.87M PDF/XML files tied to ~639,800 sales orders) allegedly from global logistics provider Kuehne+Nagel. No samples or intrusion proof accompanied the listing and Kuehne+Nagel has not confirmed; shippers face elevated invoice and shipment-redirection scam risks.",
+        "summary": "Kodot listed Cambodia’s Royal University of Phnom Penh (rupp.edu.kh, deadline Jan 2), claiming 645,350 student records across 998 schools and 182,997 accounts. Unverified claim.",
         "cves": [],
         "sources": [
           {
             "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2138929287768019141"
+            "url": "https://x.com/DailyDarkWeb/status/2139094754675851424"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/cnVwcC5lZHUua2hAS29kb3Q"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io/recent"
           }
         ]
       },
       {
-        "id": "tr-rw-eclipse-yusen-terminals-yti-jan01",
-        "title": "Transportation: Unverified Ransomware Claim — Eclipse Lists Marine Cargo Operator Yusen Terminals LLC (YTI)",
-        "timestamp": "2027-01-01 20:22 +08:00",
+        "id": "breach-ddw-pune-police-bank-maharashtra-92cr-jan02",
+        "title": "India: Pune Police Probe Suspected Chinese Link in Rs 92.54 Crore Bank of Maharashtra Cyber Fraud",
+        "timestamp": "2027-01-02 04:09 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "India"
+        ],
+        "sectors": [
+          "Banking & Finance",
+          "Law Enforcement"
+        ],
+        "summary": "Pune police are investigating a possible overseas Chinese link in the Rs 92.54 crore Bank of Maharashtra cyber fraud after an arrested suspect allegedly shared bank account credentials via Telegram in exchange for cryptocurrency.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139091609178489298"
+          }
+        ]
+      },
+      {
+        "id": "rw-kodot-french-ministry-gouv-fr-jan02",
+        "title": "Unverified Ransomware Claim: Kodot Lists Redacted French Ministry (*****.gouv.fr)",
+        "timestamp": "2027-01-02 04:05 +08:00",
         "status": "UNVERIFIED",
         "severity": "HIGH",
         "category": "Dark Web Claim",
         "isRansomware": true,
         "regions": [
-          "United States"
+          "France",
+          "Europe"
         ],
         "sectors": [
-          "Transportation",
-          "Maritime & Ports",
-          "Logistics & Supply Chain"
+          "Government & Defense"
         ],
-        "summary": "Ransomware group Eclipse listed US marine cargo terminal operator Yusen Terminals LLC (yti.com) on its leak site (indexed on Ransomware.live at 12:22 UTC and Ransom-DB live updates). Unverified threat-actor claim with no public company confirmation.",
+        "summary": "Kodot listed a redacted French Ministry domain (*****.gouv.fr) on its extortion leak site, indexed by Ransomware.live and RansomLook. Unverified claim.",
         "cves": [],
         "sources": [
           {
             "name": "Ransomware.live (incl. map/HKG & map/AUS)",
-            "url": "https://www.ransomware.live/id/WVRJQEVjbGlwc2U"
+            "url": "https://www.ransomware.live/id/KioqKiouZ291di5mckBLb2RvdA"
           },
           {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io/recent"
+          }
+        ]
+      },
+      {
+        "id": "breach-hub-anthropic-christmas-google-code-jan02",
+        "title": "Reported Incident: Christmas Cyberattack Targeting Anthropic Allegedly Exposed Google AI Code",
+        "timestamp": "2027-01-02 04:02 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Artificial Intelligence",
+          "Technology"
+        ],
+        "summary": "Report shared by The Cyber Security Hub describes a Christmas cyberattack targeting Anthropic that allegedly exposed Google AI code; details remain unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "The Cyber Security Hub (@TheCyberSecHub)",
+            "url": "https://x.com/TheCyberSecHub/status/2139090003007570213"
+          }
+        ]
+      },
+      {
+        "id": "dwi-french-housing-ministry-13-3m-jan02",
+        "title": "Unverified Dark Web Sale: Actor Offers Alleged French Housing Ministry Dataset (13.3M People / 1.46B Rows, $4K)",
+        "timestamp": "2027-01-02 04:02 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "France",
+          "Europe"
+        ],
+        "sectors": [
+          "Government",
+          "Housing"
+        ],
+        "summary": "Forum seller listed an alleged dataset from France’s Housing Ministry for $4,000 claiming 13,331,313 people and 1.46 billion rows tied largely to planning permission applicants. Unverified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Informer (@DarkWebInformer)",
+            "url": "https://darkwebinformer.com/french-housing-ministry-data-breach-allegedly-exposes-13-3-million-people/"
+          }
+        ]
+      },
+      {
+        "id": "res-ddw-ghana-financial-cyber-committee-jan02",
+        "title": "Ghana Financial Stability Council Reaffirms Joint Financial-Sector Cyber Threat Coordination Committee Plan",
+        "timestamp": "2027-01-02 03:48 +08:00",
+        "status": "ADVISORY",
+        "severity": "LOW",
+        "category": "Research & Policy",
+        "regions": [
+          "Ghana",
+          "Africa"
+        ],
+        "sectors": [
+          "Financial Services",
+          "Government"
+        ],
+        "summary": "Ghana’s Financial Stability Council reaffirmed plans for an interagency committee to coordinate cyber threat defense and intelligence sharing across financial regulators (no launch date specified).",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139086366839369990"
+          }
+        ]
+      },
+      {
+        "id": "breach-ddw-ubeeo-dutch-recruitment-shinyhunters-jan02",
+        "title": "Dutch Recruitment Platform Ubeeo Breached Across 250+ Employers (Police, Courts, NS); ShinyHunters Demands Ransom",
+        "timestamp": "2027-01-02 03:20 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Breaches & Incidents",
+        "isRansomware": true,
+        "regions": [
+          "Netherlands",
+          "Europe"
+        ],
+        "sectors": [
+          "HR & Enterprise SaaS",
+          "Government"
+        ],
+        "summary": "Attackers breached Dutch recruitment SaaS Ubeeo (serving >=250 employers including Dutch Police, courts, Chamber of Commerce, Albert Heijn franchises, and NS), potentially exposing tens of thousands of job applicant records; an extortionist claiming to be ShinyHunters demanded ransom.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139079441414246580"
+          }
+        ]
+      },
+      {
+        "id": "rdb-daily-ransomware-digest-27-victims-jan02",
+        "title": "Ransom-DB Daily Ransomware Digest: 27 Victims Led by LockBit (4), Wasp (4), BLACKLEDGER (3), Paradox (3) & Payload (3)",
+        "timestamp": "2027-01-02 03:01 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Research & Policy",
+        "isRansomware": true,
+        "regions": [
+          "Global",
+          "United States",
+          "Germany"
+        ],
+        "sectors": [
+          "Healthcare",
+          "Insurance",
+          "Food Distribution"
+        ],
+        "summary": "Ransom-DB's Jan 1 daily digest logged 27 leak-site victim listings led by LockBit (4), Wasp (4), BLACKLEDGER (3), Paradox (3), and Payload (3), with the US (11), Germany (3), and Australia (1) most targeted across healthcare, insurance brokerage, and food distribution.",
+        "cves": [],
+        "sources": [
+          {
             "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://www.ransom-db.com/live-updates"
+            "url": "https://x.com/Ransom_DB/status/2139074428742864901"
           }
         ]
       },
@@ -455,201 +1207,50 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
-        "id": "tr-rw-lockbit5-poste-italiane-jan02",
-        "title": "Transportation: Unverified Ransomware Claim — LockBit 5 Lists Italian Postal & Logistics Operator Poste Italiane",
-        "timestamp": "2027-01-02 01:11 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "HIGH",
-        "category": "Dark Web Claim",
-        "isRansomware": true,
-        "regions": [
-          "Italy",
-          "Europe"
-        ],
-        "sectors": [
-          "Transportation",
-          "Postal & Logistics",
-          "Financial Services"
-        ],
-        "summary": "LockBit 5 added Italian national postal, parcel logistics, and financial services group Poste Italiane (posteitaliane.it, ~46M customers) to its leak site with a countdown timer and no sample files or volume figures. Unverified threat-actor claim with no public confirmation from Poste Italiane.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2139046908131745993"
-          },
-          {
-            "name": "Hackmanac (@H4ckmanac)",
-            "url": "https://x.com/H4ckmanac/status/2139038344533234152"
-          },
-          {
-            "name": "RansomLook",
-            "url": "https://www.ransomlook.io/recent"
-          },
-          {
-            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
-            "url": "https://www.ransomware.live/"
-          },
-          {
-            "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://x.com/Ransom_DB/status/2139074428742864901"
-          }
-        ]
-      },
-      {
-        "id": "tr-tdwn-shree-transport-160k-leak-jan02",
-        "title": "Transportation: Unverified Dark Web Claim — 160K-Record Database Leak Linked to Indian Logistics Firm Shree Transport",
-        "timestamp": "2027-01-02 00:01 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "HIGH",
-        "category": "Dark Web Claim",
-        "regions": [
-          "India",
-          "Asia-Pacific"
-        ],
-        "sectors": [
-          "Transportation",
-          "Logistics & Road Freight"
-        ],
-        "summary": "An underground forum actor offered an 89 MB database (~160,000 rows) attributed to Indian logistics firm Shree Transport (shreetransport.co), with observed sample fields exposing user passwords, GSTN tax IDs, bank account/IFSC details, salary records, and vehicle dispatch logs (sample rows dated May 2020).",
-        "cves": [],
-        "sources": [
-          {
-            "name": "The Darkweb News (@TheDarkwebNews)",
-            "url": "https://x.com/TheDarkwebNews/status/2139029249419792680"
-          }
-        ]
-      },
-      {
-        "id": "tr-adj-ddw-aman-iraq-reshare-jan01",
-        "title": "Transportation (Adjacent): Unverified Dark Web Re-Share — Aman Iraq Database (10,700 Driver Records)",
-        "timestamp": "2027-01-01 11:29 +08:00",
+        "id": "dwi-anydesk-german-company-access-jan02",
+        "title": "Unverified Dark Web Claim: Actor Offers Unattended AnyDesk Local Admin Access to Unnamed German Firm",
+        "timestamp": "2027-01-02 02:48 +08:00",
         "status": "UNVERIFIED",
         "severity": "MEDIUM",
         "category": "Dark Web Claim",
-        "regions": [
-          "Iraq",
-          "Middle East"
-        ],
-        "sectors": [
-          "Government",
-          "Insurance",
-          "Driver Records & Licensing"
-        ],
-        "summary": "Forum account \"iraqosintw4\" circulated a free 58 MB archive allegedly from semi-governmental accreditation and insurance platform Aman Iraq containing ~16,900 member records, 10,700 driver records, 5,400 insurance accounts, and 133 staff accounts; likely a re-share of an October 2026 dump. Unverified claim.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2138839887843369184"
-          }
-        ]
-      },
-      {
-        "id": "tr-adj-rw-wasp-volvo-tacdis-jan01",
-        "title": "Transportation (Adjacent): Unverified Ransomware Claim — Wasp Lists Volvo Car Retail Solutions (TACDIS)",
-        "timestamp": "2027-01-01 10:38 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "MEDIUM",
-        "category": "Dark Web Claim",
-        "isRansomware": true,
-        "regions": [
-          "Sweden",
-          "Europe",
-          "Japan"
-        ],
-        "sectors": [
-          "Automotive Software",
-          "Dealer Management Systems"
-        ],
-        "summary": "Wasp listed Gothenburg-based Volvo Car Retail Solutions (TACDIS), a dealer and workshop management platform serving ~10,000 users across Sweden, Norway, and Japan (also supporting Renault, Dacia, and Ford dealers), with a Jan 15, 2027 deadline and no stated data volume. Unverified claim.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2138827191693566042"
-          },
-          {
-            "name": "RansomLook",
-            "url": "https://www.ransomlook.io//group/wasp"
-          },
-          {
-            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
-            "url": "https://www.ransomware.live/id/Vm9sdm8gQ2FyIFJldGFpbCBTb2x1dGlvbnMgKFRBQ0RJUylAV2FzcA"
-          },
-          {
-            "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://x.com/Ransom_DB/status/2138797763135508856"
-          }
-        ]
-      },
-      {
-        "id": "tr-adj-rw-n0n-aaa-northeast-jan01",
-        "title": "Transportation (Adjacent): Unverified Ransomware Claim — n0n Lists AAA Northeast (6.5M-Member Motor Club)",
-        "timestamp": "2027-01-01 06:41 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "MEDIUM",
-        "category": "Dark Web Claim",
-        "isRansomware": true,
-        "regions": [
-          "United States"
-        ],
-        "sectors": [
-          "Motor Club",
-          "Automotive Services"
-        ],
-        "summary": "Ransomware group n0n published US motor club AAA Northeast (northeast.aaa.com), which provides roadside assistance, driver training, travel, and insurance to 6.5M+ members. Unverified threat-actor claim.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://x.com/Ransom_DB/status/2138767564058587297"
-          }
-        ]
-      },
-      {
-        "id": "tr-adj-ddw-michelin-cyber-incident-jan01",
-        "title": "Transportation (Adjacent): Tire Maker Michelin Confirms Cybersecurity Incident Isolating Affected Information Systems",
-        "timestamp": "2027-01-01 23:00 +08:00",
-        "status": "CONFIRMED",
-        "severity": "HIGH",
-        "category": "Breaches & Incidents",
-        "regions": [
-          "France",
-          "Global"
-        ],
-        "sectors": [
-          "Automotive & Tire Manufacturing",
-          "Industrial Manufacturing"
-        ],
-        "summary": "Michelin announced it is handling a cybersecurity incident impacting part of its information systems. Upon detection, the tire manufacturer isolated affected systems; protective containment measures may disrupt some services while operations gradually return to normal.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2139014013673468012"
-          }
-        ]
-      },
-      {
-        "id": "tr-adj-rw-termite-aircraft-finance-germany-jan02",
-        "title": "Transportation (Adjacent): Unverified Ransomware Claim — Termite Lists Aviation Financer Aircraft Finance Germany",
-        "timestamp": "2027-01-02 02:16 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "HIGH",
-        "category": "Dark Web Claim",
-        "isRansomware": true,
         "regions": [
           "Germany",
           "Europe"
         ],
         "sectors": [
-          "Aviation Finance",
-          "Financial Services"
+          "Enterprise IT"
         ],
-        "summary": "Termite ransomware listed German aviation financing firm Aircraft Finance Germany on its leak site (indexed on Ransomware.live with an estimated Nov 30, 2026 attack date). Unverified threat-actor claim.",
+        "summary": "An initial access broker advertised alleged unattended AnyDesk local administrator access to a single host at an unnamed German company. Unverified claim.",
         "cves": [],
         "sources": [
+          {
+            "name": "Dark Web Informer (@DarkWebInformer)",
+            "url": "https://darkwebinformer.com/anydesk-admin-access-to-unnamed-german-company-allegedly-for-sale/"
+          }
+        ]
+      },
+      {
+        "id": "rw-wasp-axa-sigorta-turkey-jan02",
+        "title": "Unverified Ransomware Claim: Wasp Lists Turkish Insurer AXA Sigorta",
+        "timestamp": "2027-01-02 02:40 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Turkey",
+          "Europe"
+        ],
+        "sectors": [
+          "Insurance & Financial Services"
+        ],
+        "summary": "Wasp ransomware listed Turkish insurer AXA Sigorta on its leak site (indexed on RansomLook at 18:40 UTC and Ransomware.live at ~18:53 UTC). Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io/recent"
+          },
           {
             "name": "Ransomware.live (incl. map/HKG & map/AUS)",
             "url": "https://www.ransomware.live/"
@@ -680,193 +1281,6 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
-        "id": "rdb-circle-health-group-uk-outage-jan02",
-        "title": "UK Hospital Operator Circle Health Group Confirms Cyber Incident & IT Shutdown Amid Wasp Claim",
-        "timestamp": "2027-01-02 01:21 +08:00",
-        "status": "CONFIRMED",
-        "severity": "HIGH",
-        "category": "Breaches & Incidents",
-        "isRansomware": true,
-        "regions": [
-          "United Kingdom",
-          "Europe"
-        ],
-        "sectors": [
-          "Healthcare"
-        ],
-        "summary": "UK private hospital operator Circle Health Group confirmed a Dec 26 cyber incident forcing partial IT shutdowns that disrupted hospital phone lines and remote access to booking and patient records systems. Hospitals remain open while it investigates whether data was compromised; Wasp ransomware's leak-site claim remains unverified.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://x.com/Ransom_DB/status/2139049289800208574"
-          },
-          {
-            "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://x.com/Ransom_DB/status/2138764292052627955"
-          }
-        ]
-      },
-      {
-        "id": "ddw-michigan-wayne-county-court-cyberattack-jan02",
-        "title": "Michigan's Largest Circuit Court (Wayne County) Knocked Offline by Cyberattack, Halting Jury Trials",
-        "timestamp": "2027-01-02 00:50 +08:00",
-        "status": "CONFIRMED",
-        "severity": "HIGH",
-        "category": "Breaches & Incidents",
-        "regions": [
-          "United States"
-        ],
-        "sectors": [
-          "Government & Judiciary"
-        ],
-        "summary": "Wayne County's Third Judicial Circuit Court—Michigan's largest circuit court—suffered a holiday-closure cyberattack knocking its website, phone lines, and courtwide email offline and forcing the cancellation of all jury trials scheduled for Jan 4–15.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2139041614991356280"
-          }
-        ]
-      },
-      {
-        "id": "ddw-plaud-ai-aws-workspace-breach-jan01",
-        "title": "Plaud AI Voice Recorder Confirms Unauthorized AWS Storage Access Exposing Customer Workspace Files",
-        "timestamp": "2027-01-01 23:36 +08:00",
-        "status": "CONFIRMED",
-        "severity": "HIGH",
-        "category": "Breaches & Incidents",
-        "regions": [
-          "Global"
-        ],
-        "sectors": [
-          "Consumer Tech & AI"
-        ],
-        "summary": "AI voice recorder maker Plaud disclosed that an intruder accessed recordings, transcriptions, and AI summaries from a subset of customer workspaces after unauthorized activity was detected in part of its AWS cloud storage on Dec 15.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2139022888485212287"
-          }
-        ]
-      },
-      {
-        "id": "ddw-martha-root-40c3-voyeur-site-wipe-jan02",
-        "title": "Hacktivist \"Martha Root\" Claims 4.6 TB Wipe & Seizure of Illegal Hidden-Camera Site at 40C3",
-        "timestamp": "2027-01-02 02:00 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "LOW",
-        "category": "Breaches & Incidents",
-        "regions": [
-          "Germany",
-          "Global"
-        ],
-        "sectors": [
-          "Cybercrime & Law Enforcement"
-        ],
-        "summary": "At the 40C3 Chaos Communication Congress in Hamburg, a speaker using the alias \"Martha Root\" claimed to have breached, wiped ~4.6 TB of footage from, and seized a site selling hidden-camera videos of women; the account has not been independently verified.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2139059272851878204"
-          }
-        ]
-      },
-      {
-        "id": "hkej-ny-raise-act-ai-security-reporting-jan02",
-        "title": "New York State RAISE Act Takes Effect Requiring Frontier AI Labs to Report Major Security Incidents Within 72 Hours",
-        "timestamp": "2027-01-02 01:36 +08:00",
-        "status": "CONFIRMED",
-        "severity": "LOW",
-        "category": "Research & Policy",
-        "regions": [
-          "United States"
-        ],
-        "sectors": [
-          "AI & Regulatory"
-        ],
-        "summary": "New York State's Responsible AI Safety and Education (RAISE) Act took effect on Jan 1, mandating that registered frontier AI developers—including Anthropic, Google, Meta, Microsoft, OpenAI, and xAI—report major AI safety or security incidents within 72 hours.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "HKEJ",
-            "url": "https://www.hkej.com/instantnews/international/article/4605689/AI%E7%9B%A3%E7%AE%A1%E4%B8%A8%E7%BE%8E%E5%9C%8B%E7%B4%90%E7%B4%84%E5%B7%9E%E6%B3%95%E6%A1%88%E7%94%9F%E6%95%88+%E9%87%8D%E5%A4%A7%E5%AE%89%E5%85%A8%E4%BA%8B%E4%BB%B6%E9%A0%8872%E5%B0%8F%E6%99%82%E5%85%A7%E9%80%9A%E5%A0%B1"
-          }
-        ]
-      },
-      {
-        "id": "ithome-37signals-key-exposure-76k-jan01",
-        "title": "37signals Internal Key Exposed Over One Year Affecting ~76,000 Basecamp & HEY Accounts",
-        "timestamp": "2027-01-01 18:00 +08:00",
-        "status": "CONFIRMED",
-        "severity": "HIGH",
-        "category": "Breaches & Incidents",
-        "regions": [
-          "Global",
-          "United States"
-        ],
-        "sectors": [
-          "SaaS & Collaboration"
-        ],
-        "summary": "Software vendor 37signals disclosed that an internal key remained exposed for over a year, affecting roughly 76,000 Basecamp and HEY customer accounts.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "iThome Taiwan",
-            "url": "https://www.ithome.com.tw/news/181863"
-          }
-        ]
-      },
-      {
-        "id": "ithome-singapore-police-eservice-misconfig-jan01",
-        "title": "Singapore Police Force Discloses Two E-Service Misconfigurations Exposing 200+ Individuals' PII",
-        "timestamp": "2027-01-01 18:00 +08:00",
-        "status": "CONFIRMED",
-        "severity": "MEDIUM",
-        "category": "Breaches & Incidents",
-        "regions": [
-          "Singapore",
-          "Asia-Pacific"
-        ],
-        "sectors": [
-          "Government & Law Enforcement"
-        ],
-        "summary": "The Singapore Police Force disclosed configuration errors across two e-services that exposed personal data belonging to more than 200 individuals.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "iThome Taiwan",
-            "url": "https://www.ithome.com.tw/news/181864"
-          }
-        ]
-      },
-      {
-        "id": "ithome-groupib-uzbekistan-ai-exchange-jan01",
-        "title": "Group-IB Uncovers Jailbroken AI Agent Probing ~9,400 Hosts in Uzbekistan & Exploiting Unpatched Exchange",
-        "timestamp": "2027-01-01 18:00 +08:00",
-        "status": "CONFIRMED",
-        "severity": "HIGH",
-        "category": "Malware & Vulnerabilities",
-        "regions": [
-          "Uzbekistan",
-          "Central Asia"
-        ],
-        "sectors": [
-          "Cybersecurity Research",
-          "Enterprise IT"
-        ],
-        "summary": "Group-IB reported an incident in which attackers used a jailbroken AI agent to scan roughly 9,400 hosts in Uzbekistan and exploit unpatched Microsoft Exchange servers.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "iThome Taiwan",
-            "url": "https://www.ithome.com.tw/news/181860"
-          }
-        ]
-      },
-      {
         "id": "thw-ubiquiti-unifi-os-bulletin-075-jan02",
         "title": "Critical Ubiquiti UniFi OS Vulnerabilities Enable Session-Isolation Auth Bypass & Directory Takeover (CVE-2026-162355, CVE-2026-162356, CVE-2026-162357)",
         "timestamp": "2027-01-02 02:30 +08:00",
@@ -890,6 +1304,105 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "The Hacker Wire (@TheHackerWire)",
             "url": "https://x.com/TheHackerWire/status/2139066629208326290"
+          }
+        ]
+      },
+      {
+        "id": "rw-securotrop-crystal-claire-cosmetics-jan02",
+        "title": "Unverified Ransomware Claim: Securotrop Lists Crystal Claire Cosmetics (3.46 TB Claimed)",
+        "timestamp": "2027-01-02 02:20 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Retail & Manufacturing"
+        ],
+        "summary": "Securotrop ransomware listed cosmetics firm Crystal Claire Cosmetics on its leak site claiming 3,460 GB of data from an estimated Dec 4, 2026 attack (status: Awaiting). Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/"
+          }
+        ]
+      },
+      {
+        "id": "tr-adj-rw-termite-aircraft-finance-germany-jan02",
+        "title": "Transportation (Adjacent): Unverified Ransomware Claim — Termite Lists Aviation Financer Aircraft Finance Germany",
+        "timestamp": "2027-01-02 02:16 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Germany",
+          "Europe"
+        ],
+        "sectors": [
+          "Aviation Finance",
+          "Financial Services"
+        ],
+        "summary": "Termite ransomware listed German aviation financing firm Aircraft Finance Germany on its leak site (indexed on Ransomware.live with an estimated Nov 30, 2026 attack date). Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/"
+          }
+        ]
+      },
+      {
+        "id": "rw-termite-food-farms-wave-jan02",
+        "title": "Unverified Ransomware Claims: Termite Lists National Food NW & Bottomley Evergreens and Farms",
+        "timestamp": "2027-01-02 02:16 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States",
+          "Global"
+        ],
+        "sectors": [
+          "Agriculture & Food Production"
+        ],
+        "summary": "Termite ransomware listed National Food NW and Bottomley Evergreens and Farms alongside Aircraft Finance Germany on its leak site (indexed on Ransomware.live). Unverified threat-actor claims.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/"
+          }
+        ]
+      },
+      {
+        "id": "ddw-martha-root-40c3-voyeur-site-wipe-jan02",
+        "title": "Hacktivist \"Martha Root\" Claims 4.6 TB Wipe & Seizure of Illegal Hidden-Camera Site at 40C3",
+        "timestamp": "2027-01-02 02:00 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "LOW",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "Germany",
+          "Global"
+        ],
+        "sectors": [
+          "Cybercrime & Law Enforcement"
+        ],
+        "summary": "At the 40C3 Chaos Communication Congress in Hamburg, a speaker using the alias \"Martha Root\" claimed to have breached, wiped ~4.6 TB of footage from, and seized a site selling hidden-camera videos of women; the account has not been independently verified.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139059272851878204"
+          },
+          {
+            "name": "Sing Tao Headline",
+            "url": "https://www.stheadline.com/realtime-world/3654106/"
           }
         ]
       },
@@ -966,6 +1479,82 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
+        "id": "hk-rw-bluewhale-summmmer-jan01",
+        "title": "Hong Kong: Unverified Ransomware Claim — Bluewhale Lists summmmer.com on Ransomware.live HKG Map",
+        "timestamp": "2027-01-02 01:45 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Hong Kong",
+          "China"
+        ],
+        "sectors": [
+          "Retail & E-Commerce"
+        ],
+        "summary": "Bluewhale ransomware listed summmmer.com on its leak site (indexed on Ransomware.live's Hong Kong /map/HKG feed with an estimated Sept 27, 2026 attack date), describing it as a Hong Kong/China-based e-commerce operator posing as a US business. Unverified threat-actor claim with no public confirmation.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/map/HKG"
+          }
+        ]
+      },
+      {
+        "id": "rw-bluewhale-14-global-targets-jan02",
+        "title": "Unverified Ransomware Wave: Bluewhale Lists 14 Global Targets Across India, China, Europe & Americas",
+        "timestamp": "2027-01-02 01:45 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "India",
+          "China",
+          "Portugal",
+          "South Africa",
+          "Mexico",
+          "Spain"
+        ],
+        "sectors": [
+          "Healthcare",
+          "Education",
+          "Legal & Technology"
+        ],
+        "summary": "Alongside HKG-mapped summmmer.com, Bluewhale listed 14 targets on its leak site including Population Foundation of India (nrhmcommunityaction.org), two Indian schools, Chinese portal sddpf.org.cn, Portuguese law firm malacas.pt, Mainware Technologies (ZA), grabasa.mx, and ICOMUNICAT (ES). Unverified claims.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/"
+          }
+        ]
+      },
+      {
+        "id": "hkej-ny-raise-act-ai-security-reporting-jan02",
+        "title": "New York State RAISE Act Takes Effect Requiring Frontier AI Labs to Report Major Security Incidents Within 72 Hours",
+        "timestamp": "2027-01-02 01:36 +08:00",
+        "status": "CONFIRMED",
+        "severity": "LOW",
+        "category": "Research & Policy",
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "AI & Regulatory"
+        ],
+        "summary": "New York State's Responsible AI Safety and Education (RAISE) Act took effect on Jan 1, mandating that registered frontier AI developers—including Anthropic, Google, Meta, Microsoft, OpenAI, and xAI—report major AI safety or security incidents within 72 hours.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "HKEJ",
+            "url": "https://www.hkej.com/instantnews/international/article/4605689/AI%E7%9B%A3%E7%AE%A1%E4%B8%A8%E7%BE%8E%E5%9C%8B%E7%B4%90%E7%B4%84%E5%B7%9E%E6%B3%95%E6%A1%88%E7%94%9F%E6%95%88+%E9%87%8D%E5%A4%A7%E5%AE%89%E5%85%A8%E4%BA%8B%E4%BB%B6%E9%A0%8872%E5%B0%8F%E6%99%82%E5%85%A7%E9%80%9A%E5%A0%B1"
+          }
+        ]
+      },
+      {
         "id": "ddw-cisa-us-pqc-deprecated-crypto-guidance-jan02",
         "title": "CISA Joint US Government Guidance Urges Immediate Phase-Out of DSA, Deprecated DH & Non-P-384/P-521 ECC",
         "timestamp": "2027-01-02 01:32 +08:00",
@@ -989,174 +1578,54 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
-        "id": "dwi-prada-3m-customer-leak-claim-jan02",
-        "title": "Unverified Dark Web Claim: Actor Alleges 3M+ Prada Customer & Order Records Leaked",
-        "timestamp": "2027-01-02 00:57 +08:00",
-        "status": "UNVERIFIED",
+        "id": "rdb-circle-health-group-uk-outage-jan02",
+        "title": "UK Hospital Operator Circle Health Group Confirms Cyber Incident & IT Shutdown Amid Wasp Claim",
+        "timestamp": "2027-01-02 01:21 +08:00",
+        "status": "CONFIRMED",
         "severity": "HIGH",
-        "category": "Dark Web Claim",
+        "category": "Breaches & Incidents",
+        "isRansomware": true,
         "regions": [
-          "Italy",
-          "Global"
-        ],
-        "sectors": [
-          "Luxury Retail"
-        ],
-        "summary": "A dark web listing tracked by Dark Web Informer alleges a breach of luxury fashion house Prada exposing over 3 million customers across 2,806,403 order rows and 1,116,095 identity rows with addresses and order totals. Unverified claim.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Dark Web Informer (@DarkWebInformer)",
-            "url": "https://darkwebinformer.com/prada-data-breach-allegedly-exposes-over-3-million-customer-records/"
-          }
-        ]
-      },
-      {
-        "id": "dwi-saudi-zid-ecommerce-auction-jan02",
-        "title": "Unverified Dark Web Claim: Saudi E-Commerce Platform Zid Merchant Data & Live Keys Auctioned ($250,000)",
-        "timestamp": "2027-01-02 00:04 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "HIGH",
-        "category": "Dark Web Claim",
-        "regions": [
-          "Saudi Arabia",
-          "Middle East"
-        ],
-        "sectors": [
-          "E-Commerce & FinTech"
-        ],
-        "summary": "An extortion actor is allegedly auctioning 17,585 merchant records and claimed live payment/API keys attributed to Saudi e-commerce platform Zid for a $250,000 starting bid ($650,000 buy-now). Unverified claim.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Dark Web Informer (@DarkWebInformer)",
-            "url": "https://darkwebinformer.com/saudi-e-commerce-platform-zid-data-allegedly-auctioned-for-250000/"
-          }
-        ]
-      },
-      {
-        "id": "dwi-anydesk-german-company-access-jan02",
-        "title": "Unverified Dark Web Claim: Actor Offers Unattended AnyDesk Local Admin Access to Unnamed German Firm",
-        "timestamp": "2027-01-02 02:48 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "MEDIUM",
-        "category": "Dark Web Claim",
-        "regions": [
-          "Germany",
+          "United Kingdom",
           "Europe"
         ],
         "sectors": [
-          "Enterprise IT"
+          "Healthcare"
         ],
-        "summary": "An initial access broker advertised alleged unattended AnyDesk local administrator access to a single host at an unnamed German company. Unverified claim.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Dark Web Informer (@DarkWebInformer)",
-            "url": "https://darkwebinformer.com/anydesk-admin-access-to-unnamed-german-company-allegedly-for-sale/"
-          }
-        ]
-      },
-      {
-        "id": "tdwn-iran-paid-protest-infoops-jan02",
-        "title": "Unverified Dark Web Claim: Forum Actor Advertises Paid On-the-Ground Protest Footage & InfoOps in Iran (Jan 18–19)",
-        "timestamp": "2027-01-02 01:11 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "LOW",
-        "category": "Dark Web Claim",
-        "regions": [
-          "Iran",
-          "Middle East"
-        ],
-        "sectors": [
-          "Information Operations"
-        ],
-        "summary": "An underground cybercrime forum advertiser claimed to offer paid on-the-ground political mobilization and video recordings in Iran for Jan 18–19 for coordinated social media distribution. Unverified claim without pricing or proof.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "The Darkweb News (@TheDarkwebNews)",
-            "url": "https://x.com/TheDarkwebNews/status/2139046800724005161"
-          }
-        ]
-      },
-      {
-        "id": "rdb-daily-ransomware-digest-27-victims-jan02",
-        "title": "Ransom-DB Daily Ransomware Digest: 27 Victims Led by LockBit (4), Wasp (4), BLACKLEDGER (3), Paradox (3) & Payload (3)",
-        "timestamp": "2027-01-02 03:01 +08:00",
-        "status": "CONFIRMED",
-        "severity": "MEDIUM",
-        "category": "Research & Policy",
-        "isRansomware": true,
-        "regions": [
-          "Global",
-          "United States",
-          "Germany"
-        ],
-        "sectors": [
-          "Healthcare",
-          "Insurance",
-          "Logistics & Distribution"
-        ],
-        "summary": "Ransom-DB's Jan 1 daily digest logged 27 leak-site victim listings led by LockBit (4), Wasp (4), BLACKLEDGER (3), Paradox (3), and Payload (3), with the US (11), Germany (3), and Australia (1) most targeted across healthcare, insurance brokerage, and food distribution.",
+        "summary": "UK private hospital operator Circle Health Group confirmed a Dec 26 cyber incident forcing partial IT shutdowns that disrupted hospital phone lines and remote access to booking and patient records systems. Hospitals remain open while it investigates whether data was compromised; Wasp ransomware's leak-site claim remains unverified.",
         "cves": [],
         "sources": [
           {
             "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://x.com/Ransom_DB/status/2139074428742864901"
-          }
-        ]
-      },
-      {
-        "id": "ddw-2026-annual-ransomware-report-12515-jan01",
-        "title": "2026 Annual Ransomware Report: 12,515 Leak-Site Claims (+51% YoY) Across 209 Groups Led by Qilin (1,387)",
-        "timestamp": "2027-01-01 23:14 +08:00",
-        "status": "CONFIRMED",
-        "severity": "MEDIUM",
-        "category": "Research & Policy",
-        "isRansomware": true,
-        "regions": [
-          "Global",
-          "United States"
-        ],
-        "sectors": [
-          "Manufacturing",
-          "Professional Services"
-        ],
-        "summary": "Dark Web Intelligence reported 12,515 ransomware leak-site victim claims in 2026—up 51% from 8,302 in 2025—across 209 active groups led by Qilin (1,387) and The Gentlemen (1,290), peaking in December (2,194), with the US accounting for 38% of claims.",
-        "cves": [],
-        "sources": [
+            "url": "https://x.com/Ransom_DB/status/2139049289800208574"
+          },
           {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2139017525786481000"
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138764292052627955"
           }
         ]
       },
       {
-        "id": "rw-wasp-axa-sigorta-turkey-jan02",
-        "title": "Unverified Ransomware Claim: Wasp Lists Turkish Insurer AXA Sigorta",
-        "timestamp": "2027-01-02 02:40 +08:00",
+        "id": "au-dwi-rugby-xplorer-breach-jan02",
+        "title": "Australia: Unverified Dark Web Claim — Rugby Xplorer Database Allegedly Exposes 849,845 Users",
+        "timestamp": "2027-01-02 01:20 +08:00",
         "status": "UNVERIFIED",
         "severity": "HIGH",
         "category": "Dark Web Claim",
-        "isRansomware": true,
         "regions": [
-          "Turkey",
-          "Europe"
+          "Australia",
+          "New Zealand",
+          "United States"
         ],
         "sectors": [
-          "Insurance & Financial Services"
+          "Sports & Recreation"
         ],
-        "summary": "Wasp ransomware listed Turkish insurer AXA Sigorta on its leak site (indexed on RansomLook at 18:40 UTC and Ransomware.live at ~18:53 UTC). Unverified threat-actor claim.",
+        "summary": "An unverified dark web database listing attributed to Rugby Xplorer alleges exposure of 849,845 user records across 18 fields—including sensitive primary and secondary heritage attributes—impacting users across Australia, New Zealand, and the United States.",
         "cves": [],
         "sources": [
           {
-            "name": "RansomLook",
-            "url": "https://www.ransomlook.io/recent"
-          },
-          {
-            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
-            "url": "https://www.ransomware.live/"
+            "name": "Dark Web Informer (@DarkWebInformer)",
+            "url": "https://darkwebinformer.com/rugby-xplorer-data-breach-allegedly-exposes-849845-users/"
           }
         ]
       },
@@ -1186,6 +1655,167 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Ransomware.live (incl. map/HKG & map/AUS)",
             "url": "https://www.ransomware.live/"
+          }
+        ]
+      },
+      {
+        "id": "tr-rw-lockbit5-poste-italiane-jan02",
+        "title": "Transportation: Unverified Ransomware Claim — LockBit 5 Lists Italian Postal & Logistics Operator Poste Italiane",
+        "timestamp": "2027-01-02 01:11 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Italy",
+          "Europe"
+        ],
+        "sectors": [
+          "Transportation",
+          "Postal & Logistics",
+          "Financial Services"
+        ],
+        "summary": "LockBit 5 added Italian national postal, parcel logistics, and financial services group Poste Italiane (posteitaliane.it, ~46M customers) to its leak site with a countdown timer and no sample files or volume figures. Unverified threat-actor claim with no public confirmation from Poste Italiane.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139046908131745993"
+          },
+          {
+            "name": "Hackmanac (@H4ckmanac)",
+            "url": "https://x.com/H4ckmanac/status/2139038344533234152"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io/recent"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/"
+          },
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2139074428742864901"
+          }
+        ]
+      },
+      {
+        "id": "tdwn-iran-paid-protest-infoops-jan02",
+        "title": "Unverified Dark Web Claim: Forum Actor Advertises Paid On-the-Ground Protest Footage & InfoOps in Iran (Jan 18–19)",
+        "timestamp": "2027-01-02 01:11 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "LOW",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Iran",
+          "Middle East"
+        ],
+        "sectors": [
+          "Information Operations"
+        ],
+        "summary": "An underground cybercrime forum advertiser claimed to offer paid on-the-ground political mobilization and video recordings in Iran for Jan 18–19 for coordinated social media distribution. Unverified claim without pricing or proof.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "The Darkweb News (@TheDarkwebNews)",
+            "url": "https://x.com/TheDarkwebNews/status/2139046800724005161"
+          }
+        ]
+      },
+      {
+        "id": "dwi-prada-3m-customer-leak-claim-jan02",
+        "title": "Unverified Dark Web Claim: Actor Alleges 3M+ Prada Customer & Order Records Leaked",
+        "timestamp": "2027-01-02 00:57 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Italy",
+          "Global"
+        ],
+        "sectors": [
+          "Luxury Retail"
+        ],
+        "summary": "A dark web listing tracked by Dark Web Informer alleges a breach of luxury fashion house Prada exposing over 3 million customers across 2,806,403 order rows and 1,116,095 identity rows with addresses and order totals. Unverified claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Informer (@DarkWebInformer)",
+            "url": "https://darkwebinformer.com/prada-data-breach-allegedly-exposes-over-3-million-customer-records/"
+          }
+        ]
+      },
+      {
+        "id": "ddw-michigan-wayne-county-court-cyberattack-jan02",
+        "title": "Michigan's Largest Circuit Court (Wayne County) Knocked Offline by Cyberattack, Halting Jury Trials",
+        "timestamp": "2027-01-02 00:50 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Government & Judiciary"
+        ],
+        "summary": "Wayne County's Third Judicial Circuit Court—Michigan's largest circuit court—suffered a holiday-closure cyberattack knocking its website, phone lines, and courtwide email offline and forcing the cancellation of all jury trials scheduled for Jan 4–15.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139041614991356280"
+          }
+        ]
+      },
+      {
+        "id": "dwi-saudi-zid-ecommerce-auction-jan02",
+        "title": "Unverified Dark Web Claim: Saudi E-Commerce Platform Zid Merchant Data & Live Keys Auctioned ($250,000)",
+        "timestamp": "2027-01-02 00:04 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Saudi Arabia",
+          "Middle East"
+        ],
+        "sectors": [
+          "E-Commerce & FinTech"
+        ],
+        "summary": "An extortion actor is allegedly auctioning 17,585 merchant records and claimed live payment/API keys attributed to Saudi e-commerce platform Zid for a $250,000 starting bid ($650,000 buy-now). Unverified claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Informer (@DarkWebInformer)",
+            "url": "https://darkwebinformer.com/saudi-e-commerce-platform-zid-data-allegedly-auctioned-for-250000/"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139119905798602982"
+          }
+        ]
+      },
+      {
+        "id": "tr-tdwn-shree-transport-160k-leak-jan02",
+        "title": "Transportation: Unverified Dark Web Claim — 160K-Record Database Leak Linked to Indian Logistics Firm Shree Transport",
+        "timestamp": "2027-01-02 00:01 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "India",
+          "Asia-Pacific"
+        ],
+        "sectors": [
+          "Transportation",
+          "Logistics & Road Freight"
+        ],
+        "summary": "An underground forum actor offered an 89 MB database (~160,000 rows) attributed to Indian logistics firm Shree Transport (shreetransport.co), with observed sample fields exposing user passwords, GSTN tax IDs, bank account/IFSC details, salary records, and vehicle dispatch logs (sample rows dated May 2020).",
+        "cves": [],
+        "sources": [
+          {
+            "name": "The Darkweb News (@TheDarkwebNews)",
+            "url": "https://x.com/TheDarkwebNews/status/2139029249419792680"
           }
         ]
       },
@@ -1221,6 +1851,32 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
+        "id": "ddw-plaud-ai-aws-workspace-breach-jan01",
+        "title": "Plaud AI Voice Recorder Confirms Unauthorized AWS Storage Access Exposing Customer Workspace Files",
+        "timestamp": "2027-01-01 23:36 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Consumer Tech & AI"
+        ],
+        "summary": "AI voice recorder maker Plaud disclosed that an intruder accessed recordings, transcriptions, and AI summaries from a subset of customer workspaces after unauthorized activity was detected in part of its AWS cloud storage on Dec 15.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139022888485212287"
+          },
+          {
+            "name": "iTWire",
+            "url": "https://itwire.com/business-it-news/security/pyjamas-pills-and-private-meetings-the-peter-alexander-chemist-warehouse-and-plaud-hacks-carry-australias-breach-wave-into-2027"
+          }
+        ]
+      },
+      {
         "id": "rw-redpipe-15-hidden-victims-key-destroy-jan01",
         "title": "Unverified Ransomware Wave: New Group Redpipe Lists 15 Masked Victims With Key-Destruction Ultimatum",
         "timestamp": "2027-01-01 23:29 +08:00",
@@ -1236,7 +1892,7 @@ export const DIGEST_ARCHIVES = [
         "sectors": [
           "Multi-Sector"
         ],
-        "summary": "New ransomware group Redpipe listed 13–15 masked victims across Russia (incl. sportbet.ru), Italy (seccosistemi.it), and unknown regions, threatening to permanently destroy decryption keys rather than leak files when timers expire. Unverified claims.",
+        "summary": "New ransomware group Redpipe listed 13–15 masked victims across Russia (incl. sportbet.ru), Italy (seccosistemi.it), and unknown regions, threatening to permanently destroy decryption keys rather than leak files when timers expire. Unverified claims. DailyDarkWeb also highlighted Redpipe listing Italian manufacturer Secco Sistemi (seccosistemi.it) under its key-destruction ultimatum.",
         "cves": [],
         "sources": [
           {
@@ -1250,6 +1906,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Ransomware.live (incl. map/HKG & map/AUS)",
             "url": "https://www.ransomware.live/"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139109720493326763"
           }
         ]
       },
@@ -1280,185 +1940,51 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
-        "id": "rw-securotrop-crystal-claire-cosmetics-jan02",
-        "title": "Unverified Ransomware Claim: Securotrop Lists Crystal Claire Cosmetics (3.46 TB Claimed)",
-        "timestamp": "2027-01-02 02:20 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "MEDIUM",
-        "category": "Dark Web Claim",
-        "isRansomware": true,
-        "regions": [
-          "Global"
-        ],
-        "sectors": [
-          "Retail & Manufacturing"
-        ],
-        "summary": "Securotrop ransomware listed cosmetics firm Crystal Claire Cosmetics on its leak site claiming 3,460 GB of data from an estimated Dec 4, 2026 attack (status: Awaiting). Unverified threat-actor claim.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
-            "url": "https://www.ransomware.live/"
-          }
-        ]
-      },
-      {
-        "id": "rw-termite-food-farms-wave-jan02",
-        "title": "Unverified Ransomware Claims: Termite Lists National Food NW & Bottomley Evergreens and Farms",
-        "timestamp": "2027-01-02 02:16 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "MEDIUM",
-        "category": "Dark Web Claim",
-        "isRansomware": true,
-        "regions": [
-          "United States",
-          "Global"
-        ],
-        "sectors": [
-          "Agriculture & Food Production"
-        ],
-        "summary": "Termite ransomware listed National Food NW and Bottomley Evergreens and Farms alongside Aircraft Finance Germany on its leak site (indexed on Ransomware.live). Unverified threat-actor claims.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
-            "url": "https://www.ransomware.live/"
-          }
-        ]
-      },
-      {
-        "id": "rw-bluewhale-14-global-targets-jan02",
-        "title": "Unverified Ransomware Wave: Bluewhale Lists 14 Global Targets Across India, China, Europe & Americas",
-        "timestamp": "2027-01-02 01:45 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "HIGH",
-        "category": "Dark Web Claim",
-        "isRansomware": true,
-        "regions": [
-          "India",
-          "China",
-          "Portugal",
-          "South Africa",
-          "Mexico",
-          "Spain"
-        ],
-        "sectors": [
-          "Healthcare",
-          "Education",
-          "Legal & Technology"
-        ],
-        "summary": "Alongside HKG-mapped summmmer.com, Bluewhale listed 14 targets on its leak site including Population Foundation of India (nrhmcommunityaction.org), two Indian schools, Chinese portal sddpf.org.cn, Portuguese law firm malacas.pt, Mainware Technologies (ZA), grabasa.mx, and ICOMUNICAT (ES). Unverified claims.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
-            "url": "https://www.ransomware.live/"
-          }
-        ]
-      },
-      {
-        "id": "reuters-a2a-italian-utility-ai-attack-jan01",
-        "title": "Italian Utility A2A Confirms Customer Data Stolen in AI-Assisted Cyberattack",
-        "timestamp": "2027-01-01 22:56 +08:00",
-        "status": "CONFIRMED",
-        "severity": "HIGH",
-        "category": "Breaches & Incidents",
-        "regions": [
-          "Italy",
-          "Europe"
-        ],
-        "sectors": [
-          "Energy & Utilities",
-          "Critical Infrastructure"
-        ],
-        "summary": "Italian utility A2A S.p.A. disclosed that hackers using artificial intelligence stole customer names, tax identification numbers, and contact details during a Dec 24 cyberattack hitting servers behind a2a.it, its customer portal, and the MyA2A app, forcing online service suspensions.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Reuters",
-            "url": "https://www.reuters.com/legal/litigation/italian-utility-a2a-says-customer-data-stolen-ai-assisted-cyberattack-2027-01-01/"
-          }
-        ]
-      },
-      {
-        "id": "ddw-germany-cdu-plus-network-hijack-jan01",
-        "title": "Germany's CDU Takes \"CDU plus\" Member Network Offline Following New Year's Eve Hijack",
-        "timestamp": "2027-01-01 21:53 +08:00",
+        "id": "ddw-2026-annual-ransomware-report-12515-jan01",
+        "title": "2026 Annual Ransomware Report: 12,515 Leak-Site Claims (+51% YoY) Across 209 Groups Led by Qilin (1,387)",
+        "timestamp": "2027-01-01 23:14 +08:00",
         "status": "CONFIRMED",
         "severity": "MEDIUM",
-        "category": "Breaches & Incidents",
+        "category": "Research & Policy",
+        "isRansomware": true,
         "regions": [
-          "Germany",
-          "Europe"
+          "Global",
+          "United States"
         ],
         "sectors": [
-          "Government & Politics"
+          "Manufacturing",
+          "Professional Services"
         ],
-        "summary": "Germany's Christian Democratic Union (CDU) took its internal \"CDU plus\" member network offline and notified authorities after attackers hijacked the platform on New Year's Eve to post unauthorized messages in the names of local party branches.",
+        "summary": "Dark Web Intelligence reported 12,515 ransomware leak-site victim claims in 2026—up 51% from 8,302 in 2025—across 209 active groups led by Qilin (1,387) and The Gentlemen (1,290), peaking in December (2,194), with the US accounting for 38% of claims.",
         "cves": [],
         "sources": [
           {
             "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2138997024951296489"
+            "url": "https://x.com/DailyDarkWeb/status/2139017525786481000"
           }
         ]
       },
       {
-        "id": "ddw-rabobank-savings-freeze-cyber-threat-jan01",
-        "title": "Dutch Bank Rabobank Freezes Savings Account Changes Over \"Ongoing Cyber Threat\"",
-        "timestamp": "2027-01-01 20:50 +08:00",
+        "id": "tr-adj-ddw-michelin-cyber-incident-jan01",
+        "title": "Transportation (Adjacent): Tire Maker Michelin Confirms Cybersecurity Incident Isolating Affected Information Systems",
+        "timestamp": "2027-01-01 23:00 +08:00",
         "status": "CONFIRMED",
         "severity": "HIGH",
         "category": "Breaches & Incidents",
         "regions": [
-          "Netherlands",
-          "Europe"
-        ],
-        "sectors": [
-          "Financial Services",
-          "Banking"
-        ],
-        "summary": "Major Dutch bank Rabobank froze opening or modifying savings accounts due to what it described as an \"ongoing cyber threat,\" while deposits and withdrawals remain active. It follows similar defensive restrictions across Dutch banks this week including ASN Bank, Ayvens, NIBC, and BNG.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2138981076743700577"
-          },
-          {
-            "name": "The Cyber Security Hub (@TheCyberSecHub)",
-            "url": "https://x.com/TheCyberSecHub/status/2139050737032217072"
-          }
-        ]
-      },
-      {
-        "id": "reuters-binance-wallet-relay-protocol-jan01",
-        "title": "Binance Wallet Suspends Relay Protocol Cross-Chain Routes After Security Incident Drains Custodial Contracts",
-        "timestamp": "2027-01-01 19:54 +08:00",
-        "status": "CONFIRMED",
-        "severity": "HIGH",
-        "category": "Breaches & Incidents",
-        "regions": [
+          "France",
           "Global"
         ],
         "sectors": [
-          "Cryptocurrency & Web3",
-          "Financial Services"
+          "Automotive & Tire Manufacturing",
+          "Industrial Manufacturing"
         ],
-        "summary": "Binance Wallet suspended Relay Protocol cross-chain routes and blacklisted associated contracts after a security incident drained funds in Relay's custodial contracts and halted Relay operations across supported blockchains. Binance reported no Binance Wallet bridge user losses.",
+        "summary": "Michelin announced it is handling a cybersecurity incident impacting part of its information systems. Upon detection, the tire manufacturer isolated affected systems; protective containment measures may disrupt some services while operations gradually return to normal.",
         "cves": [],
         "sources": [
           {
-            "name": "Reuters",
-            "url": "https://www.reuters.com/business/finance/binance-wallet-suspends-crypto-relay-services-after-security-incident-2027-01-01/"
-          },
-          {
             "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2139036319346983214"
-          },
-          {
-            "name": "HKEJ",
-            "url": "https://www.hkej.com/instantnews/international/article/4605680/%E8%B7%A8%E9%8F%88%E6%9C%8D%E5%8B%99Relay+Protocol%E9%81%AD%E9%BB%91%E5%AE%A2%E6%94%BB%E6%93%8A+%E5%B9%A3%E5%AE%89%E5%B0%81%E9%8E%96%E6%8E%88%E6%AC%8A"
+            "url": "https://x.com/DailyDarkWeb/status/2139014013673468012"
           }
         ]
       },
@@ -1488,73 +2014,26 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
-        "id": "thw-uvdesk-core-email-rce-cve-2026-162078-jan01",
-        "title": "Critical UVdesk core-framework Unauthenticated M365 Email Attachment Path Traversal Enables RCE (CVE-2026-162078)",
-        "timestamp": "2027-01-01 22:15 +08:00",
-        "status": "ADVISORY",
-        "severity": "CRITICAL",
-        "category": "Vulnerability & Malware",
-        "regions": [
-          "Global"
-        ],
-        "sectors": [
-          "Enterprise Software",
-          "Helpdesk & SaaS"
-        ],
-        "summary": "NVD and The Hacker Wire highlighted CVE-2026-162078 (CVSS 3.1 9.8 Critical / CVSS 4.0 9.3, CWE-22, EPSS 1.31%), a path traversal flaw in UVdesk core-framework <= 1.1.7 TicketService::saveThreadEmailAttachments() letting unauthenticated attackers email ../ attachment filenames to drop PHP webshells into the web root.",
-        "cves": [
-          "CVE-2026-162078"
-        ],
-        "sources": [
-          {
-            "name": "The Hacker Wire (@TheHackerWire)",
-            "url": "https://x.com/TheHackerWire/status/2139002454121283702"
-          }
-        ]
-      },
-      {
-        "id": "sans-isc-software-impersonation-malware-jan01",
-        "title": "SANS ISC Tracks New Software-Company Impersonation Site Distributing Malware",
-        "timestamp": "2027-01-01 21:20 +08:00",
-        "status": "RESEARCH",
-        "severity": "MEDIUM",
-        "category": "Vulnerability & Malware",
-        "regions": [
-          "Global"
-        ],
-        "sectors": [
-          "Cross-Sector",
-          "Malware Delivery"
-        ],
-        "summary": "SANS Internet Storm Center published a Jan 1 handler diary documenting another malicious website impersonating a legitimate software vendor to distribute malware installers.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "SANS ISC",
-            "url": "https://isc.sans.edu/diary/rss/33666"
-          }
-        ]
-      },
-      {
-        "id": "sw-vmware-vcenter-third-exploited-flaw-jan01",
-        "title": "SecurityWeek: Third VMware vCenter Flaw Flagged as Exploited in Two Months",
-        "timestamp": "2027-01-01 20:00 +08:00",
+        "id": "reuters-a2a-italian-utility-ai-attack-jan01",
+        "title": "Italian Utility A2A Confirms Customer Data Stolen in AI-Assisted Cyberattack",
+        "timestamp": "2027-01-01 22:56 +08:00",
         "status": "CONFIRMED",
         "severity": "HIGH",
-        "category": "Vulnerability & Malware",
+        "category": "Breaches & Incidents",
         "regions": [
-          "Global"
+          "Italy",
+          "Europe"
         ],
         "sectors": [
-          "Virtualization & Cloud Infrastructure",
-          "Enterprise IT"
+          "Energy & Utilities",
+          "Critical Infrastructure"
         ],
-        "summary": "SecurityWeek highlighted via X.com that a third VMware vCenter Server vulnerability has been flagged as actively exploited within two months, underscoring urgent patching for enterprise virtualization management planes.",
+        "summary": "Italian utility A2A S.p.A. disclosed that hackers using artificial intelligence stole customer names, tax identification numbers, and contact details during a Dec 24 cyberattack hitting servers behind a2a.it, its customer portal, and the MyA2A app, forcing online service suspensions.",
         "cves": [],
         "sources": [
           {
-            "name": "SecurityWeek (@SecurityWeek)",
-            "url": "https://x.com/SecurityWeek/status/2138968488651772404"
+            "name": "Reuters",
+            "url": "https://www.reuters.com/legal/litigation/italian-utility-a2a-says-customer-data-stolen-ai-assisted-cyberattack-2027-01-01/"
           }
         ]
       },
@@ -1583,6 +2062,116 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
+        "id": "rw-payload-springer-gmbh-jan01",
+        "title": "Unverified Ransomware Claim: Payload Lists German Stainless Steel Firm Springer GmbH",
+        "timestamp": "2027-01-01 22:40 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Germany",
+          "Europe"
+        ],
+        "sectors": [
+          "Manufacturing",
+          "Industrial Metals"
+        ],
+        "summary": "Payload ransomware listed German stainless steel manufacturer Springer GmbH on its leak tracker (observed on Ransom-DB live updates). Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://www.ransom-db.com/live-updates"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139113862322417908"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/U3ByaW5nZXIgR21iSEBwYXlsb2Fk"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io/recent"
+          }
+        ]
+      },
+      {
+        "id": "rw-payload-rump-strahlanlagen-jan01",
+        "title": "Unverified Ransomware Claim: Payload Lists German Engineering Firm Rump Strahlanlagen GmbH & Co. KG",
+        "timestamp": "2027-01-01 22:39 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Germany",
+          "Europe"
+        ],
+        "sectors": [
+          "Manufacturing",
+          "Industrial Engineering"
+        ],
+        "summary": "Payload ransomware listed Salzkotten, Germany-based industrial shot-blasting machinery manufacturer Rump Strahlanlagen GmbH & Co. KG on Ransom-DB live updates. Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://www.ransom-db.com/live-updates"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139114816082219504"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/UlVNUCBTVFJBSExBTkxBR0VOIEdtYkggJiBDby4gS0dAcGF5bG9hZA"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io/recent"
+          }
+        ]
+      },
+      {
+        "id": "rw-payload-isogroupe-luxembourg-jan01",
+        "title": "Unverified Ransomware Claim: Payload Lists Luxembourg Construction Group Isogroupe",
+        "timestamp": "2027-01-01 22:38 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Luxembourg",
+          "Europe"
+        ],
+        "sectors": [
+          "Construction & Engineering"
+        ],
+        "summary": "Payload ransomware listed Soleuvre, Luxembourg-based construction holding group Isogroupe (isogroupe.lu) on Ransom-DB live updates. Unverified threat-actor claim. Confirmed also on Ransomware.live, RansomLook, and DailyDarkWeb (ISOGROUPE previously disclosed a Dec 27-28 cyberattack to CNPD/CIRCL).",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://www.ransom-db.com/live-updates"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139115079551619575"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/SVNPR1JPVVBFQHBheWxvYWQ"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io/recent"
+          }
+        ]
+      },
+      {
         "id": "tdwn-kasikornbank-thailand-uat-cloud-keys-jan01",
         "title": "Unverified Dark Web Claim: Kasikornbank Thailand UAT Data, AWS/Google Keys & 1,223 Internal Hostnames Leaked",
         "timestamp": "2027-01-01 22:28 +08:00",
@@ -1607,6 +2196,104 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "The Darkweb News (@TheDarkwebNews)",
             "url": "https://x.com/TheDarkwebNews/status/2139063582361026905"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139119595881423272"
+          }
+        ]
+      },
+      {
+        "id": "hub-ciso-pay-surges-50pct-ai-threats-jan01",
+        "title": "Top Cybersecurity Chief Compensation Surges 50% Amid Escalating AI Threats (FT)",
+        "timestamp": "2027-01-01 22:20 +08:00",
+        "status": "RESEARCH",
+        "severity": "LOW",
+        "category": "Research & Policy",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cybersecurity Governance",
+          "Executive Leadership"
+        ],
+        "summary": "The Cyber Security Hub shared Financial Times reporting that compensation packages for senior cybersecurity chiefs have surged 50% as boards respond to escalating AI-enabled cyber threats.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "The Cyber Security Hub (@TheCyberSecHub)",
+            "url": "https://x.com/TheCyberSecHub/status/2139003866469535756"
+          }
+        ]
+      },
+      {
+        "id": "thw-uvdesk-core-email-rce-cve-2026-162078-jan01",
+        "title": "Critical UVdesk core-framework Unauthenticated M365 Email Attachment Path Traversal Enables RCE (CVE-2026-162078)",
+        "timestamp": "2027-01-01 22:15 +08:00",
+        "status": "ADVISORY",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Enterprise Software",
+          "Helpdesk & SaaS"
+        ],
+        "summary": "NVD and The Hacker Wire highlighted CVE-2026-162078 (CVSS 3.1 9.8 Critical / CVSS 4.0 9.3, CWE-22, EPSS 1.31%), a path traversal flaw in UVdesk core-framework <= 1.1.7 TicketService::saveThreadEmailAttachments() letting unauthenticated attackers email ../ attachment filenames to drop PHP webshells into the web root.",
+        "cves": [
+          "CVE-2026-162078"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://x.com/TheHackerWire/status/2139002454121283702"
+          }
+        ]
+      },
+      {
+        "id": "ddw-post-quantum-password-managers-preprint-jan01",
+        "title": "Research Preprint: \"Post-Quantum\" Layers in 1Password, Proton Pass, NordPass & Apple Managers Still Expose Vault Keys via Classical RSA/ECC",
+        "timestamp": "2027-01-01 22:14 +08:00",
+        "status": "RESEARCH",
+        "severity": "MEDIUM",
+        "category": "Research & Policy",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cryptography",
+          "Identity & Password Managers"
+        ],
+        "summary": "A cryptographic preprint (arXiv:2612.50981) auditing 18 password managers found that designs in 1Password, Proton Pass, NordPass, Passbolt, Padloc, and Apple still allow private vault keys to be recovered via classical public-key paths alongside post-quantum layers, leaving harvested vaults exposed to future quantum decryption.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139002315948400692"
+          }
+        ]
+      },
+      {
+        "id": "rw-paradox-censored-t-double-star-jan01",
+        "title": "Unverified Ransomware Claim: Paradox Lists Unidentified/Censored Target (\"T**\")",
+        "timestamp": "2027-01-01 22:05 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "LOW",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Unidentified"
+        ],
+        "summary": "Paradox posted a redacted/censored target (\"T**\") tracked on Ransom-DB live updates (~1 hour prior to 23:05 HKT check). Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://www.ransom-db.com/live-updates"
           }
         ]
       },
@@ -1629,6 +2316,29 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "The Darkweb News (@TheDarkwebNews)",
             "url": "https://x.com/TheDarkwebNews/status/2138997274059346410"
+          }
+        ]
+      },
+      {
+        "id": "ddw-germany-cdu-plus-network-hijack-jan01",
+        "title": "Germany's CDU Takes \"CDU plus\" Member Network Offline Following New Year's Eve Hijack",
+        "timestamp": "2027-01-01 21:53 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "Germany",
+          "Europe"
+        ],
+        "sectors": [
+          "Government & Politics"
+        ],
+        "summary": "Germany's Christian Democratic Union (CDU) took its internal \"CDU plus\" member network offline and notified authorities after attackers hijacked the platform on New Year's Eve to post unauthorized messages in the names of local party branches.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138997024951296489"
           }
         ]
       },
@@ -1707,6 +2417,59 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Dark Web Informer (@DarkWebInformer)",
             "url": "https://darkwebinformer.com/cizhen-health-data-breach-allegedly-exposes-5997-doctors-in-china/"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139118368183513186"
+          }
+        ]
+      },
+      {
+        "id": "ddw-daily-threat-landscape-jan01",
+        "title": "Daily Threat Landscape (Jan 1): HaloPSA KEV, 21 Critical/Exploited CVEs & 10 Ransomware Claims",
+        "timestamp": "2027-01-01 21:32 +08:00",
+        "status": "RESEARCH",
+        "severity": "LOW",
+        "category": "Research & Policy",
+        "isRansomware": true,
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Threat Intelligence"
+        ],
+        "summary": "Dark Web Intelligence's Jan 1 daily threat roundup logged 1 new CISA KEV entry (HaloPSA CVE-2026-160777), 21 critical or exploited CVEs, and 10 ransomware claims led by Wasp and Osiris (2 each).",
+        "cves": [
+          "CVE-2026-160777"
+        ],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138991749074702487"
+          }
+        ]
+      },
+      {
+        "id": "sans-isc-software-impersonation-malware-jan01",
+        "title": "SANS ISC Tracks New Software-Company Impersonation Site Distributing Malware",
+        "timestamp": "2027-01-01 21:20 +08:00",
+        "status": "RESEARCH",
+        "severity": "MEDIUM",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Malware Delivery"
+        ],
+        "summary": "SANS Internet Storm Center published a Jan 1 handler diary documenting another malicious website impersonating a legitimate software vendor to distribute malware installers.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "SANS ISC",
+            "url": "https://isc.sans.edu/diary/rss/33666"
           }
         ]
       },
@@ -1730,6 +2493,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "The Darkweb News (@TheDarkwebNews)",
             "url": "https://x.com/TheDarkwebNews/status/2138986822940213656"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139118973367013660"
           }
         ]
       },
@@ -1758,6 +2525,57 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
+        "id": "ddw-rabobank-savings-freeze-cyber-threat-jan01",
+        "title": "Dutch Bank Rabobank Freezes Savings Account Changes Over \"Ongoing Cyber Threat\"",
+        "timestamp": "2027-01-01 20:50 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "Netherlands",
+          "Europe"
+        ],
+        "sectors": [
+          "Financial Services",
+          "Banking"
+        ],
+        "summary": "Major Dutch bank Rabobank froze opening or modifying savings accounts due to what it described as an \"ongoing cyber threat,\" while deposits and withdrawals remain active. It follows similar defensive restrictions across Dutch banks this week including ASN Bank, Ayvens, NIBC, and BNG.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138981076743700577"
+          },
+          {
+            "name": "The Cyber Security Hub (@TheCyberSecHub)",
+            "url": "https://x.com/TheCyberSecHub/status/2139050737032217072"
+          }
+        ]
+      },
+      {
+        "id": "sw-in-other-news-anthropic-starlink-backdoor-jan01",
+        "title": "SecurityWeek Roundup: Anthropic Foils Cyberattacks, $100K Starlink Hack & Linux Backdoor",
+        "timestamp": "2027-01-01 20:30 +08:00",
+        "status": "RESEARCH",
+        "severity": "LOW",
+        "category": "Research & Policy",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "AI & Satellite Security"
+        ],
+        "summary": "SecurityWeek shared its weekly roundup via X.com covering Anthropic cyberattack disruptions, a $100K Starlink hack, a Linux backdoor, a suspected ZeroTier zero-day breach, and Google cryptanalysis safeguards.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "SecurityWeek (@SecurityWeek)",
+            "url": "https://x.com/SecurityWeek/status/2138976032762069409"
+          }
+        ]
+      },
+      {
         "id": "ddw-serbia-esdnevnik-euprava-nco-group-jan01",
         "title": "Unverified Dark Web Claim: NCO GROUP Sells Serbia School e-Diary (moj.esdnevnik.rs) & eUprava Data",
         "timestamp": "2027-01-01 20:28 +08:00",
@@ -1778,6 +2596,68 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Dark Web Intelligence (@DailyDarkWeb)",
             "url": "https://x.com/DailyDarkWeb/status/2138975749746958407"
+          }
+        ]
+      },
+      {
+        "id": "rw-eclipse-rishabh-instruments-jan01",
+        "title": "Unverified Ransomware Claim: Eclipse Lists Indian Manufacturer Rishabh Instruments Pvt",
+        "timestamp": "2027-01-01 20:23 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "India",
+          "Asia-Pacific"
+        ],
+        "sectors": [
+          "Manufacturing",
+          "Electrical Instruments"
+        ],
+        "summary": "Eclipse ransomware listed Indian electrical instrumentation manufacturer Rishabh Instruments Pvt (rishabh.co.in) on its leak site, tracked by both Ransomware.live (12:23 UTC) and Ransom-DB. Unverified threat-actor claim. DailyDarkWeb reported Eclipse claims 200 GB of databases, finance/accounting records, employee data, and contracts.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/UmlzaGFiaCBJbnN0cnVtZW50cyBQdnRARWNsaXBzZQ"
+          },
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://www.ransom-db.com/live-updates"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139113609531933103"
+          }
+        ]
+      },
+      {
+        "id": "tr-rw-eclipse-yusen-terminals-yti-jan01",
+        "title": "Transportation: Unverified Ransomware Claim — Eclipse Lists Marine Cargo Operator Yusen Terminals LLC (YTI)",
+        "timestamp": "2027-01-01 20:22 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Transportation",
+          "Maritime & Ports",
+          "Logistics & Supply Chain"
+        ],
+        "summary": "Ransomware group Eclipse listed US marine cargo terminal operator Yusen Terminals LLC (yti.com) on its leak site (indexed on Ransomware.live at 12:22 UTC and Ransom-DB live updates). Unverified threat-actor claim with no public company confirmation.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/WVRJQEVjbGlwc2U"
+          },
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://www.ransom-db.com/live-updates"
           }
         ]
       },
@@ -1833,6 +2713,60 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
+        "id": "sw-vmware-vcenter-third-exploited-flaw-jan01",
+        "title": "SecurityWeek: Third VMware vCenter Flaw Flagged as Exploited in Two Months",
+        "timestamp": "2027-01-01 20:00 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Virtualization & Cloud Infrastructure",
+          "Enterprise IT"
+        ],
+        "summary": "SecurityWeek highlighted via X.com that a third VMware vCenter Server vulnerability has been flagged as actively exploited within two months, underscoring urgent patching for enterprise virtualization management planes.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "SecurityWeek (@SecurityWeek)",
+            "url": "https://x.com/SecurityWeek/status/2138968488651772404"
+          }
+        ]
+      },
+      {
+        "id": "reuters-binance-wallet-relay-protocol-jan01",
+        "title": "Binance Wallet Suspends Relay Protocol Cross-Chain Routes After Security Incident Drains Custodial Contracts",
+        "timestamp": "2027-01-01 19:54 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cryptocurrency & Web3",
+          "Financial Services"
+        ],
+        "summary": "Binance Wallet suspended Relay Protocol cross-chain routes and blacklisted associated contracts after a security incident drained funds in Relay's custodial contracts and halted Relay operations across supported blockchains. Binance reported no Binance Wallet bridge user losses.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/business/finance/binance-wallet-suspends-crypto-relay-services-after-security-incident-2027-01-01/"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139036319346983214"
+          },
+          {
+            "name": "HKEJ",
+            "url": "https://www.hkej.com/instantnews/international/article/4605680/%E8%B7%A8%E9%8F%88%E6%9C%8D%E5%8B%99Relay+Protocol%E9%81%AD%E9%BB%91%E5%AE%A2%E6%94%BB%E6%93%8A+%E5%B9%A3%E5%AE%89%E5%B0%81%E9%8E%96%E6%8E%88%E6%AC%8A"
+          }
+        ]
+      },
+      {
         "id": "tdwn-venezuela-mpps-health-worker-registry-jan01",
         "title": "Unverified Dark Web Claim: Venezuela MPPS Health Worker Registry Leaked Free Underground",
         "timestamp": "2027-01-01 19:48 +08:00",
@@ -1857,274 +2791,25 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
-        "id": "rw-payload-springer-gmbh-jan01",
-        "title": "Unverified Ransomware Claim: Payload Lists German Stainless Steel Firm Springer GmbH",
-        "timestamp": "2027-01-01 22:40 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "MEDIUM",
-        "category": "Dark Web Claim",
-        "isRansomware": true,
-        "regions": [
-          "Germany",
-          "Europe"
-        ],
-        "sectors": [
-          "Manufacturing",
-          "Industrial Metals"
-        ],
-        "summary": "Payload ransomware listed German stainless steel manufacturer Springer GmbH on its leak tracker (observed on Ransom-DB live updates). Unverified threat-actor claim.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://www.ransom-db.com/live-updates"
-          }
-        ]
-      },
-      {
-        "id": "rw-payload-rump-strahlanlagen-jan01",
-        "title": "Unverified Ransomware Claim: Payload Lists German Engineering Firm Rump Strahlanlagen GmbH & Co. KG",
-        "timestamp": "2027-01-01 22:39 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "MEDIUM",
-        "category": "Dark Web Claim",
-        "isRansomware": true,
-        "regions": [
-          "Germany",
-          "Europe"
-        ],
-        "sectors": [
-          "Manufacturing",
-          "Industrial Engineering"
-        ],
-        "summary": "Payload ransomware listed Salzkotten, Germany-based industrial shot-blasting machinery manufacturer Rump Strahlanlagen GmbH & Co. KG on Ransom-DB live updates. Unverified threat-actor claim.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://www.ransom-db.com/live-updates"
-          }
-        ]
-      },
-      {
-        "id": "rw-payload-isogroupe-luxembourg-jan01",
-        "title": "Unverified Ransomware Claim: Payload Lists Luxembourg Construction Group Isogroupe",
-        "timestamp": "2027-01-01 22:38 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "MEDIUM",
-        "category": "Dark Web Claim",
-        "isRansomware": true,
-        "regions": [
-          "Luxembourg",
-          "Europe"
-        ],
-        "sectors": [
-          "Construction & Engineering"
-        ],
-        "summary": "Payload ransomware listed Soleuvre, Luxembourg-based construction holding group Isogroupe (isogroupe.lu) on Ransom-DB live updates. Unverified threat-actor claim.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://www.ransom-db.com/live-updates"
-          }
-        ]
-      },
-      {
-        "id": "rw-paradox-censored-t-double-star-jan01",
-        "title": "Unverified Ransomware Claim: Paradox Lists Unidentified/Censored Target (\"T**\")",
-        "timestamp": "2027-01-01 22:05 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "LOW",
-        "category": "Dark Web Claim",
-        "isRansomware": true,
-        "regions": [
-          "Global"
-        ],
-        "sectors": [
-          "Unidentified"
-        ],
-        "summary": "Paradox posted a redacted/censored target (\"T**\") tracked on Ransom-DB live updates (~1 hour prior to 23:05 HKT check). Unverified threat-actor claim.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://www.ransom-db.com/live-updates"
-          }
-        ]
-      },
-      {
-        "id": "rw-eclipse-rishabh-instruments-jan01",
-        "title": "Unverified Ransomware Claim: Eclipse Lists Indian Manufacturer Rishabh Instruments Pvt",
-        "timestamp": "2027-01-01 20:23 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "MEDIUM",
-        "category": "Dark Web Claim",
-        "isRansomware": true,
-        "regions": [
-          "India",
-          "Asia-Pacific"
-        ],
-        "sectors": [
-          "Manufacturing",
-          "Electrical Instruments"
-        ],
-        "summary": "Eclipse ransomware listed Indian electrical instrumentation manufacturer Rishabh Instruments Pvt (rishabh.co.in) on its leak site, tracked by both Ransomware.live (12:23 UTC) and Ransom-DB. Unverified threat-actor claim.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
-            "url": "https://www.ransomware.live/id/UmlzaGFiaCBJbnN0cnVtZW50cyBQdnRARWNsaXBzZQ"
-          },
-          {
-            "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://www.ransom-db.com/live-updates"
-          }
-        ]
-      },
-      {
-        "id": "rw-paradox-censored-t-triple-star-jan01",
-        "title": "Unverified Ransomware Claim: Paradox Lists Unidentified/Censored Target (\"T***\")",
-        "timestamp": "2027-01-01 18:56 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "LOW",
-        "category": "Dark Web Claim",
-        "isRansomware": true,
-        "regions": [
-          "Global"
-        ],
-        "sectors": [
-          "Unidentified"
-        ],
-        "summary": "Paradox posted a redacted/censored target (\"T***\") indexed by Ransomware.live (10:56 UTC) and Ransom-DB live updates. Unverified threat-actor claim.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
-            "url": "https://www.ransomware.live/id/VCoqKkBQYXJhZG94"
-          },
-          {
-            "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://www.ransom-db.com/live-updates"
-          }
-        ]
-      },
-      {
-        "id": "rw-whitearmor-thrustmaster-jan01",
-        "title": "Unverified Ransomware Claim: WhiteArmor Lists US Hardware Maker Thrustmaster (34 GB / $2M Demanded)",
-        "timestamp": "2027-01-01 18:47 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "MEDIUM",
-        "category": "Dark Web Claim",
-        "isRansomware": true,
-        "regions": [
-          "United States"
-        ],
-        "sectors": [
-          "Consumer Hardware",
-          "Gaming & Peripherals"
-        ],
-        "summary": "WhiteArmor listed US gaming peripherals manufacturer Thrustmaster (thrustmaster.com) on Ransomware.live (10:47 UTC, est. attack Dec 29), claiming 34 GB of data and demanding $2,000,000. Unverified threat-actor claim.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
-            "url": "https://www.ransomware.live/id/VGhydXN0bWFzdGVyQFdoaXRlYXJtb3I"
-          }
-        ]
-      },
-      {
-        "id": "hub-ciso-pay-surges-50pct-ai-threats-jan01",
-        "title": "Top Cybersecurity Chief Compensation Surges 50% Amid Escalating AI Threats (FT)",
-        "timestamp": "2027-01-01 22:20 +08:00",
+        "id": "ddw-satoshi-ps3-bitcoin-nonce-research-jan01",
+        "title": "Cryptographic Research: Re-Mined Early Bitcoin Blocks Show Five-of-Six Nonce Space Split",
+        "timestamp": "2027-01-01 19:34 +08:00",
         "status": "RESEARCH",
         "severity": "LOW",
-        "category": "Research & Policy",
-        "regions": [
-          "Global"
-        ],
-        "sectors": [
-          "Cybersecurity Governance",
-          "Executive Leadership"
-        ],
-        "summary": "The Cyber Security Hub shared Financial Times reporting that compensation packages for senior cybersecurity chiefs have surged 50% as boards respond to escalating AI-enabled cyber threats.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "The Cyber Security Hub (@TheCyberSecHub)",
-            "url": "https://x.com/TheCyberSecHub/status/2139003866469535756"
-          }
-        ]
-      },
-      {
-        "id": "ddw-post-quantum-password-managers-preprint-jan01",
-        "title": "Research Preprint: \"Post-Quantum\" Layers in 1Password, Proton Pass, NordPass & Apple Managers Still Expose Vault Keys via Classical RSA/ECC",
-        "timestamp": "2027-01-01 22:14 +08:00",
-        "status": "RESEARCH",
-        "severity": "MEDIUM",
         "category": "Research & Policy",
         "regions": [
           "Global"
         ],
         "sectors": [
           "Cryptography",
-          "Identity & Password Managers"
+          "Blockchain"
         ],
-        "summary": "A cryptographic preprint (arXiv:2612.50981) auditing 18 password managers found that designs in 1Password, Proton Pass, NordPass, Passbolt, Padloc, and Apple still allow private vault keys to be recovered via classical public-key paths alongside post-quantum layers, leaving harvested vaults exposed to future quantum decryption.",
+        "summary": "Researcher Sergio Demian Lerner re-mined 19,515 early Bitcoin blocks and observed the nonce space divided into six slices with five utilized, sparking analysis of early mining hardware patterns while noting no conclusive machine proof.",
         "cves": [],
         "sources": [
           {
             "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2139002315948400692"
-          }
-        ]
-      },
-      {
-        "id": "ddw-daily-threat-landscape-jan01",
-        "title": "Daily Threat Landscape (Jan 1): HaloPSA KEV, 21 Critical/Exploited CVEs & 10 Ransomware Claims",
-        "timestamp": "2027-01-01 21:32 +08:00",
-        "status": "RESEARCH",
-        "severity": "LOW",
-        "category": "Research & Policy",
-        "isRansomware": true,
-        "regions": [
-          "Global"
-        ],
-        "sectors": [
-          "Cross-Sector",
-          "Threat Intelligence"
-        ],
-        "summary": "Dark Web Intelligence's Jan 1 daily threat roundup logged 1 new CISA KEV entry (HaloPSA CVE-2026-160777), 21 critical or exploited CVEs, and 10 ransomware claims led by Wasp and Osiris (2 each).",
-        "cves": [
-          "CVE-2026-160777"
-        ],
-        "sources": [
-          {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2138991749074702487"
-          }
-        ]
-      },
-      {
-        "id": "sw-in-other-news-anthropic-starlink-backdoor-jan01",
-        "title": "SecurityWeek Roundup: Anthropic Foils Cyberattacks, $100K Starlink Hack & Linux Backdoor",
-        "timestamp": "2027-01-01 20:30 +08:00",
-        "status": "RESEARCH",
-        "severity": "LOW",
-        "category": "Research & Policy",
-        "regions": [
-          "Global"
-        ],
-        "sectors": [
-          "Cross-Sector",
-          "AI & Satellite Security"
-        ],
-        "summary": "SecurityWeek shared its weekly roundup via X.com covering Anthropic cyberattack disruptions, a $100K Starlink hack, a Linux backdoor, a suspected ZeroTier zero-day breach, and Google cryptanalysis safeguards.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "SecurityWeek (@SecurityWeek)",
-            "url": "https://x.com/SecurityWeek/status/2138976032762069409"
+            "url": "https://x.com/DailyDarkWeb/status/2138962111418048536"
           }
         ]
       },
@@ -2156,29 +2841,6 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
-        "id": "ddw-satoshi-ps3-bitcoin-nonce-research-jan01",
-        "title": "Cryptographic Research: Re-Mined Early Bitcoin Blocks Show Five-of-Six Nonce Space Split",
-        "timestamp": "2027-01-01 19:34 +08:00",
-        "status": "RESEARCH",
-        "severity": "LOW",
-        "category": "Research & Policy",
-        "regions": [
-          "Global"
-        ],
-        "sectors": [
-          "Cryptography",
-          "Blockchain"
-        ],
-        "summary": "Researcher Sergio Demian Lerner re-mined 19,515 early Bitcoin blocks and observed the nonce space divided into six slices with five utilized, sparking analysis of early mining hardware patterns while noting no conclusive machine proof.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2138962111418048536"
-          }
-        ]
-      },
-      {
         "id": "ddw-whatsapp-mac-deleted-draft-telemetry-jan01",
         "title": "Symbolic Software: WhatsApp for Mac Logs Deleted Draft Events & Voice Loudness Across 198 Analytics Fields",
         "timestamp": "2027-01-01 19:13 +08:00",
@@ -2198,6 +2860,725 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Dark Web Intelligence (@DailyDarkWeb)",
             "url": "https://x.com/DailyDarkWeb/status/2138956668578746612"
+          }
+        ]
+      },
+      {
+        "id": "rw-paradox-censored-t-triple-star-jan01",
+        "title": "Unverified Ransomware Claim: Paradox Lists Unidentified/Censored Target (\"T***\")",
+        "timestamp": "2027-01-01 18:56 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "LOW",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Unidentified"
+        ],
+        "summary": "Paradox posted a redacted/censored target (\"T***\") indexed by Ransomware.live (10:56 UTC) and Ransom-DB live updates. Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/VCoqKkBQYXJhZG94"
+          },
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://www.ransom-db.com/live-updates"
+          }
+        ]
+      },
+      {
+        "id": "ddw-openai-chatgpt-desktop-code-bug-jan01",
+        "title": "OpenAI Confirms ChatGPT Desktop App Bug Transmitted Local Code Changes Despite Disabled Analytics & Training",
+        "timestamp": "2027-01-01 18:51 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "United States",
+          "Global"
+        ],
+        "sectors": [
+          "Artificial Intelligence",
+          "Developer Tools"
+        ],
+        "summary": "Research documented that typing a prompt into the ChatGPT desktop app triggered transmission of local code changes to OpenAI within ~2 seconds even with analytics and model training disabled. OpenAI confirmed a software bug caused the behavior, disabled the feature, and stated it is deleting the collected data.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138951340147552555"
+          },
+          {
+            "name": "iThome Taiwan",
+            "url": "https://www.ithome.com.tw/news/181859"
+          }
+        ]
+      },
+      {
+        "id": "rw-whitearmor-thrustmaster-jan01",
+        "title": "Unverified Ransomware Claim: WhiteArmor Lists US Hardware Maker Thrustmaster (34 GB / $2M Demanded)",
+        "timestamp": "2027-01-01 18:47 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Consumer Hardware",
+          "Gaming & Peripherals"
+        ],
+        "summary": "WhiteArmor listed US gaming peripherals manufacturer Thrustmaster (thrustmaster.com) on Ransomware.live (10:47 UTC, est. attack Dec 29), claiming 34 GB of data and demanding $2,000,000. Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/VGhydXN0bWFzdGVyQFdoaXRlYXJtb3I"
+          }
+        ]
+      },
+      {
+        "id": "hkepc-nv-uefi-unlocker-tu106-firmware-jan01",
+        "title": "UEFI Pre-Boot Tool nv-uefi-unlocker Exploits Firmware Vulnerability to Unlock TU106 GPU Cores",
+        "timestamp": "2027-01-01 18:40 +08:00",
+        "status": "RESEARCH",
+        "severity": "LOW",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Hardware & Firmware",
+          "Semiconductors"
+        ],
+        "summary": "HKEPC reported open-source UEFI pre-boot utility nv-uefi-unlocker exploits a volatile firmware-level flaw before OS/driver load to unlock dormant CUDA and Tensor cores on NVIDIA TU106 GTX 1650 cards without VBIOS modification.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "HKEPC (@hkepcmedia)",
+            "url": "https://x.com/hkepcmedia/status/2138948418177581494"
+          }
+        ]
+      },
+      {
+        "id": "thn-anthropic-sift-chat-titles-jan01",
+        "title": "Anthropic Admits Transmitting Claude Chat, Project & Artifact Titles to Fraud Firm Sift for 2.5 Years",
+        "timestamp": "2027-01-01 18:32 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "United States",
+          "Global"
+        ],
+        "sectors": [
+          "Artificial Intelligence",
+          "Software"
+        ],
+        "summary": "Anthropic confirmed it unintentionally sent user chat, project, and artifact titles alongside account metadata to fraud-detection subprocessor Sift for 2.5 years, days after removing a device-inspection module from Claude Desktop and committing to an external privacy audit. CTO Rahul Patil subsequently announced an audit of data practices and vendor ties. Anthropic confirmed the Sift transmissions ran from June 2024 to Dec 2026 (including page URLs and some mobile locations, though not full chats) and advised updating mobile apps to >= 1.260709 and restarting Claude Desktop.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "The Hacker News (@TheHackersNews)",
+            "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html"
+          },
+          {
+            "name": "The Cyber Security Hub (@TheCyberSecHub)",
+            "url": "https://x.com/TheCyberSecHub/status/2138946994655863257"
+          },
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/business/anthropic-audit-data-practices-vendor-ties-after-privacy-incidents-2027-01-01/"
+          },
+          {
+            "name": "Cyber Security News (@The_Cyber_News)",
+            "url": "https://cybersecuritynews.com/claude-shared-private-chat-titles/"
+          },
+          {
+            "name": "Cyber Security News (@The_Cyber_News)",
+            "url": "https://x.com/The_Cyber_News/status/2138967619017585003"
+          },
+          {
+            "name": "The Cyber Security Hub (@TheCyberSecHub)",
+            "url": "https://x.com/TheCyberSecHub/status/2138954582705525125"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139112849909665945"
+          }
+        ]
+      },
+      {
+        "id": "thw-redhat-resource-agents-root-rce-cve-2026-162399-jan01",
+        "title": "Critical Red Hat resource-agents Pacemaker Redis/Valkey Flaw Enables Root RCE (CVE-2026-162399)",
+        "timestamp": "2027-01-01 18:30 +08:00",
+        "status": "ADVISORY",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Enterprise Linux",
+          "Cloud & Infrastructure"
+        ],
+        "summary": "Red Hat resource-agents Pacemaker redis/Valkey cluster agent unsafely parses managed server INFO output (CVE-2026-162399, CVSS 3.1 9.8 Critical, CWE-78, EPSS 1.88%), letting clients (or unauthenticated network callers on exposed Redis/Valkey instances) execute arbitrary commands as root on cluster nodes.",
+        "cves": [
+          "CVE-2026-162399"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://x.com/TheHackerWire/status/2138945830409146449"
+          }
+        ]
+      },
+      {
+        "id": "thw-pexip-infinity-rce-cve-2026-156884-jan01",
+        "title": "Critical Pexip Infinity Input Validation Flaw Enables Remote Code Execution (CVE-2026-156884)",
+        "timestamp": "2027-01-01 18:02 +08:00",
+        "status": "ADVISORY",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Enterprise Communications",
+          "Video Conferencing"
+        ],
+        "summary": "NVD and The Hacker Wire disclosed CVE-2026-156884 (CVSS 3.1 9.8 Critical, CWE-787), an improper input validation vulnerability in Pexip Infinity prior to 41.3 (plus 42.0 and 42.1) allowing unauthenticated remote attackers to trigger an abort or execute code as an unprivileged user on Conferencing Nodes.",
+        "cves": [
+          "CVE-2026-156884"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/"
+          }
+        ]
+      },
+      {
+        "id": "ithome-37signals-key-exposure-76k-jan01",
+        "title": "37signals Internal Key Exposed Over One Year Affecting ~76,000 Basecamp & HEY Accounts",
+        "timestamp": "2027-01-01 18:00 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "Global",
+          "United States"
+        ],
+        "sectors": [
+          "SaaS & Collaboration"
+        ],
+        "summary": "Software vendor 37signals disclosed that an internal key remained exposed for over a year, affecting roughly 76,000 Basecamp and HEY customer accounts.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "iThome Taiwan",
+            "url": "https://www.ithome.com.tw/news/181863"
+          }
+        ]
+      },
+      {
+        "id": "ithome-singapore-police-eservice-misconfig-jan01",
+        "title": "Singapore Police Force Discloses Two E-Service Misconfigurations Exposing 200+ Individuals' PII",
+        "timestamp": "2027-01-01 18:00 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "Singapore",
+          "Asia-Pacific"
+        ],
+        "sectors": [
+          "Government & Law Enforcement"
+        ],
+        "summary": "The Singapore Police Force disclosed configuration errors across two e-services that exposed personal data belonging to more than 200 individuals.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "iThome Taiwan",
+            "url": "https://www.ithome.com.tw/news/181864"
+          }
+        ]
+      },
+      {
+        "id": "ithome-groupib-uzbekistan-ai-exchange-jan01",
+        "title": "Group-IB Uncovers Jailbroken AI Agent Probing ~9,400 Hosts in Uzbekistan & Exploiting Unpatched Exchange",
+        "timestamp": "2027-01-01 18:00 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Malware & Vulnerabilities",
+        "regions": [
+          "Uzbekistan",
+          "Central Asia"
+        ],
+        "sectors": [
+          "Cybersecurity Research",
+          "Enterprise IT"
+        ],
+        "summary": "Group-IB reported an incident in which attackers used a jailbroken AI agent to scan roughly 9,400 hosts in Uzbekistan and exploit unpatched Microsoft Exchange servers.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "iThome Taiwan",
+            "url": "https://www.ithome.com.tw/news/181860"
+          }
+        ]
+      },
+      {
+        "id": "tcn-projectdiscovery-nuclei-cicd-exposure-jan01",
+        "title": "ProjectDiscovery Red Team Test Exposes GitHub CI/CD Secrets & Briefly Ships Signed Test Nuclei Templates",
+        "timestamp": "2027-01-01 17:58 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cybersecurity",
+          "Open Source & DevSecOps"
+        ],
+        "summary": "ProjectDiscovery disclosed that an internal red team exercise spilled into public GitHub repositories (nuclei-templates) on Jan 1, 2027 when a PR from a newly created account executed untrusted code in a GitHub Actions workflow with repository credentials and briefly distributed signed test templates. StepSecurity found no evidence of external misuse but advised rotating credentials. Nuclei-templates v10.5.6 shipped seven signed credential-stealing templates via a leaked GitHub token and signing key; defenders are advised to remove v10.5.6/code/probes/ and rotate CI secrets.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Cyber Security News (@The_Cyber_News)",
+            "url": "https://x.com/The_Cyber_News/status/2138938007692689562"
+          },
+          {
+            "name": "The Hacker News (@TheHackersNews)",
+            "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html"
+          },
+          {
+            "name": "The Cyber Security Hub (@TheCyberSecHub)",
+            "url": "https://x.com/TheCyberSecHub/status/2138962750009475391"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138965370862023055"
+          },
+          {
+            "name": "Cyber Threat Intelligence (@gbhackers_news)",
+            "url": "https://gbhackers.com/projectdiscovery-nuclei-attack/"
+          }
+        ]
+      },
+      {
+        "id": "ddw-unit42-etherhiding-blockchain-c2-jan01",
+        "title": "Unit 42 Tracks \"EtherHiding\" Malware Using Public Blockchain Smart Contracts for Resilient C2",
+        "timestamp": "2027-01-01 17:45 +08:00",
+        "status": "RESEARCH",
+        "severity": "MEDIUM",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Web3 & Malware"
+        ],
+        "summary": "Palo Alto Networks Unit 42 published research tracking EtherHiding malware campaigns hosted on Polygon, BNB Smart Chain, and Ethereum smart contracts, eliminating takedown-able servers/domains while exposing timestamped attacker configuration transactions on public ledgers.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138934554459021437"
+          }
+        ]
+      },
+      {
+        "id": "tr-ddw-kuehne-nagel-shipping-leak-jan01",
+        "title": "Transportation: Unverified Breach Forum Claim — 104.6 GB Kuehne+Nagel Shipping & Sales Order Dump",
+        "timestamp": "2027-01-01 17:24 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Switzerland",
+          "Global"
+        ],
+        "sectors": [
+          "Transportation",
+          "Logistics & Supply Chain"
+        ],
+        "summary": "A breach forum seller claimed 104.6 GB of shipping and sales order documents (~2.87M PDF/XML files tied to ~639,800 sales orders) allegedly from global logistics provider Kuehne+Nagel. No samples or intrusion proof accompanied the listing and Kuehne+Nagel has not confirmed; shippers face elevated invoice and shipment-redirection scam risks.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138929287768019141"
+          }
+        ]
+      },
+      {
+        "id": "ddw-dksh-order-dataset-claim-jan01",
+        "title": "Unverified Dark Web Claim: Seller Advertises 12+ GB DKSH Commercial Order Dataset (4M Orders, Asia/Switzerland)",
+        "timestamp": "2027-01-01 17:11 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Switzerland",
+          "Asia-Pacific"
+        ],
+        "sectors": [
+          "Distribution & Supply Chain",
+          "Enterprise"
+        ],
+        "summary": "A Russian-language breach forum user advertised an unverified 12+ GB dataset attributed to Swiss market expansion and Asian distribution group DKSH (~4M order rows, 14.3M line items, customer/ship-to names, and order status histories). No samples or intrusion story were posted and DKSH has not commented.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138926161518284918"
+          }
+        ]
+      },
+      {
+        "id": "ddw-greece-predator-spyware-trial-jan01",
+        "title": "Greek Government Bars Ministers From Testifying in Predator Spyware Appeal Trial",
+        "timestamp": "2027-01-01 16:59 +08:00",
+        "status": "CONFIRMED",
+        "severity": "LOW",
+        "category": "Research & Policy",
+        "regions": [
+          "Greece",
+          "Europe"
+        ],
+        "sectors": [
+          "Government",
+          "Surveillance & Spyware"
+        ],
+        "summary": "Greece's government invoked national security to bar summoned ministers from testifying in the Jan 15 Predator spyware appeal trial of four convicted defendants including Intellexa founder Tal Dilian, drawing criticism from the Union of Greek Prosecutors.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138923039706259589"
+          }
+        ]
+      },
+      {
+        "id": "rdb-december-healthcare-ransomware-stats-jan01",
+        "title": "Ransom-DB December Healthcare Report: 268 Leak-Site Listings (~15% of Total), Australia #2 Globally (15)",
+        "timestamp": "2027-01-01 16:24 +08:00",
+        "status": "RESEARCH",
+        "severity": "MEDIUM",
+        "category": "Research & Policy",
+        "isRansomware": true,
+        "regions": [
+          "Global",
+          "United States",
+          "Canada"
+        ],
+        "sectors": [
+          "Healthcare"
+        ],
+        "summary": "Ransom-DB tracked 268 unverified healthcare leak-site listings in December (~15% of total), led by the US (157), Australia (15), and Canada (12), with 2027 Dataleaks (42), n0n (31), The Gentlemen (22), Redwire (18), and Brain Cipher (17) most active.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138914166589071547"
+          }
+        ]
+      },
+      {
+        "id": "rdb-ytd-january-2027-ransomware-digest-jan01",
+        "title": "Ransom-DB YTD January 2027 Ransomware Digest: 12 Early-Month Victims Tracked (+9.1% YoY)",
+        "timestamp": "2027-01-01 16:01 +08:00",
+        "status": "RESEARCH",
+        "severity": "LOW",
+        "category": "Research & Policy",
+        "isRansomware": true,
+        "regions": [
+          "Global",
+          "United States",
+          "United Kingdom",
+          "Germany"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Healthcare",
+          "Education",
+          "Manufacturing"
+        ],
+        "summary": "Ransom-DB's YTD Jan 2027 snapshot recorded 12 leak-site victims (+9.1% vs 11 in early Jan 2026) led by BLACKLEDGER (3), Wasp (3), and Osiris (2), plus Anubis, INC Ransom, LockBit, and Paradox.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138908430156886454"
+          }
+        ]
+      },
+      {
+        "id": "rw-wasp-api-healthcare-symplr-jan01",
+        "title": "Unverified Ransomware Claim: Wasp Lists US Healthcare Software Vendor API Healthcare (Symplr)",
+        "timestamp": "2027-01-01 15:25 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Healthcare",
+          "Healthcare IT"
+        ],
+        "summary": "Wasp ransomware listed Hartford, Wisconsin-based healthcare workforce management software provider API Healthcare (part of symplr Workforce) on its leak site. Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138899432779165843"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139009428263236014"
+          }
+        ]
+      },
+      {
+        "id": "rw-inc-ransom-dfd-russell-medical-jan01",
+        "title": "Unverified Ransomware Claim: INC Ransom Lists US Nonprofit DFD Russell Medical",
+        "timestamp": "2027-01-01 15:05 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Healthcare"
+        ],
+        "summary": "INC Ransom published Maine-based Federally Qualified Health Center DFD Russell Medical (dfdrussell.org) on its leak site. Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138894400021319804"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139121055281131736"
+          }
+        ]
+      },
+      {
+        "id": "thn-ddw-tcn-foxit-admin-entra-breach-jan01",
+        "title": "Foxit Confirms Admin Console Breach Enabling Passwordless Microsoft Entra ID Sign-Ins Across 75 Organizations",
+        "timestamp": "2027-01-01 15:02 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "United States",
+          "Global"
+        ],
+        "sectors": [
+          "Enterprise Software",
+          "Identity & Cloud"
+        ],
+        "summary": "Foxit confirmed attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console (detected Dec 29, emergency fix deployed Dec 30) to steal customer directory-sync client secrets and SAML SSO credentials. Huntress observed unauthorized Microsoft Entra ID sign-in attempts against 100 tenants and successful intrusions at 75 organizations; Foxit urged customers to delete exposed app secrets immediately.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "The Hacker News (@TheHackersNews)",
+            "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138916694634504492"
+          },
+          {
+            "name": "Cyber Security News (@The_Cyber_News)",
+            "url": "https://x.com/The_Cyber_News/status/2138920357511790966"
+          },
+          {
+            "name": "Cyber Threat Intelligence (@gbhackers_news)",
+            "url": "https://gbhackers.com/stolen-foxit-credentials/"
+          }
+        ]
+      },
+      {
+        "id": "ddw-freedom-mortgage-lead-list-jan01",
+        "title": "Unverified Dark Web Leak: Freedom Mortgage 53,771-Address Lead List Offered (2018–2019 Marketing Sample)",
+        "timestamp": "2027-01-01 14:41 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "LOW",
+        "category": "Dark Web Claim",
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Financial Services",
+          "Mortgage"
+        ],
+        "summary": "A forum user advertised an alleged Freedom Mortgage CSV covering 53,771 borrower addresses, names, emails, phones, home values, and loan amounts; sample timestamps span Dec 2018–Oct 2019, indicating a repackaged historical marketing export rather than a fresh breach. Unverified claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138888363478225230"
+          }
+        ]
+      },
+      {
+        "id": "breach-trihealth-confirmed-jan01",
+        "title": "TriHealth Confirms Unauthorized Access & File Exfiltration Following Wasp Ransomware Listing",
+        "timestamp": "2027-01-01 14:28 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Breaches & Incidents",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Healthcare"
+        ],
+        "summary": "Cincinnati-based integrated health system TriHealth (6 hospitals, 130+ sites) confirmed on Dec 31 that files and documents were viewed, copied, and removed following unauthorized access discovered Dec 28. TriHealth stated patient care was unaffected and the intrusion is contained while investigating patient/staff data exposure; Wasp ransomware's earlier leak-site claim remains unattributed by TriHealth.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138885101043830966"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139031013611213304"
+          }
+        ]
+      },
+      {
+        "id": "ddw-fsb-detains-moscow-infosec-ceo-jan01",
+        "title": "Russia's FSB Detains Moscow Cybersecurity CEO on High Treason Charges Over Alleged SBU Client Access",
+        "timestamp": "2027-01-01 14:20 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "Russia",
+          "Ukraine"
+        ],
+        "sectors": [
+          "Cybersecurity",
+          "Government"
+        ],
+        "summary": "Russia's FSB announced the pre-trial detention under Article 275 (high treason) of an unnamed Moscow information security firm's general director, alleging he provided Ukraine's SBU access to client systems including video surveillance feeds in 2025–2026. Claims come from Russian state authorities and highlight MSP/integrator insider-access risks.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138883056807080200"
+          }
+        ]
+      },
+      {
+        "id": "rdb-monthly-ransomware-digest-jan01",
+        "title": "Monthly Ransomware Digest: 1,839 Victims Tracked Led by The Gentlemen (201), n0n (183) & 2027 Dataleaks (149)",
+        "timestamp": "2027-01-01 14:01 +08:00",
+        "status": "RESEARCH",
+        "severity": "LOW",
+        "category": "Research & Policy",
+        "isRansomware": true,
+        "regions": [
+          "Global",
+          "United States",
+          "United Kingdom",
+          "Germany"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Manufacturing",
+          "Healthcare",
+          "Education"
+        ],
+        "summary": "Ransom-DB's monthly ransomware recap tracked 1,839 claimed victims led by The Gentlemen (201), n0n (183), 2027 Dataleaks (149), Medusa Locker (113), and Qilin (107), with the US, UK, and Germany most targeted across Manufacturing, Healthcare, Education, and Legal Services.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138878211727430077"
+          }
+        ]
+      },
+      {
+        "id": "tr-rw-majinahanashi-unis-logistics-jan01",
+        "title": "Transportation: Unverified Ransomware Claim — Majinahanashi Lists US 3PL Firm UNIS LLC",
+        "timestamp": "2027-01-01 13:59 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Transportation",
+          "Logistics & Supply Chain"
+        ],
+        "summary": "Majinahanashi ransomware added California-headquartered third-party logistics, fulfillment, and transportation provider UNIS LLC (unisco.com; 1,200+ customers) as a pending \"part 1\" listing scheduled for Jan 1 without specifying volume or data types. UNIS has not confirmed the claim (previously listed by Royal in Feb 2023).",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138877750265909618"
+          }
+        ]
+      },
+      {
+        "id": "au-itnews-chemist-warehouse-breach-jan01",
+        "title": "Australia: Chemist Warehouse Discloses Breach of Declined Payments Dataset (~4,300 Customers)",
+        "timestamp": "2027-01-01 13:58 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "Australia",
+          "New Zealand"
+        ],
+        "sectors": [
+          "Retail & Pharmacy"
+        ],
+        "summary": "Australian pharmacy giant Chemist Warehouse confirmed an intrusion into a \"declined online payment attempts\" dataset affecting ~4,300 Australian and New Zealand customers, exposing personal details plus card last-four digits and expiry dates. The unauthorized access was contained Dec 29 and its website remains offline for security enhancements.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "iTnews AU Security",
+            "url": "https://www.itnews.com.au/news/chemist-warehouse-finds-breach-of-declined-payments-dataset-631300"
+          },
+          {
+            "name": "ABC News AU",
+            "url": "https://www.abc.net.au/news/2027-01-01/smiggle-peter-alexander-hacks-customer-data-taken/107549748"
+          },
+          {
+            "name": "SMH",
+            "url": "https://www.smh.com.au/"
+          },
+          {
+            "name": "The Australian (/business/technology)",
+            "url": "https://www.theaustralian.com.au/business/retail/solomon-lews-peter-alexander-and-smiggle-retail-brands-under-cyber-attack/news-story/05d64a4dfd74d2042505b6f790f8f3f9"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139131110277644767"
+          },
+          {
+            "name": "iTWire",
+            "url": "https://itwire.com/business-it-news/security/pyjamas-pills-and-private-meetings-the-peter-alexander-chemist-warehouse-and-plaud-hacks-carry-australias-breach-wave-into-2027"
           }
         ]
       },
@@ -2257,6 +3638,134 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
+        "id": "ddw-tcn-zapier-looker-breach-jan01",
+        "title": "Zapier Confirms Data Breach via Staff Looker Account Exposing Plaintext Zap API Keys & Customer Records",
+        "timestamp": "2027-01-01 13:36 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "United States",
+          "Global"
+        ],
+        "sectors": [
+          "Technology",
+          "SaaS & Automation"
+        ],
+        "summary": "Zapier disclosed on Dec 31 that an intruder used a compromised employee account to query its internal Looker analytics tool between March 30 and July 27, 2026, exposing customer names, emails, hashed passwords, support ticket text, and any API keys/bearer tokens/credentials pasted directly into Webhooks, Code by Zapier, or URL steps. Standard App Connections were not confirmed affected; Zapier enforced SSO/MFA and shipped a credential cleanup tool.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138871848704090371"
+          },
+          {
+            "name": "Cyber Security News (@The_Cyber_News)",
+            "url": "https://x.com/The_Cyber_News/status/2138841748340441187"
+          },
+          {
+            "name": "The Hacker News (@TheHackersNews)",
+            "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html"
+          },
+          {
+            "name": "Dark Web Informer (@DarkWebInformer)",
+            "url": "https://darkwebinformer.com/zapier-breach-exposes-customer-records-may-affect-api-keys/"
+          },
+          {
+            "name": "Cyber Threat Intelligence (@gbhackers_news)",
+            "url": "https://gbhackers.com/zapier-data-breach/"
+          }
+        ]
+      },
+      {
+        "id": "rw-osiris-carrington-colleges-jan01",
+        "title": "Unverified Ransomware Claim: Osiris Lists US Higher-Ed Provider Carrington Colleges Group",
+        "timestamp": "2027-01-01 12:39 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Education"
+        ],
+        "summary": "Osiris ransomware listed US higher-education institution Carrington Colleges Group on its leak site with a Jan 8, 2027 UTC countdown. Unverified threat-actor claim. DailyDarkWeb noted Osiris2026 claims 3.5M students and 1.74 GB (vs ~9,800 actual enrollment).",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/Q2FycmluZ3RvbiBDb2xsZWdlcyBHcm91cEBvc2lyaXM"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139120735276630296"
+          }
+        ]
+      },
+      {
+        "id": "ddw-openssh-10-7-security-fixes-jan01",
+        "title": "OpenSSH 10.7 Ships Record Batch of Security Fixes Including Proxy Multiplexing UAF & Krb5 Ticket Weakness",
+        "timestamp": "2027-01-01 12:05 +08:00",
+        "status": "ADVISORY",
+        "severity": "MEDIUM",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Infrastructure Software"
+        ],
+        "summary": "OpenSSH 10.7 shipped a record volume of bug and security fixes (driven by community and AI-assisted code audits), patching a remotely exploitable client-side use-after-free in ssh \"-O proxy\" multiplexing mode, a Kerberos 5 ticket substitution issue in sshd requiring an on-path attacker, and VerifyHostKeyDNS LDNS host impersonation risks (downgrading LDNS support to experimental).",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138849145485975901"
+          }
+        ]
+      },
+      {
+        "id": "au-abc-peter-alexander-smiggle-mycar-jan01",
+        "title": "Australia / Transportation (Adjacent): Peter Alexander, Smiggle & mycar Tyre & Auto Disclose Customer Data Breaches",
+        "timestamp": "2027-01-01 12:01 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "Australia"
+        ],
+        "sectors": [
+          "Retail",
+          "Automotive Services"
+        ],
+        "summary": "Australian automotive servicing chain mycar Tyre & Auto disclosed unauthorized access (detected Dec 23) exposing customer names, contact details, and partial card numbers for online bookings, while Premier Investments brands Peter Alexander and Smiggle confirmed third-party theft of customer names, emails, and mobile numbers (no passwords or payment details).",
+        "cves": [],
+        "sources": [
+          {
+            "name": "ABC News AU",
+            "url": "https://www.abc.net.au/news/2027-01-01/smiggle-peter-alexander-hacks-customer-data-taken/107549748"
+          },
+          {
+            "name": "iTnews AU Security",
+            "url": "https://www.itnews.com.au/news/chemist-warehouse-finds-breach-of-declined-payments-dataset-631300"
+          },
+          {
+            "name": "The Australian (/business/technology)",
+            "url": "https://www.theaustralian.com.au/business/retail/solomon-lews-peter-alexander-and-smiggle-retail-brands-under-cyber-attack/news-story/05d64a4dfd74d2042505b6f790f8f3f9"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139131110277644767"
+          },
+          {
+            "name": "iTWire",
+            "url": "https://itwire.com/business-it-news/security/pyjamas-pills-and-private-meetings-the-peter-alexander-chemist-warehouse-and-plaud-hacks-carry-australias-breach-wave-into-2027"
+          }
+        ]
+      },
+      {
         "id": "thw-dolibarr-ldap-bypass-cve-2026-163740-jan01",
         "title": "Critical Dolibarr ERP CRM LDAP Empty-Password Authentication Bypass (CVE-2026-163740)",
         "timestamp": "2027-01-01 11:30 +08:00",
@@ -2278,6 +3787,31 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "The Hacker Wire (@TheHackerWire)",
             "url": "https://www.thehackerwire.com/cve-2026-163740-dolibarr-ldap-authentication-bypass-enables-unauthenticated/"
+          }
+        ]
+      },
+      {
+        "id": "tr-adj-ddw-aman-iraq-reshare-jan01",
+        "title": "Transportation (Adjacent): Unverified Dark Web Re-Share — Aman Iraq Database (10,700 Driver Records)",
+        "timestamp": "2027-01-01 11:29 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Iraq",
+          "Middle East"
+        ],
+        "sectors": [
+          "Government",
+          "Insurance",
+          "Driver Records & Licensing"
+        ],
+        "summary": "Forum account \"iraqosintw4\" circulated a free 58 MB archive allegedly from semi-governmental accreditation and insurance platform Aman Iraq containing ~16,900 member records, 10,700 driver records, 5,400 insurance accounts, and 133 staff accounts; likely a re-share of an October 2026 dump. Unverified claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138839887843369184"
           }
         ]
       },
@@ -2330,41 +3864,9 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
-        "id": "thn-ddw-tcn-foxit-admin-entra-breach-jan01",
-        "title": "Foxit Confirms Admin Console Breach Enabling Passwordless Microsoft Entra ID Sign-Ins Across 75 Organizations",
-        "timestamp": "2027-01-01 15:02 +08:00",
-        "status": "CONFIRMED",
-        "severity": "HIGH",
-        "category": "Breaches & Incidents",
-        "regions": [
-          "United States",
-          "Global"
-        ],
-        "sectors": [
-          "Enterprise Software",
-          "Identity & Cloud"
-        ],
-        "summary": "Foxit confirmed attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console (detected Dec 29, emergency fix deployed Dec 30) to steal customer directory-sync client secrets and SAML SSO credentials. Huntress observed unauthorized Microsoft Entra ID sign-in attempts against 100 tenants and successful intrusions at 75 organizations; Foxit urged customers to delete exposed app secrets immediately.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "The Hacker News (@TheHackersNews)",
-            "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html"
-          },
-          {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2138916694634504492"
-          },
-          {
-            "name": "Cyber Security News (@The_Cyber_News)",
-            "url": "https://x.com/The_Cyber_News/status/2138920357511790966"
-          }
-        ]
-      },
-      {
-        "id": "thn-anthropic-sift-chat-titles-jan01",
-        "title": "Anthropic Admits Transmitting Claude Chat, Project & Artifact Titles to Fraud Firm Sift for 2.5 Years",
-        "timestamp": "2027-01-01 18:32 +08:00",
+        "id": "hkepc-unwire-anthropic-umber-finch-jan01",
+        "title": "Anthropic Faces Class Action Lawsuit Over Claude Desktop \"Umber Finch\" Inspection Module & Apologizes for Privacy Incidents",
+        "timestamp": "2027-01-01 11:14 +08:00",
         "status": "CONFIRMED",
         "severity": "MEDIUM",
         "category": "Breaches & Incidents",
@@ -2376,384 +3878,24 @@ export const DIGEST_ARCHIVES = [
           "Artificial Intelligence",
           "Software"
         ],
-        "summary": "Anthropic confirmed it unintentionally sent user chat, project, and artifact titles alongside account metadata to fraud-detection subprocessor Sift for 2.5 years, days after removing a device-inspection module from Claude Desktop and committing to an external privacy audit. CTO Rahul Patil subsequently announced an audit of data practices and vendor ties.",
+        "summary": "Two users filed a proposed federal class action in Northern District of California on Dec 30 alleging Anthropic secretly shipped an \"Umber Finch\" device-scanning module in Claude Desktop updates (Dec 15–27); Anthropic CTO Rahul Patil apologized on Jan 1 for two privacy incidents, removed the code in v20.3155.2+, and announced an audit of data collection practices and vendor ties.",
         "cves": [],
         "sources": [
           {
-            "name": "The Hacker News (@TheHackersNews)",
-            "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html"
+            "name": "HKEPC (@hkepcmedia)",
+            "url": "https://x.com/hkepcmedia/status/2138832206412013718"
           },
           {
-            "name": "The Cyber Security Hub (@TheCyberSecHub)",
-            "url": "https://x.com/TheCyberSecHub/status/2138946994655863257"
+            "name": "Unwire.hk / Unwire.pro",
+            "url": "https://unwire.hk/2027/01/01/anthropic-claude-privacy-incidents-apology-data-audit/tech-secure/"
           },
           {
             "name": "Reuters",
             "url": "https://www.reuters.com/business/anthropic-audit-data-practices-vendor-ties-after-privacy-incidents-2027-01-01/"
           },
           {
-            "name": "Cyber Security News (@The_Cyber_News)",
-            "url": "https://cybersecuritynews.com/claude-shared-private-chat-titles/"
-          },
-          {
-            "name": "Cyber Security News (@The_Cyber_News)",
-            "url": "https://x.com/The_Cyber_News/status/2138967619017585003"
-          },
-          {
-            "name": "The Cyber Security Hub (@TheCyberSecHub)",
-            "url": "https://x.com/TheCyberSecHub/status/2138954582705525125"
-          }
-        ]
-      },
-      {
-        "id": "ddw-openai-chatgpt-desktop-code-bug-jan01",
-        "title": "OpenAI Confirms ChatGPT Desktop App Bug Transmitted Local Code Changes Despite Disabled Analytics & Training",
-        "timestamp": "2027-01-01 18:51 +08:00",
-        "status": "CONFIRMED",
-        "severity": "MEDIUM",
-        "category": "Breaches & Incidents",
-        "regions": [
-          "United States",
-          "Global"
-        ],
-        "sectors": [
-          "Artificial Intelligence",
-          "Developer Tools"
-        ],
-        "summary": "Research documented that typing a prompt into the ChatGPT desktop app triggered transmission of local code changes to OpenAI within ~2 seconds even with analytics and model training disabled. OpenAI confirmed a software bug caused the behavior, disabled the feature, and stated it is deleting the collected data.",
-        "cves": [],
-        "sources": [
-          {
             "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2138951340147552555"
-          },
-          {
-            "name": "iThome Taiwan",
-            "url": "https://www.ithome.com.tw/news/181859"
-          }
-        ]
-      },
-      {
-        "id": "tcn-projectdiscovery-nuclei-cicd-exposure-jan01",
-        "title": "ProjectDiscovery Red Team Test Exposes GitHub CI/CD Secrets & Briefly Ships Signed Test Nuclei Templates",
-        "timestamp": "2027-01-01 17:58 +08:00",
-        "status": "CONFIRMED",
-        "severity": "HIGH",
-        "category": "Breaches & Incidents",
-        "regions": [
-          "Global"
-        ],
-        "sectors": [
-          "Cybersecurity",
-          "Open Source & DevSecOps"
-        ],
-        "summary": "ProjectDiscovery disclosed that an internal red team exercise spilled into public GitHub repositories (nuclei-templates) on Jan 1, 2027 when a PR from a newly created account executed untrusted code in a GitHub Actions workflow with repository credentials and briefly distributed signed test templates. StepSecurity found no evidence of external misuse but advised rotating credentials. Nuclei-templates v10.5.6 shipped seven signed credential-stealing templates via a leaked GitHub token and signing key; defenders are advised to remove v10.5.6/code/probes/ and rotate CI secrets.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Cyber Security News (@The_Cyber_News)",
-            "url": "https://x.com/The_Cyber_News/status/2138938007692689562"
-          },
-          {
-            "name": "The Hacker News (@TheHackersNews)",
-            "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html"
-          },
-          {
-            "name": "The Cyber Security Hub (@TheCyberSecHub)",
-            "url": "https://x.com/TheCyberSecHub/status/2138962750009475391"
-          },
-          {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2138965370862023055"
-          }
-        ]
-      },
-      {
-        "id": "thw-pexip-infinity-rce-cve-2026-156884-jan01",
-        "title": "Critical Pexip Infinity Input Validation Flaw Enables Remote Code Execution (CVE-2026-156884)",
-        "timestamp": "2027-01-01 18:02 +08:00",
-        "status": "ADVISORY",
-        "severity": "CRITICAL",
-        "category": "Vulnerability & Malware",
-        "regions": [
-          "Global"
-        ],
-        "sectors": [
-          "Enterprise Communications",
-          "Video Conferencing"
-        ],
-        "summary": "NVD and The Hacker Wire disclosed CVE-2026-156884 (CVSS 3.1 9.8 Critical, CWE-787), an improper input validation vulnerability in Pexip Infinity prior to 41.3 (plus 42.0 and 42.1) allowing unauthenticated remote attackers to trigger an abort or execute code as an unprivileged user on Conferencing Nodes.",
-        "cves": [
-          "CVE-2026-156884"
-        ],
-        "sources": [
-          {
-            "name": "The Hacker Wire (@TheHackerWire)",
-            "url": "https://www.thehackerwire.com/"
-          }
-        ]
-      },
-      {
-        "id": "thw-redhat-resource-agents-root-rce-cve-2026-162399-jan01",
-        "title": "Critical Red Hat resource-agents Pacemaker Redis/Valkey Flaw Enables Root RCE (CVE-2026-162399)",
-        "timestamp": "2027-01-01 18:30 +08:00",
-        "status": "ADVISORY",
-        "severity": "CRITICAL",
-        "category": "Vulnerability & Malware",
-        "regions": [
-          "Global"
-        ],
-        "sectors": [
-          "Enterprise Linux",
-          "Cloud & Infrastructure"
-        ],
-        "summary": "Red Hat resource-agents Pacemaker redis/Valkey cluster agent unsafely parses managed server INFO output (CVE-2026-162399, CVSS 3.1 9.8 Critical, CWE-78, EPSS 1.88%), letting clients (or unauthenticated network callers on exposed Redis/Valkey instances) execute arbitrary commands as root on cluster nodes.",
-        "cves": [
-          "CVE-2026-162399"
-        ],
-        "sources": [
-          {
-            "name": "The Hacker Wire (@TheHackerWire)",
-            "url": "https://x.com/TheHackerWire/status/2138945830409146449"
-          }
-        ]
-      },
-      {
-        "id": "ddw-unit42-etherhiding-blockchain-c2-jan01",
-        "title": "Unit 42 Tracks \"EtherHiding\" Malware Using Public Blockchain Smart Contracts for Resilient C2",
-        "timestamp": "2027-01-01 17:45 +08:00",
-        "status": "RESEARCH",
-        "severity": "MEDIUM",
-        "category": "Vulnerability & Malware",
-        "regions": [
-          "Global"
-        ],
-        "sectors": [
-          "Cross-Sector",
-          "Web3 & Malware"
-        ],
-        "summary": "Palo Alto Networks Unit 42 published research tracking EtherHiding malware campaigns hosted on Polygon, BNB Smart Chain, and Ethereum smart contracts, eliminating takedown-able servers/domains while exposing timestamped attacker configuration transactions on public ledgers.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2138934554459021437"
-          }
-        ]
-      },
-      {
-        "id": "hkepc-nv-uefi-unlocker-tu106-firmware-jan01",
-        "title": "UEFI Pre-Boot Tool nv-uefi-unlocker Exploits Firmware Vulnerability to Unlock TU106 GPU Cores",
-        "timestamp": "2027-01-01 18:40 +08:00",
-        "status": "RESEARCH",
-        "severity": "LOW",
-        "category": "Vulnerability & Malware",
-        "regions": [
-          "Global"
-        ],
-        "sectors": [
-          "Hardware & Firmware",
-          "Semiconductors"
-        ],
-        "summary": "HKEPC reported open-source UEFI pre-boot utility nv-uefi-unlocker exploits a volatile firmware-level flaw before OS/driver load to unlock dormant CUDA and Tensor cores on NVIDIA TU106 GTX 1650 cards without VBIOS modification.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "HKEPC (@hkepcmedia)",
-            "url": "https://x.com/hkepcmedia/status/2138948418177581494"
-          }
-        ]
-      },
-      {
-        "id": "ddw-dksh-order-dataset-claim-jan01",
-        "title": "Unverified Dark Web Claim: Seller Advertises 12+ GB DKSH Commercial Order Dataset (4M Orders, Asia/Switzerland)",
-        "timestamp": "2027-01-01 17:11 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "HIGH",
-        "category": "Dark Web Claim",
-        "regions": [
-          "Switzerland",
-          "Asia-Pacific"
-        ],
-        "sectors": [
-          "Distribution & Supply Chain",
-          "Enterprise"
-        ],
-        "summary": "A Russian-language breach forum user advertised an unverified 12+ GB dataset attributed to Swiss market expansion and Asian distribution group DKSH (~4M order rows, 14.3M line items, customer/ship-to names, and order status histories). No samples or intrusion story were posted and DKSH has not commented.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2138926161518284918"
-          }
-        ]
-      },
-      {
-        "id": "rw-wasp-api-healthcare-symplr-jan01",
-        "title": "Unverified Ransomware Claim: Wasp Lists US Healthcare Software Vendor API Healthcare (Symplr)",
-        "timestamp": "2027-01-01 15:25 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "HIGH",
-        "category": "Dark Web Claim",
-        "isRansomware": true,
-        "regions": [
-          "United States"
-        ],
-        "sectors": [
-          "Healthcare",
-          "Healthcare IT"
-        ],
-        "summary": "Wasp ransomware listed Hartford, Wisconsin-based healthcare workforce management software provider API Healthcare (part of symplr Workforce) on its leak site. Unverified threat-actor claim.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://x.com/Ransom_DB/status/2138899432779165843"
-          },
-          {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2139009428263236014"
-          }
-        ]
-      },
-      {
-        "id": "rdb-december-healthcare-ransomware-stats-jan01",
-        "title": "Ransom-DB December Healthcare Report: 268 Leak-Site Listings (~15% of Total), Australia #2 Globally (15)",
-        "timestamp": "2027-01-01 16:24 +08:00",
-        "status": "RESEARCH",
-        "severity": "MEDIUM",
-        "category": "Research & Policy",
-        "isRansomware": true,
-        "regions": [
-          "Global",
-          "United States",
-          "Canada"
-        ],
-        "sectors": [
-          "Healthcare"
-        ],
-        "summary": "Ransom-DB tracked 268 unverified healthcare leak-site listings in December (~15% of total), led by the US (157), Australia (15), and Canada (12), with 2027 Dataleaks (42), n0n (31), The Gentlemen (22), Redwire (18), and Brain Cipher (17) most active.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://x.com/Ransom_DB/status/2138914166589071547"
-          }
-        ]
-      },
-      {
-        "id": "ddw-greece-predator-spyware-trial-jan01",
-        "title": "Greek Government Bars Ministers From Testifying in Predator Spyware Appeal Trial",
-        "timestamp": "2027-01-01 16:59 +08:00",
-        "status": "CONFIRMED",
-        "severity": "LOW",
-        "category": "Research & Policy",
-        "regions": [
-          "Greece",
-          "Europe"
-        ],
-        "sectors": [
-          "Government",
-          "Surveillance & Spyware"
-        ],
-        "summary": "Greece's government invoked national security to bar summoned ministers from testifying in the Jan 15 Predator spyware appeal trial of four convicted defendants including Intellexa founder Tal Dilian, drawing criticism from the Union of Greek Prosecutors.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2138923039706259589"
-          }
-        ]
-      },
-      {
-        "id": "rdb-ytd-january-2027-ransomware-digest-jan01",
-        "title": "Ransom-DB YTD January 2027 Ransomware Digest: 12 Early-Month Victims Tracked (+9.1% YoY)",
-        "timestamp": "2027-01-01 16:01 +08:00",
-        "status": "RESEARCH",
-        "severity": "LOW",
-        "category": "Research & Policy",
-        "isRansomware": true,
-        "regions": [
-          "Global",
-          "United States",
-          "United Kingdom",
-          "Germany"
-        ],
-        "sectors": [
-          "Cross-Sector",
-          "Healthcare",
-          "Education",
-          "Manufacturing"
-        ],
-        "summary": "Ransom-DB's YTD Jan 2027 snapshot recorded 12 leak-site victims (+9.1% vs 11 in early Jan 2026) led by BLACKLEDGER (3), Wasp (3), and Osiris (2), plus Anubis, INC Ransom, LockBit, and Paradox.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://x.com/Ransom_DB/status/2138908430156886454"
-          }
-        ]
-      },
-      {
-        "id": "ddw-tcn-zapier-looker-breach-jan01",
-        "title": "Zapier Confirms Data Breach via Staff Looker Account Exposing Plaintext Zap API Keys & Customer Records",
-        "timestamp": "2027-01-01 13:36 +08:00",
-        "status": "CONFIRMED",
-        "severity": "HIGH",
-        "category": "Breaches & Incidents",
-        "regions": [
-          "United States",
-          "Global"
-        ],
-        "sectors": [
-          "Technology",
-          "SaaS & Automation"
-        ],
-        "summary": "Zapier disclosed on Dec 31 that an intruder used a compromised employee account to query its internal Looker analytics tool between March 30 and July 27, 2026, exposing customer names, emails, hashed passwords, support ticket text, and any API keys/bearer tokens/credentials pasted directly into Webhooks, Code by Zapier, or URL steps. Standard App Connections were not confirmed affected; Zapier enforced SSO/MFA and shipped a credential cleanup tool.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2138871848704090371"
-          },
-          {
-            "name": "Cyber Security News (@The_Cyber_News)",
-            "url": "https://x.com/The_Cyber_News/status/2138841748340441187"
-          },
-          {
-            "name": "The Hacker News (@TheHackersNews)",
-            "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html"
-          },
-          {
-            "name": "Dark Web Informer (@DarkWebInformer)",
-            "url": "https://darkwebinformer.com/zapier-breach-exposes-customer-records-may-affect-api-keys/"
-          }
-        ]
-      },
-      {
-        "id": "breach-trihealth-confirmed-jan01",
-        "title": "TriHealth Confirms Unauthorized Access & File Exfiltration Following Wasp Ransomware Listing",
-        "timestamp": "2027-01-01 14:28 +08:00",
-        "status": "CONFIRMED",
-        "severity": "HIGH",
-        "category": "Breaches & Incidents",
-        "isRansomware": true,
-        "regions": [
-          "United States"
-        ],
-        "sectors": [
-          "Healthcare"
-        ],
-        "summary": "Cincinnati-based integrated health system TriHealth (6 hospitals, 130+ sites) confirmed on Dec 31 that files and documents were viewed, copied, and removed following unauthorized access discovered Dec 28. TriHealth stated patient care was unaffected and the intrusion is contained while investigating patient/staff data exposure; Wasp ransomware's earlier leak-site claim remains unattributed by TriHealth.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://x.com/Ransom_DB/status/2138885101043830966"
-          },
-          {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2139031013611213304"
+            "url": "https://x.com/DailyDarkWeb/status/2138940861148774710"
           }
         ]
       },
@@ -2782,71 +3924,30 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
-        "id": "ddw-openssh-10-7-security-fixes-jan01",
-        "title": "OpenSSH 10.7 Ships Record Batch of Security Fixes Including Proxy Multiplexing UAF & Krb5 Ticket Weakness",
-        "timestamp": "2027-01-01 12:05 +08:00",
-        "status": "ADVISORY",
-        "severity": "MEDIUM",
-        "category": "Vulnerability & Malware",
-        "regions": [
-          "Global"
-        ],
-        "sectors": [
-          "Infrastructure Software"
-        ],
-        "summary": "OpenSSH 10.7 shipped a record volume of bug and security fixes (driven by community and AI-assisted code audits), patching a remotely exploitable client-side use-after-free in ssh \"-O proxy\" multiplexing mode, a Kerberos 5 ticket substitution issue in sshd requiring an on-path attacker, and VerifyHostKeyDNS LDNS host impersonation risks (downgrading LDNS support to experimental).",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2138849145485975901"
-          }
-        ]
-      },
-      {
-        "id": "ddw-fsb-detains-moscow-infosec-ceo-jan01",
-        "title": "Russia's FSB Detains Moscow Cybersecurity CEO on High Treason Charges Over Alleged SBU Client Access",
-        "timestamp": "2027-01-01 14:20 +08:00",
-        "status": "CONFIRMED",
-        "severity": "MEDIUM",
-        "category": "Breaches & Incidents",
-        "regions": [
-          "Russia",
-          "Ukraine"
-        ],
-        "sectors": [
-          "Cybersecurity",
-          "Government"
-        ],
-        "summary": "Russia's FSB announced the pre-trial detention under Article 275 (high treason) of an unnamed Moscow information security firm's general director, alleging he provided Ukraine's SBU access to client systems including video surveillance feeds in 2025–2026. Claims come from Russian state authorities and highlight MSP/integrator insider-access risks.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2138883056807080200"
-          }
-        ]
-      },
-      {
-        "id": "ddw-freedom-mortgage-lead-list-jan01",
-        "title": "Unverified Dark Web Leak: Freedom Mortgage 53,771-Address Lead List Offered (2018–2019 Marketing Sample)",
-        "timestamp": "2027-01-01 14:41 +08:00",
+        "id": "rw-osiris-yingli-green-energy-spain-jan01",
+        "title": "Unverified Ransomware Claim: Osiris Lists Yingli Green Energy Spain, S.L.U",
+        "timestamp": "2027-01-01 11:10 +08:00",
         "status": "UNVERIFIED",
-        "severity": "LOW",
+        "severity": "MEDIUM",
         "category": "Dark Web Claim",
+        "isRansomware": true,
         "regions": [
-          "United States"
+          "Spain",
+          "Europe"
         ],
         "sectors": [
-          "Financial Services",
-          "Mortgage"
+          "Energy & Solar"
         ],
-        "summary": "A forum user advertised an alleged Freedom Mortgage CSV covering 53,771 borrower addresses, names, emails, phones, home values, and loan amounts; sample timestamps span Dec 2018–Oct 2019, indicating a repackaged historical marketing export rather than a fresh breach. Unverified claim.",
+        "summary": "Osiris ransomware listed solar energy firm Yingli Green Energy Spain, S.L.U on its leak site with a Jan 8, 2027 UTC countdown. Unverified threat-actor claim. DailyDarkWeb noted Osiris2026 claims 1.34 TB with document previews.",
         "cves": [],
         "sources": [
           {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/WWluZ2xpIEdyZWVuIEVuZXJneSBTcGFpbiwgUy5MLlVAb3Npcmlz"
+          },
+          {
             "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2138888363478225230"
+            "url": "https://x.com/DailyDarkWeb/status/2139120169976754278"
           }
         ]
       },
@@ -2874,32 +3975,128 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
-        "id": "rw-inc-ransom-dfd-russell-medical-jan01",
-        "title": "Unverified Ransomware Claim: INC Ransom Lists US Nonprofit DFD Russell Medical",
-        "timestamp": "2027-01-01 15:05 +08:00",
+        "id": "tr-adj-rw-wasp-volvo-tacdis-jan01",
+        "title": "Transportation (Adjacent): Unverified Ransomware Claim — Wasp Lists Volvo Car Retail Solutions (TACDIS)",
+        "timestamp": "2027-01-01 10:38 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Sweden",
+          "Europe",
+          "Japan"
+        ],
+        "sectors": [
+          "Automotive Software",
+          "Dealer Management Systems"
+        ],
+        "summary": "Wasp listed Gothenburg-based Volvo Car Retail Solutions (TACDIS), a dealer and workshop management platform serving ~10,000 users across Sweden, Norway, and Japan (also supporting Renault, Dacia, and Ford dealers), with a Jan 15, 2027 deadline and no stated data volume. Unverified claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138827191693566042"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/wasp"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/Vm9sdm8gQ2FyIFJldGFpbCBTb2x1dGlvbnMgKFRBQ0RJUylAV2FzcA"
+          },
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138797763135508856"
+          }
+        ]
+      },
+      {
+        "id": "unwire-eztv-torrent-malware-jan01",
+        "title": "Torrent Site EZTV Compromised: 498 of 500 Sampled Downloads Point to Malicious Windows ZIPs",
+        "timestamp": "2027-01-01 10:35 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Media & Consumer Internet"
+        ],
+        "summary": "Unwire.hk reported that torrent platform EZTV suffered a site compromise replacing legitimate download links—including decade-old entries—with malicious payloads; 498 of 500 sampled torrents redirected to trojanized ZIP archives containing Windows executables.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Unwire.hk / Unwire.pro",
+            "url": "https://unwire.hk/2027/01/01/eztv-torrent-hack-windows-malware/tech-secure/"
+          }
+        ]
+      },
+      {
+        "id": "au-rw-wasp-cabrini-health-jan01",
+        "title": "Australia: Unverified Ransomware Claim — Wasp Lists Melbourne-Based Cabrini Health",
+        "timestamp": "2027-01-01 10:26 +08:00",
         "status": "UNVERIFIED",
         "severity": "HIGH",
         "category": "Dark Web Claim",
         "isRansomware": true,
         "regions": [
-          "United States"
+          "Australia"
         ],
         "sectors": [
           "Healthcare"
         ],
-        "summary": "INC Ransom published Maine-based Federally Qualified Health Center DFD Russell Medical (dfdrussell.org) on its leak site. Unverified threat-actor claim.",
+        "summary": "Wasp ransomware listed Melbourne-based private hospital operator Cabrini Health (cabrini.com.au) on its leak site with a ~2-week countdown (Jan 15, 2027 UTC) and one blurred attachment without volume/data-type details. Cabrini had previously confirmed a Dec 3, 2026 administrative account breach and was listed by 2027 Dataleaks on Dec 7; Wasp's separate listing remains an unverified threat-actor claim.",
         "cves": [],
         "sources": [
           {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138824070942654634"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/wasp"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/Q2FicmluaSBIZWFsdGhAV2FzcA"
+          },
+          {
             "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://x.com/Ransom_DB/status/2138894400021319804"
+            "url": "https://x.com/Ransom_DB/status/2138798264468045845"
           }
         ]
       },
       {
-        "id": "rw-osiris-carrington-colleges-jan01",
-        "title": "Unverified Ransomware Claim: Osiris Lists US Higher-Ed Provider Carrington Colleges Group",
-        "timestamp": "2027-01-01 12:39 +08:00",
+        "id": "thn-threatsday-fbi-openssh-ai-ransomware-jan01",
+        "title": "The Hacker News ThreatsDay Roundup: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware & 17 More Stories",
+        "timestamp": "2027-01-01 10:03 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Research & Policy",
+        "regions": [
+          "United States",
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Government"
+        ],
+        "summary": "Weekly ThreatsDay threat-landscape briefing covering the FBI data breach, record OpenSSH security fixes, AI-operated ransomware tradecraft, commercial remote-support tool abuse by intrusion operators, and digital wallet upgrade vulnerabilities.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "The Hacker News (@TheHackersNews)",
+            "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
+          }
+        ]
+      },
+      {
+        "id": "rw-paradox-carter-ledyard-jan01",
+        "title": "Unverified Ransomware Claim: Paradox Lists US Law Firm Carter Ledyard & Milburn",
+        "timestamp": "2027-01-01 09:28 +08:00",
         "status": "UNVERIFIED",
         "severity": "MEDIUM",
         "category": "Dark Web Claim",
@@ -2908,67 +4105,294 @@ export const DIGEST_ARCHIVES = [
           "United States"
         ],
         "sectors": [
-          "Education"
+          "Legal Services"
         ],
-        "summary": "Osiris ransomware listed US higher-education institution Carrington Colleges Group on its leak site with a Jan 8, 2027 UTC countdown. Unverified threat-actor claim.",
+        "summary": "Paradox ransomware listed New York law firm Carter Ledyard & Milburn on its leak site with an extortion demand notice. Unverified threat-actor claim.",
         "cves": [],
         "sources": [
           {
             "name": "Ransomware.live (incl. map/HKG & map/AUS)",
-            "url": "https://www.ransomware.live/id/Q2FycmluZ3RvbiBDb2xsZWdlcyBHcm91cEBvc2lyaXM"
+            "url": "https://www.ransomware.live/id/Q2FydGVyIExlZHlhcmQgJiBNaWxidXJuQFBhcmFkb3g"
           }
         ]
       },
       {
-        "id": "rw-osiris-yingli-green-energy-spain-jan01",
-        "title": "Unverified Ransomware Claim: Osiris Lists Yingli Green Energy Spain, S.L.U",
-        "timestamp": "2027-01-01 11:10 +08:00",
+        "id": "ddw-agencypad-saas-leak-jan01",
+        "title": "Unverified Dark Web Leak: Forum Actor Claims Full 1.7 GB Production Dump of AgencyPad (844K Talent Profiles)",
+        "timestamp": "2027-01-01 09:17 +08:00",
         "status": "UNVERIFIED",
-        "severity": "MEDIUM",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "SaaS & Media",
+          "Entertainment"
+        ],
+        "summary": "A forum actor claimed to dump 1.7 GB of production data from modeling/casting CRM platform AgencyPad after an alleged ~$300K extortion demand was refused, citing 1,159 agencies, ~844,000 talent profiles, 3.4M industry contacts, 11.6M booking/invoice rows, and 8,000+ staff logins. Unverified claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138806706243084293"
+          }
+        ]
+      },
+      {
+        "id": "thw-linksys-re6700-cve-2026-162960-jan01",
+        "title": "Critical Linksys RE6700 OS Command Injection in mod_form.so Exposes Firmware to Remote Code Execution (CVE-2026-162960)",
+        "timestamp": "2027-01-01 09:15 +08:00",
+        "status": "ADVISORY",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Networking & Consumer Hardware"
+        ],
+        "summary": "NVD and The Hacker Wire disclosed CVE-2026-162960 (CVSS 4.0 9.3 Critical / THW 10.0), an unauthenticated OS command injection in Linksys RE6700 1.2.07.001 systemCommand/pingstart (mod_form.so) via command, ping_times, and ping_size parameters with a publicly disclosed exploit.",
+        "cves": [
+          "CVE-2026-162960"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/cve-2026-162960-linksys-re6700-os-command-injection-vulnerability-exposes/"
+          }
+        ]
+      },
+      {
+        "id": "tr-rw-blackledger-dachser-jan01",
+        "title": "Transportation: Unverified Ransomware Claim — BLACKLEDGER Lists German Logistics Giant Dachser (303K Orders Claimed)",
+        "timestamp": "2027-01-01 09:11 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
         "category": "Dark Web Claim",
         "isRansomware": true,
         "regions": [
-          "Spain",
-          "Europe"
+          "Germany",
+          "Global"
         ],
         "sectors": [
-          "Energy & Solar"
+          "Transportation",
+          "Logistics & Supply Chain"
         ],
-        "summary": "Osiris ransomware listed solar energy firm Yingli Green Energy Spain, S.L.U on its leak site with a Jan 8, 2027 UTC countdown. Unverified threat-actor claim.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
-            "url": "https://www.ransomware.live/id/WWluZ2xpIEdyZWVuIEVuZXJneSBTcGFpbiwgUy5MLlVAb3Npcmlz"
-          }
-        ]
-      },
-      {
-        "id": "rdb-monthly-ransomware-digest-jan01",
-        "title": "Monthly Ransomware Digest: 1,839 Victims Tracked Led by The Gentlemen (201), n0n (183) & 2027 Dataleaks (149)",
-        "timestamp": "2027-01-01 14:01 +08:00",
-        "status": "RESEARCH",
-        "severity": "LOW",
-        "category": "Research & Policy",
-        "isRansomware": true,
-        "regions": [
-          "Global",
-          "United States",
-          "United Kingdom",
-          "Germany"
-        ],
-        "sectors": [
-          "Cross-Sector",
-          "Manufacturing",
-          "Healthcare",
-          "Education"
-        ],
-        "summary": "Ransom-DB's monthly ransomware recap tracked 1,839 claimed victims led by The Gentlemen (201), n0n (183), 2027 Dataleaks (149), Medusa Locker (113), and Qilin (107), with the US, UK, and Germany most targeted across Manufacturing, Healthcare, Education, and Legal Services.",
+        "summary": "BLACKLEDGER listed German road, air, sea, and contract logistics group Dachser (42 countries), claiming 303,261 orders, 41,259 customer accounts, 5,457 invoices, 1,153 agencies, and 1.82M PII field values dated Dec 21, 2026. Unverified threat-actor claim.",
         "cves": [],
         "sources": [
           {
             "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://x.com/Ransom_DB/status/2138878211727430077"
+            "url": "https://x.com/Ransom_DB/status/2138805314564583859"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/RGFjaHNlckBCbGFja2xlZGdlcg"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139006296363852155"
+          }
+        ]
+      },
+      {
+        "id": "tr-rw-blackledger-easyship-jan01",
+        "title": "Transportation: Unverified Ransomware Claim — BLACKLEDGER Lists E-Commerce Shipping Platform EasyShip (24 GB Claimed)",
+        "timestamp": "2027-01-01 09:10 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States",
+          "Global"
+        ],
+        "sectors": [
+          "Transportation",
+          "Shipping & Logistics",
+          "E-Commerce Fulfillment"
+        ],
+        "summary": "BLACKLEDGER listed global shipping and fulfillment aggregator EasyShip (550+ couriers), claiming a 24.07 GB dump containing 260,036 unique invoice records, 260,032 air waybill (AWB) numbers, 211k consignee names/emails, and 17,302 shippers dated Dec 23, 2026. Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138805060494565557"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/RWFzeVNoaXBAQmxhY2tsZWRnZXI"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139006296363852155"
+          }
+        ]
+      },
+      {
+        "id": "ddw-argentina-police-university-leak-jan01",
+        "title": "Unverified Dark Web Leak: Universidad de la Policía Federal Argentina Database Posted on Two Forums",
+        "timestamp": "2027-01-01 09:03 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Argentina",
+          "South America"
+        ],
+        "sectors": [
+          "Education",
+          "Law Enforcement"
+        ],
+        "summary": "Two separate posters on different dark web forums simultaneously published an identical-schema database allegedly from Argentina's Federal Police University (names, emails, DOBs, national IDs, addresses, phones, social profiles), posing elevated doxxing risk. Unverified claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138803366511681892"
+          }
+        ]
+      },
+      {
+        "id": "tr-rw-blackledger-ceva-logistics-jan01",
+        "title": "Transportation: Unverified Ransomware Claim — BLACKLEDGER Lists CEVA Logistics (7.56M CSV Rows Claimed)",
+        "timestamp": "2027-01-01 08:55 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "France",
+          "Global"
+        ],
+        "sectors": [
+          "Transportation",
+          "Logistics & Supply Chain"
+        ],
+        "summary": "BLACKLEDGER listed Marseille-headquartered global freight and contract logistics provider CEVA Logistics (170+ countries), claiming 7,563,482 CSV rows, 5.96M contact records, 1.45M emails, 1.71M phone numbers, 1.365M packing lists, and 137k tracking records dated Dec 21, 2026. Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/Q0VWQSBMb2dpc3RpY3NAQmxhY2tsZWRnZXI"
+          },
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138801285222514915"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139006296363852155"
+          }
+        ]
+      },
+      {
+        "id": "tr-rw-blackledger-shopwedo-jan01",
+        "title": "Transportation: Unverified Ransomware Claim — BLACKLEDGER Indexes Belgian Logistics Firm ShopWeDo on Ransomware.live",
+        "timestamp": "2027-01-01 08:55 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Belgium",
+          "Europe"
+        ],
+        "sectors": [
+          "Transportation",
+          "Logistics & Fulfillment"
+        ],
+        "summary": "BLACKLEDGER's leak-site listing for Belgian parcel and warehouse e-fulfilment logistics company ShopWeDo was indexed on Ransomware.live, citing customer PII, billing/delivery data, order history, and shipping/tracking records breached Dec 16 and leaked Dec 31, 2026. Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/U2hvcFdlRG9AQmxhY2tsZWRnZXI"
+          }
+        ]
+      },
+      {
+        "id": "rw-blackledger-rogers-canada-jan01",
+        "title": "Unverified Ransomware Claim: BLACKLEDGER Lists Canadian Telecom Giant Rogers Communications (4M Records Claimed)",
+        "timestamp": "2027-01-01 08:55 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "CRITICAL",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Canada",
+          "North America"
+        ],
+        "sectors": [
+          "Telecommunications"
+        ],
+        "summary": "BLACKLEDGER listed Canadian telecom operator Rogers Communications (rogers.com), claiming 4 million records including customer/employee PII, device IDs, service plans, work orders, transaction logs, and authentication/session data dated Dec 20, 2026. Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/Um9nZXJzQEJsYWNrbGVkZ2Vy"
+          },
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138777377333182732"
+          }
+        ]
+      },
+      {
+        "id": "hk-rthk-mtr-cybersecurity-ai-jan01",
+        "title": "Hong Kong / Transportation: MTR Chairman Kam Chak-pui Emphasizes Cybersecurity Readiness & Human Oversight Over AI",
+        "timestamp": "2027-01-01 08:20 +08:00",
+        "status": "CONFIRMED",
+        "severity": "LOW",
+        "category": "Research & Policy",
+        "regions": [
+          "Hong Kong"
+        ],
+        "sectors": [
+          "Transportation",
+          "Rail & Public Transit",
+          "Critical Infrastructure"
+        ],
+        "summary": "In an RTHK interview, MTR Corporation Chairman Kam Chak-pui stated that cybersecurity is a critical priority for MTR and that the rail operator applies dynamically updated industry best-practice risk management to guard against external interference, while ensuring safety-related decisions remain with human professionals rather than being delegated entirely to AI.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "RTHK News",
+            "url": "https://news.rthk.hk/rthk/ch/video-gallery.htm?vid=1883639"
+          },
+          {
+            "name": "RTHK News",
+            "url": "https://news.rthk.hk/rthk/ch/latest-news.htm"
+          },
+          {
+            "name": "HKEJ",
+            "url": "https://www.hkej.com/instantnews/current/article/4605669"
+          }
+        ]
+      },
+      {
+        "id": "scmp-maybank-singapore-cyberattack-jan01",
+        "title": "Maybank Singapore Cyberattack Analysis: Security Check Bypass Led to S$227K in Unauthorized Transfers Across 1,160 Customers",
+        "timestamp": "2027-01-01 08:00 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "Singapore",
+          "Asia-Pacific"
+        ],
+        "sectors": [
+          "Financial Services",
+          "Banking"
+        ],
+        "summary": "SCMP analyzed the Maybank Singapore cyberattack where attackers bypassed authentication/security checks rather than relying on standard phishing, affecting ~1,160 customers including 138 victims who suffered S$227,000 (US$174,000) in unauthorized fund transfers.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "SCMP",
+            "url": "https://www.scmp.com/week-asia/economics/article/3379948/beyond-phishing-what-maybank-singapore-cyberattack-reveals-about-banking-risks?pgtype=live"
           }
         ]
       },
@@ -3007,231 +4431,14 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "The Cyber Security Hub (@TheCyberSecHub)",
             "url": "https://x.com/TheCyberSecHub/status/2138993995862966712"
-          }
-        ]
-      },
-      {
-        "id": "thw-linksys-re6700-cve-2026-162960-jan01",
-        "title": "Critical Linksys RE6700 OS Command Injection in mod_form.so Exposes Firmware to Remote Code Execution (CVE-2026-162960)",
-        "timestamp": "2027-01-01 09:15 +08:00",
-        "status": "ADVISORY",
-        "severity": "CRITICAL",
-        "category": "Vulnerability & Malware",
-        "regions": [
-          "Global"
-        ],
-        "sectors": [
-          "Networking & Consumer Hardware"
-        ],
-        "summary": "NVD and The Hacker Wire disclosed CVE-2026-162960 (CVSS 4.0 9.3 Critical / THW 10.0), an unauthenticated OS command injection in Linksys RE6700 1.2.07.001 systemCommand/pingstart (mod_form.so) via command, ping_times, and ping_size parameters with a publicly disclosed exploit.",
-        "cves": [
-          "CVE-2026-162960"
-        ],
-        "sources": [
-          {
-            "name": "The Hacker Wire (@TheHackerWire)",
-            "url": "https://www.thehackerwire.com/cve-2026-162960-linksys-re6700-os-command-injection-vulnerability-exposes/"
-          }
-        ]
-      },
-      {
-        "id": "thw-stormkit-cve-2026-163474-jan01",
-        "title": "Critical Stormkit Unauthenticated Webhook Handler Enables Arbitrary Deployment Execution (CVE-2026-163474)",
-        "timestamp": "2027-01-01 07:00 +08:00",
-        "status": "ADVISORY",
-        "severity": "CRITICAL",
-        "category": "Vulnerability & Malware",
-        "regions": [
-          "Global"
-        ],
-        "sectors": [
-          "DevOps & Cloud Platforms"
-        ],
-        "summary": "Stormkit prior to 2026.09.28.1 lacks signature/authentication checks in handlerInboundWebhooks() (CVE-2026-163474, CVSS 4.0 9.3 Critical / THW 9.8), letting unauthenticated attackers knowing a repo name forge pull-request payloads, run arbitrary build scripts, and expose env secrets and Git tokens.",
-        "cves": [
-          "CVE-2026-163474"
-        ],
-        "sources": [
-          {
-            "name": "The Hacker Wire (@TheHackerWire)",
-            "url": "https://www.thehackerwire.com/cve-2026-163474-stormkit-unauthenticated-webhook-handler-enables-arbitrary/"
-          }
-        ]
-      },
-      {
-        "id": "unwire-eztv-torrent-malware-jan01",
-        "title": "Torrent Site EZTV Compromised: 498 of 500 Sampled Downloads Point to Malicious Windows ZIPs",
-        "timestamp": "2027-01-01 10:35 +08:00",
-        "status": "CONFIRMED",
-        "severity": "HIGH",
-        "category": "Vulnerability & Malware",
-        "regions": [
-          "Global"
-        ],
-        "sectors": [
-          "Media & Consumer Internet"
-        ],
-        "summary": "Unwire.hk reported that torrent platform EZTV suffered a site compromise replacing legitimate download links—including decade-old entries—with malicious payloads; 498 of 500 sampled torrents redirected to trojanized ZIP archives containing Windows executables.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Unwire.hk / Unwire.pro",
-            "url": "https://unwire.hk/2027/01/01/eztv-torrent-hack-windows-malware/tech-secure/"
-          }
-        ]
-      },
-      {
-        "id": "hkepc-unwire-anthropic-umber-finch-jan01",
-        "title": "Anthropic Faces Class Action Lawsuit Over Claude Desktop \"Umber Finch\" Inspection Module & Apologizes for Privacy Incidents",
-        "timestamp": "2027-01-01 11:14 +08:00",
-        "status": "CONFIRMED",
-        "severity": "MEDIUM",
-        "category": "Breaches & Incidents",
-        "regions": [
-          "United States",
-          "Global"
-        ],
-        "sectors": [
-          "Artificial Intelligence",
-          "Software"
-        ],
-        "summary": "Two users filed a proposed federal class action in Northern District of California on Dec 30 alleging Anthropic secretly shipped an \"Umber Finch\" device-scanning module in Claude Desktop updates (Dec 15–27); Anthropic CTO Rahul Patil apologized on Jan 1 for two privacy incidents, removed the code in v20.3155.2+, and announced an audit of data collection practices and vendor ties.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "HKEPC (@hkepcmedia)",
-            "url": "https://x.com/hkepcmedia/status/2138832206412013718"
           },
           {
-            "name": "Unwire.hk / Unwire.pro",
-            "url": "https://unwire.hk/2027/01/01/anthropic-claude-privacy-incidents-apology-data-audit/tech-secure/"
+            "name": "Dark Web Informer (@DarkWebInformer)",
+            "url": "https://darkwebinformer.com/hackers-test-d0wnp0ur-iphone-exploit-kit-on-hacked-websites/"
           },
           {
-            "name": "Reuters",
-            "url": "https://www.reuters.com/business/anthropic-audit-data-practices-vendor-ties-after-privacy-incidents-2027-01-01/"
-          },
-          {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2138940861148774710"
-          }
-        ]
-      },
-      {
-        "id": "thn-threatsday-fbi-openssh-ai-ransomware-jan01",
-        "title": "The Hacker News ThreatsDay Roundup: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware & 17 More Stories",
-        "timestamp": "2027-01-01 10:03 +08:00",
-        "status": "CONFIRMED",
-        "severity": "HIGH",
-        "category": "Research & Policy",
-        "regions": [
-          "United States",
-          "Global"
-        ],
-        "sectors": [
-          "Cross-Sector",
-          "Government"
-        ],
-        "summary": "Weekly ThreatsDay threat-landscape briefing covering the FBI data breach, record OpenSSH security fixes, AI-operated ransomware tradecraft, commercial remote-support tool abuse by intrusion operators, and digital wallet upgrade vulnerabilities.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "The Hacker News (@TheHackersNews)",
-            "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
-          }
-        ]
-      },
-      {
-        "id": "scmp-maybank-singapore-cyberattack-jan01",
-        "title": "Maybank Singapore Cyberattack Analysis: Security Check Bypass Led to S$227K in Unauthorized Transfers Across 1,160 Customers",
-        "timestamp": "2027-01-01 08:00 +08:00",
-        "status": "CONFIRMED",
-        "severity": "HIGH",
-        "category": "Breaches & Incidents",
-        "regions": [
-          "Singapore",
-          "Asia-Pacific"
-        ],
-        "sectors": [
-          "Financial Services",
-          "Banking"
-        ],
-        "summary": "SCMP analyzed the Maybank Singapore cyberattack where attackers bypassed authentication/security checks rather than relying on standard phishing, affecting ~1,160 customers including 138 victims who suffered S$227,000 (US$174,000) in unauthorized fund transfers.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "SCMP",
-            "url": "https://www.scmp.com/week-asia/economics/article/3379948/beyond-phishing-what-maybank-singapore-cyberattack-reveals-about-banking-risks?pgtype=live"
-          }
-        ]
-      },
-      {
-        "id": "reuters-datadog-partner-network-updated-jan01",
-        "title": "Datadog Resolves Partner Network Security Issue Following Leaked Employee Credentials (Updated)",
-        "timestamp": "2027-01-01 07:00 +08:00",
-        "status": "CONFIRMED",
-        "severity": "MEDIUM",
-        "category": "Breaches & Incidents",
-        "regions": [
-          "United States",
-          "Global"
-        ],
-        "sectors": [
-          "Cloud Monitoring",
-          "Cybersecurity"
-        ],
-        "summary": "Datadog confirmed (updated ~07:00 +08:00) it notified a small number of partners and remediated unauthorized exposure affecting some Datadog Partner Network accounts caused by leaked employee credentials, noting core systems and customers remained unaffected.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Reuters",
-            "url": "https://www.reuters.com/technology/cybersecurity/cybersecurity-firm-datadog-says-partner-network-issue-resolved-after-leaked-2026-12-31/"
-          }
-        ]
-      },
-      {
-        "id": "ddw-agencypad-saas-leak-jan01",
-        "title": "Unverified Dark Web Leak: Forum Actor Claims Full 1.7 GB Production Dump of AgencyPad (844K Talent Profiles)",
-        "timestamp": "2027-01-01 09:17 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "HIGH",
-        "category": "Dark Web Claim",
-        "regions": [
-          "Global"
-        ],
-        "sectors": [
-          "SaaS & Media",
-          "Entertainment"
-        ],
-        "summary": "A forum actor claimed to dump 1.7 GB of production data from modeling/casting CRM platform AgencyPad after an alleged ~$300K extortion demand was refused, citing 1,159 agencies, ~844,000 talent profiles, 3.4M industry contacts, 11.6M booking/invoice rows, and 8,000+ staff logins. Unverified claim.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2138806706243084293"
-          }
-        ]
-      },
-      {
-        "id": "ddw-argentina-police-university-leak-jan01",
-        "title": "Unverified Dark Web Leak: Universidad de la Policía Federal Argentina Database Posted on Two Forums",
-        "timestamp": "2027-01-01 09:03 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "HIGH",
-        "category": "Dark Web Claim",
-        "regions": [
-          "Argentina",
-          "South America"
-        ],
-        "sectors": [
-          "Education",
-          "Law Enforcement"
-        ],
-        "summary": "Two separate posters on different dark web forums simultaneously published an identical-schema database allegedly from Argentina's Federal Police University (names, emails, DOBs, national IDs, addresses, phones, social profiles), posing elevated doxxing risk. Unverified claim.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Dark Web Intelligence (@DailyDarkWeb)",
-            "url": "https://x.com/DailyDarkWeb/status/2138803366511681892"
+            "name": "Cyber Threat Intelligence (@gbhackers_news)",
+            "url": "https://gbhackers.com/d0wnp0ur-exploit-kit/"
           }
         ]
       },
@@ -3259,57 +4466,6 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
-        "id": "rw-paradox-carter-ledyard-jan01",
-        "title": "Unverified Ransomware Claim: Paradox Lists US Law Firm Carter Ledyard & Milburn",
-        "timestamp": "2027-01-01 09:28 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "MEDIUM",
-        "category": "Dark Web Claim",
-        "isRansomware": true,
-        "regions": [
-          "United States"
-        ],
-        "sectors": [
-          "Legal Services"
-        ],
-        "summary": "Paradox ransomware listed New York law firm Carter Ledyard & Milburn on its leak site with an extortion demand notice. Unverified threat-actor claim.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
-            "url": "https://www.ransomware.live/id/Q2FydGVyIExlZHlhcmQgJiBNaWxidXJuQFBhcmFkb3g"
-          }
-        ]
-      },
-      {
-        "id": "rw-blackledger-rogers-canada-jan01",
-        "title": "Unverified Ransomware Claim: BLACKLEDGER Lists Canadian Telecom Giant Rogers Communications (4M Records Claimed)",
-        "timestamp": "2027-01-01 08:55 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "CRITICAL",
-        "category": "Dark Web Claim",
-        "isRansomware": true,
-        "regions": [
-          "Canada",
-          "North America"
-        ],
-        "sectors": [
-          "Telecommunications"
-        ],
-        "summary": "BLACKLEDGER listed Canadian telecom operator Rogers Communications (rogers.com), claiming 4 million records including customer/employee PII, device IDs, service plans, work orders, transaction logs, and authentication/session data dated Dec 20, 2026. Unverified threat-actor claim.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
-            "url": "https://www.ransomware.live/id/Um9nZXJzQEJsYWNrbGVkZ2Vy"
-          },
-          {
-            "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://x.com/Ransom_DB/status/2138777377333182732"
-          }
-        ]
-      },
-      {
         "id": "rw-whitearmor-stryker-lockton-klinikk-jan01",
         "title": "Unverified Ransomware Claims: WhiteArmor Lists Stryker, Lockton Insurance & Klinikk Hausken",
         "timestamp": "2027-01-01 07:23 +08:00",
@@ -3327,7 +4483,7 @@ export const DIGEST_ARCHIVES = [
           "Insurance",
           "Healthcare"
         ],
-        "summary": "WhiteArmor published Fortune 500 medical technology firm Stryker, global independent insurance broker Lockton (150+ offices), and Norwegian fertility clinic group Klinikk Hausken on its leak site. Unverified threat-actor claims. Ransomware.live indexed the listings (18:46–18:47 +08:00) with demands of $15,000,000 each for Stryker (19 GB) and Lockton (30 GB), and $500,000 for Klinikk Hausken.",
+        "summary": "WhiteArmor published Fortune 500 medical technology firm Stryker, global independent insurance broker Lockton (150+ offices), and Norwegian fertility clinic group Klinikk Hausken on its leak site. Unverified threat-actor claims. Ransomware.live indexed the listings (18:46–18:47 +08:00) with demands of $15,000,000 each for Stryker (19 GB) and Lockton (30 GB), and $500,000 for Klinikk Hausken. DailyDarkWeb noted Stryker claims include 62,864 ICU device records and 19 GB media assets, while Lockton claims cover 30 GB (701 auto ID cards, 1,512 staff profiles) with a Jan 20, 2027 deadline.",
         "cves": [],
         "sources": [
           {
@@ -3349,61 +4505,75 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Ransomware.live (incl. map/HKG & map/AUS)",
             "url": "https://www.ransomware.live/id/S2xpbmlrayBIYXVza2VuQFdoaXRlYXJtb3I"
-          }
-        ]
-      },
-      {
-        "id": "rw-redjohn-pharma-wave-jan01",
-        "title": "Unverified Ransomware Wave: Red John Lists AstraZeneca (UK), Sanofi (France) & Profex (China)",
-        "timestamp": "2027-01-01 07:02 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "HIGH",
-        "category": "Dark Web Claim",
-        "isRansomware": true,
-        "regions": [
-          "United Kingdom",
-          "France",
-          "China",
-          "Global"
-        ],
-        "sectors": [
-          "Pharmaceuticals",
-          "Healthcare"
-        ],
-        "summary": "Ransom group Red John listed pharmaceutical majors AstraZeneca and Sanofi alongside Shanghai specialty healthcare firm Profex in rapid succession on Ransom-DB alerts. Unverified threat-actor claims.",
-        "cves": [],
-        "sources": [
+          },
           {
-            "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://x.com/Ransom_DB/status/2138772857647669575"
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139121969815548079"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139122278939955226"
           }
         ]
       },
       {
-        "id": "rw-gentlemen-semiconductor-ibm-wave-jan01",
-        "title": "Unverified Ransomware Wave: The Gentlemen Lists IBM, ASE Technology (Taiwan), ams OSRAM (Austria) & Vishay",
-        "timestamp": "2027-01-01 06:53 +08:00",
+        "id": "rw-paradox-kkr-cuckleaks-sothebys-jan01",
+        "title": "Unverified Ransomware Claims: Paradox Lists Asset Manager KKR ($796B AUM) & CuckLeaks Lists Sothebys",
+        "timestamp": "2027-01-01 07:21 +08:00",
         "status": "UNVERIFIED",
         "severity": "HIGH",
         "category": "Dark Web Claim",
         "isRansomware": true,
         "regions": [
           "United States",
-          "Taiwan",
-          "Austria",
           "Global"
         ],
         "sectors": [
-          "Semiconductors",
-          "Information Technology",
-          "Electronics Manufacturing"
+          "Financial Services",
+          "Asset Management",
+          "Luxury Retail"
         ],
-        "summary": "The Gentlemen ransomware group simultaneously listed IBM, Taiwanese semiconductor assembly/test giant ASE Technology Holding, Austrian optical/sensor maker ams OSRAM, and US component maker Vishay. Unverified threat-actor claims.",
+        "summary": "Paradox listed global investment firm KKR (kkr.com) and CuckLeaks listed multinational auction house Sothebys (sothebys.com) on leak trackers. Unverified threat-actor claims. Ransomnews analysis counted 4,622 client records and 678 auction lots in CuckLeaks’ Sotheby’s dump (no passwords/cards); Sotheby’s press office closed until Jan 5.",
         "cves": [],
         "sources": [
           {
             "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://x.com/Ransom_DB/status/2138770582887870562"
+            "url": "https://x.com/Ransom_DB/status/2138777628353982652"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2139110154901790888"
+          }
+        ]
+      },
+      {
+        "id": "rw-rhysida-everest-shiba-multi-jan01",
+        "title": "Unverified Ransomware Claims: Rhysida Lists Quinault Indian Nation; Everest, Shiba, Booba, Exodus, Play News & Payload Post Enterprise Targets",
+        "timestamp": "2027-01-01 07:18 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States",
+          "Switzerland",
+          "China",
+          "Mexico",
+          "Costa Rica",
+          "Italy"
+        ],
+        "sectors": [
+          "Government",
+          "IT Services",
+          "Retail",
+          "Nonprofit"
+        ],
+        "summary": "Additional leak-site disclosures tracked by @Ransom_DB: Rhysida (Quinault Indian Nation, US), Everest (health and life AG, Switzerland), Shiba (Dalian BJB Infotech, China/Japan clients), Booba (Greenwich House, US), Exodus (Softok2, Mexico), Play News (Advision Development, Costa Rica), and Payload (QS Informatica, Italy). Unverified claims.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138771840399015961"
           }
         ]
       },
@@ -3461,6 +4631,35 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
+        "id": "rw-lockbit-obsoft-commonspirit-idefeey-jan01",
+        "title": "Unverified Ransomware Claims: Obsoft Lists CommonSpirit Health & LockBit Lists Cognitive / IDEFEEY (Mexico Govt)",
+        "timestamp": "2027-01-01 07:14 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States",
+          "Mexico"
+        ],
+        "sectors": [
+          "Healthcare",
+          "Government"
+        ],
+        "summary": "Obsoft listed major US nonprofit hospital network CommonSpirit (156 hospitals); LockBit listed healthcare AI firm Cognitive and Mexican state agency IDEFEEY (Yucatán); Spirals listed WorkWell occupational clinics. Unverified claims.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138775869552251095"
+          },
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138905722876309597"
+          }
+        ]
+      },
+      {
         "id": "rw-kodot-cambodia-interior-jan01",
         "title": "Unverified Ransomware Claim: KODOT Lists Cambodia Ministry of Interior (interior.gov.kh)",
         "timestamp": "2027-01-01 07:13 +08:00",
@@ -3486,28 +4685,27 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
-        "id": "rw-paradox-kkr-cuckleaks-sothebys-jan01",
-        "title": "Unverified Ransomware Claims: Paradox Lists Asset Manager KKR ($796B AUM) & CuckLeaks Lists Sothebys",
-        "timestamp": "2027-01-01 07:21 +08:00",
+        "id": "tr-rw-kodot-cambodia-mpwt-jan01",
+        "title": "Transportation: Unverified Ransomware Claim — KODOT Lists Cambodia Ministry of Public Works and Transport (mpwt.gov.kh)",
+        "timestamp": "2027-01-01 07:12 +08:00",
         "status": "UNVERIFIED",
         "severity": "HIGH",
         "category": "Dark Web Claim",
         "isRansomware": true,
         "regions": [
-          "United States",
-          "Global"
+          "Cambodia",
+          "Asia-Pacific"
         ],
         "sectors": [
-          "Financial Services",
-          "Asset Management",
-          "Luxury Retail"
+          "Government",
+          "Public Works & Transport"
         ],
-        "summary": "Paradox listed global investment firm KKR (kkr.com) and CuckLeaks listed multinational auction house Sothebys (sothebys.com) on leak trackers. Unverified threat-actor claims.",
+        "summary": "KODOT published Cambodia's Ministry of Public Works and Transport (mpwt.gov.kh), which oversees national roads, ports, railways, vehicle registration, and driver licensing. Listed alongside Cambodia's Ministry of Interior. Unverified threat-actor claim.",
         "cves": [],
         "sources": [
           {
             "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://x.com/Ransom_DB/status/2138777628353982652"
+            "url": "https://x.com/Ransom_DB/status/2138775367892578548"
           }
         ]
       },
@@ -3532,6 +4730,109 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Ransom-DB (@Ransom_DB)",
             "url": "https://x.com/Ransom_DB/status/2138774356280881502"
+          }
+        ]
+      },
+      {
+        "id": "rw-redjohn-pharma-wave-jan01",
+        "title": "Unverified Ransomware Wave: Red John Lists AstraZeneca (UK), Sanofi (France) & Profex (China)",
+        "timestamp": "2027-01-01 07:02 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United Kingdom",
+          "France",
+          "China",
+          "Global"
+        ],
+        "sectors": [
+          "Pharmaceuticals",
+          "Healthcare"
+        ],
+        "summary": "Ransom group Red John listed pharmaceutical majors AstraZeneca and Sanofi alongside Shanghai specialty healthcare firm Profex in rapid succession on Ransom-DB alerts. Unverified threat-actor claims.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138772857647669575"
+          }
+        ]
+      },
+      {
+        "id": "thw-stormkit-cve-2026-163474-jan01",
+        "title": "Critical Stormkit Unauthenticated Webhook Handler Enables Arbitrary Deployment Execution (CVE-2026-163474)",
+        "timestamp": "2027-01-01 07:00 +08:00",
+        "status": "ADVISORY",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "DevOps & Cloud Platforms"
+        ],
+        "summary": "Stormkit prior to 2026.09.28.1 lacks signature/authentication checks in handlerInboundWebhooks() (CVE-2026-163474, CVSS 4.0 9.3 Critical / THW 9.8), letting unauthenticated attackers knowing a repo name forge pull-request payloads, run arbitrary build scripts, and expose env secrets and Git tokens.",
+        "cves": [
+          "CVE-2026-163474"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/cve-2026-163474-stormkit-unauthenticated-webhook-handler-enables-arbitrary/"
+          }
+        ]
+      },
+      {
+        "id": "reuters-datadog-partner-network-updated-jan01",
+        "title": "Datadog Resolves Partner Network Security Issue Following Leaked Employee Credentials (Updated)",
+        "timestamp": "2027-01-01 07:00 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "United States",
+          "Global"
+        ],
+        "sectors": [
+          "Cloud Monitoring",
+          "Cybersecurity"
+        ],
+        "summary": "Datadog confirmed (updated ~07:00 +08:00) it notified a small number of partners and remediated unauthorized exposure affecting some Datadog Partner Network accounts caused by leaked employee credentials, noting core systems and customers remained unaffected.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/technology/cybersecurity/cybersecurity-firm-datadog-says-partner-network-issue-resolved-after-leaked-2026-12-31/"
+          }
+        ]
+      },
+      {
+        "id": "rw-gentlemen-semiconductor-ibm-wave-jan01",
+        "title": "Unverified Ransomware Wave: The Gentlemen Lists IBM, ASE Technology (Taiwan), ams OSRAM (Austria) & Vishay",
+        "timestamp": "2027-01-01 06:53 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States",
+          "Taiwan",
+          "Austria",
+          "Global"
+        ],
+        "sectors": [
+          "Semiconductors",
+          "Information Technology",
+          "Electronics Manufacturing"
+        ],
+        "summary": "The Gentlemen ransomware group simultaneously listed IBM, Taiwanese semiconductor assembly/test giant ASE Technology Holding, Austrian optical/sensor maker ams OSRAM, and US component maker Vishay. Unverified threat-actor claims.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138770582887870562"
           }
         ]
       },
@@ -3565,62 +4866,26 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
-        "id": "rw-lockbit-obsoft-commonspirit-idefeey-jan01",
-        "title": "Unverified Ransomware Claims: Obsoft Lists CommonSpirit Health & LockBit Lists Cognitive / IDEFEEY (Mexico Govt)",
-        "timestamp": "2027-01-01 07:14 +08:00",
-        "status": "UNVERIFIED",
-        "severity": "HIGH",
-        "category": "Dark Web Claim",
-        "isRansomware": true,
-        "regions": [
-          "United States",
-          "Mexico"
-        ],
-        "sectors": [
-          "Healthcare",
-          "Government"
-        ],
-        "summary": "Obsoft listed major US nonprofit hospital network CommonSpirit (156 hospitals); LockBit listed healthcare AI firm Cognitive and Mexican state agency IDEFEEY (Yucatán); Spirals listed WorkWell occupational clinics. Unverified claims.",
-        "cves": [],
-        "sources": [
-          {
-            "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://x.com/Ransom_DB/status/2138775869552251095"
-          },
-          {
-            "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://x.com/Ransom_DB/status/2138905722876309597"
-          }
-        ]
-      },
-      {
-        "id": "rw-rhysida-everest-shiba-multi-jan01",
-        "title": "Unverified Ransomware Claims: Rhysida Lists Quinault Indian Nation; Everest, Shiba, Booba, Exodus, Play News & Payload Post Enterprise Targets",
-        "timestamp": "2027-01-01 07:18 +08:00",
+        "id": "tr-adj-rw-n0n-aaa-northeast-jan01",
+        "title": "Transportation (Adjacent): Unverified Ransomware Claim — n0n Lists AAA Northeast (6.5M-Member Motor Club)",
+        "timestamp": "2027-01-01 06:41 +08:00",
         "status": "UNVERIFIED",
         "severity": "MEDIUM",
         "category": "Dark Web Claim",
         "isRansomware": true,
         "regions": [
-          "United States",
-          "Switzerland",
-          "China",
-          "Mexico",
-          "Costa Rica",
-          "Italy"
+          "United States"
         ],
         "sectors": [
-          "Government",
-          "IT Services",
-          "Retail",
-          "Nonprofit"
+          "Motor Club",
+          "Automotive Services"
         ],
-        "summary": "Additional leak-site disclosures tracked by @Ransom_DB: Rhysida (Quinault Indian Nation, US), Everest (health and life AG, Switzerland), Shiba (Dalian BJB Infotech, China/Japan clients), Booba (Greenwich House, US), Exodus (Softok2, Mexico), Play News (Advision Development, Costa Rica), and Payload (QS Informatica, Italy). Unverified claims.",
+        "summary": "Ransomware group n0n published US motor club AAA Northeast (northeast.aaa.com), which provides roadside assistance, driver training, travel, and insurance to 6.5M+ members. Unverified threat-actor claim.",
         "cves": [],
         "sources": [
           {
             "name": "Ransom-DB (@Ransom_DB)",
-            "url": "https://x.com/Ransom_DB/status/2138771840399015961"
+            "url": "https://x.com/Ransom_DB/status/2138767564058587297"
           }
         ]
       }
@@ -3635,86 +4900,14 @@ export const DIGEST_ARCHIVES = [
         "cvssVersion": "CVSS 4.0",
         "severity": "CRITICAL",
         "cwe": "CWE-288",
-        "epss": 1.45,
-        "epssPercentile": 74.95,
+        "epss": 8.55,
+        "epssPercentile": 95.4,
         "inKev": true,
         "kevDue": "2027-01-03",
         "ransomware": "Unknown",
         "exploitStatus": "Active Exploitation (CISA KEV Added 2026-12-31, Due 2027-01-03)",
         "isZeroDay": true,
         "action": "Patch HaloPSA to >= 2.250.115 (or beta >= 2.264.9) immediately per CISA BOD 26-04 and run forensic triage for rogue Administrator API apps."
-      },
-      {
-        "cve": "CVE-2026-163464",
-        "cnvd": null,
-        "product": "Guaardvark (< 3.6.0)",
-        "flaw": "Missing authentication in POST /api/swarm/launch (omitted in auth_guard.py) allowing unauthenticated RCE via coding agents",
-        "cvss": 9.3,
-        "cvssVersion": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "cwe": "CWE-306",
-        "epss": null,
-        "epssPercentile": null,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Public Advisory & Fix Released (GHSA-r8wc-h9f9-7fj8 / NVD)",
-        "isZeroDay": false,
-        "action": "Upgrade Guaardvark to >= 3.6.0 and restrict network exposure of /api/swarm/launch."
-      },
-      {
-        "cve": "CVE-2026-163740",
-        "cnvd": null,
-        "product": "Dolibarr ERP CRM (8.0.0–24.0.4)",
-        "flaw": "LDAP authentication bypass in check_user_password_ldap() accepting empty passwords over WebDAV, SOAP, or OpenID logins",
-        "cvss": 9.3,
-        "cvssVersion": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "cwe": "CWE-287",
-        "epss": null,
-        "epssPercentile": null,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Public Patch & Advisory (NVD / Dolibarr PR #44939)",
-        "isZeroDay": false,
-        "action": "Apply commit 5d83bee60d / upgrade Dolibarr past 24.0.4 and disable anonymous LDAP binds on directory servers."
-      },
-      {
-        "cve": "CVE-2026-163768",
-        "cnvd": null,
-        "product": "WGDashboard (4.3.0 < 4.3.5)",
-        "flaw": "Missing rate limiting on 6-digit password reset tokens in /client/api/resetPassword enabling account takeover and WireGuard private key theft",
-        "cvss": 9.3,
-        "cvssVersion": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "cwe": "CWE-307",
-        "epss": null,
-        "epssPercentile": null,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Public Advisory & Fix Released (GHSA-6r42-rh28-558x / NVD)",
-        "isZeroDay": false,
-        "action": "Upgrade WGDashboard to >= 4.3.5 and rotate client WireGuard private keys and TOTP secrets if exposed."
-      },
-      {
-        "cve": "CVE-2026-163741",
-        "cnvd": null,
-        "product": "OpenGRC (< 1.1.0)",
-        "flaw": "Missing authentication in vendor portal survey access setPassword() allowing unauthenticated vendor account takeover by survey ID",
-        "cvss": 9.3,
-        "cvssVersion": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "cwe": "CWE-306",
-        "epss": null,
-        "epssPercentile": null,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Public Advisory & Fix Released (OpenGRC v1.1.0 / NVD)",
-        "isZeroDay": false,
-        "action": "Upgrade OpenGRC to >= 1.1.0 and audit vendor portal survey accounts for unauthorized password resets."
       },
       {
         "cve": "CVE-2026-113897",
@@ -3725,8 +4918,8 @@ export const DIGEST_ARCHIVES = [
         "cvssVersion": "CVSS 3.1",
         "severity": "CRITICAL",
         "cwe": "CWE-693",
-        "epss": 0.86,
-        "epssPercentile": 60.4,
+        "epss": 0.92,
+        "epssPercentile": 62.3,
         "inKev": false,
         "kevDue": null,
         "ransomware": "Unknown",
@@ -3735,12 +4928,30 @@ export const DIGEST_ARCHIVES = [
         "action": "Update iOS/iPadOS to >= 27.3.1 (or iPadOS >= 26.7.4) and restrict web access for unpatched 27.0–27.2.1 devices."
       },
       {
-        "cve": "CVE-2026-162960",
+        "cve": "CVE-2026-160013",
         "cnvd": null,
-        "product": "Linksys RE6700 (Firmware 1.2.07.001)",
-        "flaw": "OS command injection in mod_form.so systemCommand/pingstart via command/ping_times/ping_size",
-        "cvss": 9.3,
-        "cvssVersion": "CVSS 4.0",
+        "product": "Wasiliy Strecker Contest Gallery WordPress Plugin (contest-gallery < 35.0.3)",
+        "flaw": "Improper control of generation of code (Code Injection) enabling Remote Code Inclusion / RCE by low-privilege authenticated users",
+        "cvss": 9.9,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-94",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public Advisory & Patch Available (Patchstack / NVD)",
+        "isZeroDay": false,
+        "action": "Update WordPress plugin Contest Gallery (contest-gallery) to >= 35.0.3 immediately."
+      },
+      {
+        "cve": "CVE-2026-163799",
+        "cnvd": null,
+        "product": "D-Link DAP-1360 (6.08b01 / 6.15E.UB01)",
+        "flaw": "OS command injection in UPGCGI_WebShell (/cgi-bin/webupg, cmd argument) enabling unauthenticated remote code execution; public exploit disclosed",
+        "cvss": 9.9,
+        "cvssVersion": "CVSS 3.1",
         "severity": "CRITICAL",
         "cwe": "CWE-77",
         "epss": null,
@@ -3748,45 +4959,9 @@ export const DIGEST_ARCHIVES = [
         "inKev": false,
         "kevDue": null,
         "ransomware": "Unknown",
-        "exploitStatus": "Public Exploit Disclosed (NVD / The Hacker Wire)",
+        "exploitStatus": "Public Exploit Disclosed (NVD / The Hacker Wire; Not in CISA KEV)",
         "isZeroDay": false,
-        "action": "Isolate/replace affected Linksys RE6700 extenders and block external access to management interfaces."
-      },
-      {
-        "cve": "CVE-2026-163474",
-        "cnvd": null,
-        "product": "Stormkit (< 2026.09.28.1)",
-        "flaw": "Missing authentication in handlerInboundWebhooks() allowing unsigned Git webhook build execution & token theft",
-        "cvss": 9.3,
-        "cvssVersion": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "cwe": "CWE-306",
-        "epss": null,
-        "epssPercentile": null,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Public Disclosure (NVD / The Hacker Wire)",
-        "isZeroDay": false,
-        "action": "Upgrade Stormkit to >= 2026.09.28.1, enforce webhook HMAC verification, and rotate exposed Git/env tokens."
-      },
-      {
-        "cve": "CVE-2026-132519",
-        "cnvd": null,
-        "product": "Apple Safari / WebKit (iOS < 27.3, iPadOS < 27.3 / < 26.7.4)",
-        "flaw": "Out-of-bounds write memory corruption exploited in the live \"d0wnp0ur\" Safari exploit kit",
-        "cvss": 8.8,
-        "cvssVersion": "CVSS 3.1",
-        "severity": "HIGH",
-        "cwe": "CWE-787",
-        "epss": 0.78,
-        "epssPercentile": 57.7,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Active Live-Site Exploitation (GitHub PoC Dec 27 -> Weaponized in 14h)",
-        "isZeroDay": false,
-        "action": "Upgrade iOS/iPadOS/macOS to >= 27.3.1 (or iPadOS >= 26.7.4) immediately."
+        "action": "Decommission/replace end-of-support D-Link DAP-1360 devices or isolate /cgi-bin/webupg management interfaces behind strict ACLs."
       },
       {
         "cve": "CVE-2026-156884",
@@ -3797,8 +4972,8 @@ export const DIGEST_ARCHIVES = [
         "cvssVersion": "CVSS 3.1",
         "severity": "CRITICAL",
         "cwe": "CWE-787",
-        "epss": null,
-        "epssPercentile": null,
+        "epss": 0.91,
+        "epssPercentile": 61.9,
         "inKev": false,
         "kevDue": null,
         "ransomware": "Unknown",
@@ -3825,24 +5000,6 @@ export const DIGEST_ARCHIVES = [
         "action": "Update resource-agents package via vendor errata and require authentication plus firewall isolation on managed Redis/Valkey ports."
       },
       {
-        "cve": "CVE-2026-160013",
-        "cnvd": null,
-        "product": "Wasiliy Strecker Contest Gallery WordPress Plugin (contest-gallery < 35.0.3)",
-        "flaw": "Improper control of generation of code (Code Injection) enabling Remote Code Inclusion / RCE by low-privilege authenticated users",
-        "cvss": 9.9,
-        "cvssVersion": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "cwe": "CWE-94",
-        "epss": null,
-        "epssPercentile": null,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Public Advisory & Patch Available (Patchstack / NVD)",
-        "isZeroDay": false,
-        "action": "Update WordPress plugin Contest Gallery (contest-gallery) to >= 35.0.3 immediately."
-      },
-      {
         "cve": "CVE-2026-162078",
         "cnvd": null,
         "product": "UVdesk core-framework (<= 1.1.7)",
@@ -3852,67 +5009,13 @@ export const DIGEST_ARCHIVES = [
         "severity": "CRITICAL",
         "cwe": "CWE-22",
         "epss": 1.31,
-        "epssPercentile": 72.34,
+        "epssPercentile": 72.3,
         "inKev": false,
         "kevDue": null,
         "ransomware": "Unknown",
         "exploitStatus": "Public Patch & Advisory (NVD / VulnCheck / UVdesk commit 37ecb624)",
         "isZeroDay": false,
         "action": "Apply UVdesk core-framework commit 37ecb624caa1d2921bdd0f34d5d5e85c5f55502f (upgrade past 1.1.7) and sanitize M365 attachment filenames."
-      },
-      {
-        "cve": "CVE-2026-162355",
-        "cnvd": null,
-        "product": "Ubiquiti UniFi OS (Cloud Keys & UniFi NVR — Bulletin-075)",
-        "flaw": "External Control of File Name or Path allowing low-privilege network attackers to obtain sensitive information for unauthorized directory account changes",
-        "cvss": 9.6,
-        "cvssVersion": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "cwe": "CWE-73",
-        "epss": 0.64,
-        "epssPercentile": 52.21,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Vendor Advisory & Patch Available (Ubiquiti Bulletin-075)",
-        "isZeroDay": false,
-        "action": "Update Ubiquiti UniFi OS, Cloud Keys, and UniFi NVR per Security Advisory Bulletin-075 immediately."
-      },
-      {
-        "cve": "CVE-2026-162356",
-        "cnvd": null,
-        "product": "Ubiquiti UniFi OS (Cloud Keys & UniFi NVR — Bulletin-075)",
-        "flaw": "Missing Authorization enabling low-privilege network attackers to retrieve sensitive information and modify external directory user accounts",
-        "cvss": 9.6,
-        "cvssVersion": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "cwe": "CWE-862",
-        "epss": 0.55,
-        "epssPercentile": 47.12,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Vendor Advisory & Patch Available (Ubiquiti Bulletin-075)",
-        "isZeroDay": false,
-        "action": "Update Ubiquiti UniFi OS, Cloud Keys, and UniFi NVR per Security Advisory Bulletin-075 immediately."
-      },
-      {
-        "cve": "CVE-2026-162357",
-        "cnvd": null,
-        "product": "Ubiquiti UniFi OS (Cloud Keys & UniFi NVR — Bulletin-075)",
-        "flaw": "Session Isolation vulnerability allowing unauthenticated network attackers to bypass authentication and gain unauthorized host device access",
-        "cvss": 9,
-        "cvssVersion": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "cwe": "CWE-488",
-        "epss": 0.95,
-        "epssPercentile": 63.18,
-        "inKev": false,
-        "kevDue": null,
-        "ransomware": "Unknown",
-        "exploitStatus": "Vendor Advisory & Patch Available (Ubiquiti Bulletin-075)",
-        "isZeroDay": false,
-        "action": "Apply Ubiquiti UniFi OS Bulletin-075 updates and restrict management interface network exposure."
       },
       {
         "cve": "CVE-2027-26760",
@@ -3933,6 +5036,186 @@ export const DIGEST_ARCHIVES = [
         "action": "Upgrade drag-drop-content-types-strapi5 to >= 1.1.1 immediately and rotate Strapi admin credentials/tokens."
       },
       {
+        "cve": "CVE-2026-163973",
+        "cnvd": null,
+        "product": "Data-Analysis-Agent (< 1.7.2)",
+        "flaw": "Missing authentication on POST /api/mcp/servers allowing unauthenticated attackers to launch stdio MCP servers with malicious BROWSER env vars for RCE",
+        "cvss": 9.8,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-306",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public Advisory (NVD / GitHub v1.7.1)",
+        "isZeroDay": false,
+        "action": "Upgrade Data-Analysis-Agent to >= 1.7.2 and isolate MCP server management endpoints behind authentication."
+      },
+      {
+        "cve": "CVE-2026-156503",
+        "cnvd": null,
+        "product": "WordPress TranslatePress Plugin (<= 3.4.3)",
+        "flaw": "Sensitive information exposure via trp-ajax.php language parameter leaking password reset emails stored in the translation dictionary",
+        "cvss": 9.8,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-640",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public Advisory & Disclosure (NVD / The Hacker Wire; Not in CISA KEV)",
+        "isZeroDay": false,
+        "action": "Upgrade WordPress TranslatePress plugin beyond 3.4.3 immediately, purge cached translation entries, and rotate exposed password reset tokens."
+      },
+      {
+        "cve": "CVE-2026-162355",
+        "cnvd": null,
+        "product": "Ubiquiti UniFi OS (Cloud Keys & UniFi NVR — Bulletin-075)",
+        "flaw": "External Control of File Name or Path allowing low-privilege network attackers to obtain sensitive information for unauthorized directory account changes",
+        "cvss": 9.6,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-73",
+        "epss": 0.64,
+        "epssPercentile": 52.2,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Vendor Advisory & Patch Available (Ubiquiti Bulletin-075)",
+        "isZeroDay": false,
+        "action": "Update Ubiquiti UniFi OS, Cloud Keys, and UniFi NVR per Security Advisory Bulletin-075 immediately."
+      },
+      {
+        "cve": "CVE-2026-162356",
+        "cnvd": null,
+        "product": "Ubiquiti UniFi OS (Cloud Keys & UniFi NVR — Bulletin-075)",
+        "flaw": "Missing Authorization enabling low-privilege network attackers to retrieve sensitive information and modify external directory user accounts",
+        "cvss": 9.6,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-862",
+        "epss": 0.55,
+        "epssPercentile": 47.1,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Vendor Advisory & Patch Available (Ubiquiti Bulletin-075)",
+        "isZeroDay": false,
+        "action": "Update Ubiquiti UniFi OS, Cloud Keys, and UniFi NVR per Security Advisory Bulletin-075 immediately."
+      },
+      {
+        "cve": "CVE-2026-163464",
+        "cnvd": null,
+        "product": "Guaardvark (< 3.6.0)",
+        "flaw": "Missing authentication in POST /api/swarm/launch (omitted in auth_guard.py) allowing unauthenticated RCE via coding agents",
+        "cvss": 9.3,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-306",
+        "epss": 1.59,
+        "epssPercentile": 77.2,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public Advisory & Fix Released (GHSA-r8wc-h9f9-7fj8 / NVD)",
+        "isZeroDay": false,
+        "action": "Upgrade Guaardvark to >= 3.6.0 and restrict network exposure of /api/swarm/launch."
+      },
+      {
+        "cve": "CVE-2026-163740",
+        "cnvd": null,
+        "product": "Dolibarr ERP CRM (8.0.0–24.0.4)",
+        "flaw": "LDAP authentication bypass in check_user_password_ldap() accepting empty passwords over WebDAV, SOAP, or OpenID logins",
+        "cvss": 9.3,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-287",
+        "epss": 0.82,
+        "epssPercentile": 59.1,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public Patch & Advisory (NVD / Dolibarr PR #44939)",
+        "isZeroDay": false,
+        "action": "Apply commit 5d83bee60d / upgrade Dolibarr past 24.0.4 and disable anonymous LDAP binds on directory servers."
+      },
+      {
+        "cve": "CVE-2026-163768",
+        "cnvd": null,
+        "product": "WGDashboard (4.3.0 < 4.3.5)",
+        "flaw": "Missing rate limiting on 6-digit password reset tokens in /client/api/resetPassword enabling account takeover and WireGuard private key theft",
+        "cvss": 9.3,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-307",
+        "epss": 0.86,
+        "epssPercentile": 60.5,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public Advisory & Fix Released (GHSA-6r42-rh28-558x / NVD)",
+        "isZeroDay": false,
+        "action": "Upgrade WGDashboard to >= 4.3.5 and rotate client WireGuard private keys and TOTP secrets if exposed."
+      },
+      {
+        "cve": "CVE-2026-163741",
+        "cnvd": null,
+        "product": "OpenGRC (< 1.1.0)",
+        "flaw": "Missing authentication in vendor portal survey access setPassword() allowing unauthenticated vendor account takeover by survey ID",
+        "cvss": 9.3,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-306",
+        "epss": 0.66,
+        "epssPercentile": 53.2,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public Advisory & Fix Released (OpenGRC v1.1.0 / NVD)",
+        "isZeroDay": false,
+        "action": "Upgrade OpenGRC to >= 1.1.0 and audit vendor portal survey accounts for unauthorized password resets."
+      },
+      {
+        "cve": "CVE-2026-162960",
+        "cnvd": null,
+        "product": "Linksys RE6700 (Firmware 1.2.07.001)",
+        "flaw": "OS command injection in mod_form.so systemCommand/pingstart via command/ping_times/ping_size",
+        "cvss": 9.3,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-77",
+        "epss": 2.89,
+        "epssPercentile": 87.8,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public Exploit Disclosed (NVD / The Hacker Wire)",
+        "isZeroDay": false,
+        "action": "Isolate/replace affected Linksys RE6700 extenders and block external access to management interfaces."
+      },
+      {
+        "cve": "CVE-2026-163474",
+        "cnvd": null,
+        "product": "Stormkit (< 2026.09.28.1)",
+        "flaw": "Missing authentication in handlerInboundWebhooks() allowing unsigned Git webhook build execution & token theft",
+        "cvss": 9.3,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-306",
+        "epss": 1.01,
+        "epssPercentile": 65.1,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public Disclosure (NVD / The Hacker Wire)",
+        "isZeroDay": false,
+        "action": "Upgrade Stormkit to >= 2026.09.28.1, enforce webhook HMAC verification, and rotate exposed Git/env tokens."
+      },
+      {
         "cve": "CVE-2026-163975",
         "cnvd": null,
         "product": "OpenLearnX (< 3.0.1)",
@@ -3951,44 +5234,62 @@ export const DIGEST_ARCHIVES = [
         "action": "Upgrade OpenLearnX to >= 3.0.1 and invalidate previously issued JWTs."
       },
       {
-        "cve": "CVE-2026-163973",
+        "cve": "CVE-2026-162357",
         "cnvd": null,
-        "product": "Data-Analysis-Agent (< 1.7.2)",
-        "flaw": "Missing authentication on POST /api/mcp/servers allowing unauthenticated attackers to launch stdio MCP servers with malicious BROWSER env vars for RCE",
-        "cvss": 9.8,
+        "product": "Ubiquiti UniFi OS (Cloud Keys & UniFi NVR — Bulletin-075)",
+        "flaw": "Session Isolation vulnerability allowing unauthenticated network attackers to bypass authentication and gain unauthorized host device access",
+        "cvss": 9,
         "cvssVersion": "CVSS 3.1",
         "severity": "CRITICAL",
-        "cwe": "CWE-306",
-        "epss": null,
-        "epssPercentile": null,
+        "cwe": "CWE-488",
+        "epss": 0.95,
+        "epssPercentile": 63.2,
         "inKev": false,
         "kevDue": null,
         "ransomware": "Unknown",
-        "exploitStatus": "Public Advisory (NVD / GitHub v1.7.1)",
+        "exploitStatus": "Vendor Advisory & Patch Available (Ubiquiti Bulletin-075)",
         "isZeroDay": false,
-        "action": "Upgrade Data-Analysis-Agent to >= 1.7.2 and isolate MCP server management endpoints behind authentication."
+        "action": "Apply Ubiquiti UniFi OS Bulletin-075 updates and restrict management interface network exposure."
+      },
+      {
+        "cve": "CVE-2026-132519",
+        "cnvd": null,
+        "product": "Apple Safari / WebKit (iOS < 27.3, iPadOS < 27.3 / < 26.7.4)",
+        "flaw": "Out-of-bounds write memory corruption exploited in the live \"d0wnp0ur\" Safari exploit kit",
+        "cvss": 8.8,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "HIGH",
+        "cwe": "CWE-787",
+        "epss": 0.83,
+        "epssPercentile": 59.6,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Active Live-Site Exploitation (GitHub PoC Dec 27 -> Weaponized in 14h)",
+        "isZeroDay": false,
+        "action": "Upgrade iOS/iPadOS/macOS to >= 27.3.1 (or iPadOS >= 26.7.4) immediately."
       }
     ],
     "sourceStats": [
       {
         "name": "Dark Web Informer (@DarkWebInformer)",
         "group": "X.com Accounts (17)",
-        "raw": 6,
-        "excl": 0,
-        "merged": 2,
-        "unique": 6,
-        "exclusive": 4,
-        "status": "OK (HTTP/RSS 03:00; +6 in window: Rugby Xplorer AU, Prada, Saudi Zid, AnyDesk DE + Zapier & Cizhen merged)"
+        "raw": 14,
+        "excl": 5,
+        "merged": 4,
+        "unique": 9,
+        "exclusive": 5,
+        "status": "OK (HTTP/RSS 07:00; +French Housing 13.3M, d0wnp0ur, Zapier, Cizhen)"
       },
       {
         "name": "Dark Web Intelligence (@DailyDarkWeb)",
         "group": "X.com Accounts (17)",
-        "raw": 44,
+        "raw": 102,
         "excl": 0,
-        "merged": 11,
-        "unique": 46,
-        "exclusive": 29,
-        "status": "OK (X.com 03:00; +10 new posts: 7 excl. incl. Slovakia Transport, Kela, Martha Root, CISA PQC, Michigan Court, Plaud AI, 2026 Report + 3 merged [Poste Italiane, Relay, TriHealth])"
+        "merged": 27,
+        "unique": 88,
+        "exclusive": 67,
+        "status": "OK (X.com fallback 07:00; +58 posts: Mazda, Zoho, Lithuania 2.9M, Ubeeo, Virginia DSS, RENAPO/INPI/Kingdee)"
       },
       {
         "name": "Cyber Security News (@The_Cyber_News)",
@@ -3998,17 +5299,17 @@ export const DIGEST_ARCHIVES = [
         "merged": 5,
         "unique": 5,
         "exclusive": 0,
-        "status": "OK (Browser + X.com @The_Cyber_News 03:00; 0 new in window, latest 19:44)"
+        "status": "OK (Site + X.com @The_Cyber_News 07:00; 0 new since 19:44)"
       },
       {
         "name": "The Hacker News (@TheHackersNews)",
         "group": "X.com Accounts (17)",
-        "raw": 7,
+        "raw": 10,
         "excl": 0,
-        "merged": 5,
-        "unique": 7,
+        "merged": 8,
+        "unique": 9,
         "exclusive": 1,
-        "status": "OK (HTTP/RSS 03:00; 0 new in window, latest 19:30)"
+        "status": "OK (HTTP/RSS 07:00; ProjectDiscovery & Anthropic Sift merged)"
       },
       {
         "name": "BleepingComputer (@BleepinComputer)",
@@ -4018,7 +5319,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 1,
         "unique": 1,
         "exclusive": 0,
-        "status": "PARTIAL (Site & RSS blocked Cloudflare HTTP 403 at 03:00; X.com @BleepinComputer OK: 1 promo excluded)"
+        "status": "PARTIAL (Site & RSS blocked CF 403; X.com @BleepinComputer OK, 0 new in 07:00 window)"
       },
       {
         "name": "Hackmanac (@H4ckmanac)",
@@ -4028,17 +5329,17 @@ export const DIGEST_ARCHIVES = [
         "merged": 1,
         "unique": 1,
         "exclusive": 0,
-        "status": "OK (Browser + X.com @H4ckmanac 03:00; +1 Poste Italiane LockBit 5.0 merged)"
+        "status": "OK (Site + X.com @H4ckmanac 07:00; 0 new in window)"
       },
       {
         "name": "Cyber Threat Intelligence (@gbhackers_news)",
         "group": "X.com Accounts (17)",
-        "raw": 0,
+        "raw": 4,
         "excl": 0,
-        "merged": 0,
-        "unique": 0,
+        "merged": 4,
+        "unique": 4,
         "exclusive": 0,
-        "status": "OK (HTTP/RSS 03:00; 0 new in window, latest 22:15)"
+        "status": "OK (HTTP/RSS 07:00; ProjectDiscovery, Foxit, d0wnp0ur, Zapier merged)"
       },
       {
         "name": "Microsoft Threat Intelligence (@MsftSecIntel)",
@@ -4048,7 +5349,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (X.com 03:00; 0 In Window, latest Dec 24)"
+        "status": "OK (X.com 07:00; 0 In Window, latest Dec 24)"
       },
       {
         "name": "HKEPC (@hkepcmedia)",
@@ -4058,27 +5359,27 @@ export const DIGEST_ARCHIVES = [
         "merged": 1,
         "unique": 2,
         "exclusive": 1,
-        "status": "OK (Browser + X.com @hkepcmedia 03:00; 0 new after Anthropic/GPU mod)"
+        "status": "OK (Site + X.com @hkepcmedia 07:00; 0 new in window)"
       },
       {
         "name": "The Cyber Security Hub (@TheCyberSecHub)",
         "group": "X.com Accounts (17)",
-        "raw": 9,
+        "raw": 11,
         "excl": 1,
         "merged": 7,
-        "unique": 7,
-        "exclusive": 1,
-        "status": "OK (X.com 03:00; +1 European Banks cyberattacks merged into Rabobank/Dutch banks)"
+        "unique": 9,
+        "exclusive": 3,
+        "status": "OK (X.com 07:00; +2 posts: DPRK Cybercrime, Anthropic/Google AI report)"
       },
       {
         "name": "The Hacker Wire (@TheHackerWire)",
         "group": "X.com Accounts (17)",
-        "raw": 14,
-        "excl": 0,
-        "merged": 0,
-        "unique": 14,
-        "exclusive": 14,
-        "status": "OK (Browser + X.com @TheHackerWire 03:00; +4 items / 6 CVEs: UniFi OS Bulletin-075, Strapi5, OpenLearnX, Data-Analysis-Agent)"
+        "raw": 21,
+        "excl": 4,
+        "merged": 1,
+        "unique": 16,
+        "exclusive": 16,
+        "status": "OK (Site + X.com 07:00; +CVE-2026-163799 D-Link, CVE-2026-156503 TranslatePress)"
       },
       {
         "name": "CISA Cyber (@CISACyber)",
@@ -4088,7 +5389,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser + X.com @CISACyber 03:00; 0 new after Dec 31 HaloPSA KEV)"
+        "status": "OK (Site + X.com 07:00; 0 new after Dec 31 HaloPSA KEV)"
       },
       {
         "name": "Canadian Centre for Cyber Security (@cybercentre_ca)",
@@ -4098,17 +5399,17 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser /en + X.com @cybercentre_ca 03:00; 0 In Window, latest Dec 31)"
+        "status": "OK (Site + X.com 07:00; 0 In Window, latest Dec 31)"
       },
       {
         "name": "The Darkweb News (@TheDarkwebNews)",
         "group": "X.com Accounts (17)",
-        "raw": 18,
+        "raw": 19,
         "excl": 5,
         "merged": 3,
-        "unique": 11,
-        "exclusive": 9,
-        "status": "OK (Browser Dec 25 + X.com @TheDarkwebNews 03:00; +4 posts: Shree Transport, Iran InfoOps + Kasikornbank & Stansberry merged)"
+        "unique": 12,
+        "exclusive": 10,
+        "status": "OK (Site + X.com 07:00; +100.4 GB Mexico RENAPO 76M+ leak)"
       },
       {
         "name": "ThreatMon (@MonThreat)",
@@ -4118,7 +5419,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser + X.com @MonThreat 03:00; 0 In Window, latest Dec 31)"
+        "status": "OK (Site + X.com 07:00; 0 In Window, latest Dec 31)"
       },
       {
         "name": "SecurityWeek (@SecurityWeek)",
@@ -4128,37 +5429,37 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 2,
         "exclusive": 2,
-        "status": "OK (Browser + X.com @SecurityWeek 03:00; 0 new in window)"
+        "status": "OK (Site + X.com 07:00; 0 new after Dec 31 18:47)"
       },
       {
         "name": "Ransom-DB (@Ransom_DB)",
         "group": "X.com Accounts (17)",
-        "raw": 77,
+        "raw": 80,
         "excl": 0,
-        "merged": 53,
-        "unique": 37,
-        "exclusive": 22,
-        "status": "PARTIAL (Web /live-updates auth-gated at 03:00; X.com @Ransom_DB OK: +4 [Daily Digest 27, Circle Health Group, Redpipe, Island Smiles])"
+        "merged": 55,
+        "unique": 39,
+        "exclusive": 23,
+        "status": "PARTIAL (Web auth-gated; X.com @Ransom_DB OK: Sovos, Sanlorenzo, Daily Digest)"
       },
       {
         "name": "HK01",
         "group": "Hong Kong (18)",
-        "raw": 32,
-        "excl": 32,
+        "raw": 39,
+        "excl": 39,
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser 03:00; 0 cyber in window, non-cyber excluded)"
+        "status": "OK (Browser 07:00; 7 non-cyber excluded)"
       },
       {
         "name": "HKEJ",
         "group": "Hong Kong (18)",
-        "raw": 65,
-        "excl": 61,
+        "raw": 74,
+        "excl": 70,
         "merged": 2,
         "unique": 4,
         "exclusive": 2,
-        "status": "OK (Browser 03:00; +2 in window: NY RAISE Act excl. + Relay Protocol merged)"
+        "status": "OK (Browser 07:00; 9 non-cyber excluded)"
       },
       {
         "name": "HKCERT",
@@ -4168,27 +5469,27 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser 03:00; 0 In Window, latest Dec 31)"
+        "status": "OK (Browser 07:00; 0 In Window, latest Dec 31)"
       },
       {
         "name": "SCMP",
         "group": "Hong Kong (18)",
-        "raw": 60,
-        "excl": 59,
+        "raw": 63,
+        "excl": 62,
         "merged": 0,
         "unique": 1,
         "exclusive": 1,
-        "status": "OK (Browser 03:00; 0 cyber in window, non-cyber excluded)"
+        "status": "OK (Browser 07:00; 3 non-cyber excluded)"
       },
       {
         "name": "The Standard HK",
         "group": "Hong Kong (18)",
-        "raw": 0,
-        "excl": 0,
+        "raw": 10,
+        "excl": 10,
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "BLOCKED (Browser HTTP 200 empty DOM at 19:00)"
+        "status": "OK (Browser 07:00; 10 non-cyber excluded)"
       },
       {
         "name": "Hong Kong Free Press (HKFP)",
@@ -4198,27 +5499,27 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser 03:00; 0 In Window, latest 15h ago)"
+        "status": "OK (Browser 07:00; 0 In Window, latest ~22h ago)"
       },
       {
         "name": "HKET",
         "group": "Hong Kong (18)",
-        "raw": 0,
-        "excl": 0,
+        "raw": 11,
+        "excl": 11,
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "BLOCKED (Cloudflare HTTP 403 at 19:00)"
+        "status": "OK (Browser 07:00; 11 non-cyber excluded)"
       },
       {
         "name": "Sing Tao Headline",
         "group": "Hong Kong (18)",
-        "raw": 5,
-        "excl": 5,
-        "merged": 0,
-        "unique": 0,
+        "raw": 14,
+        "excl": 13,
+        "merged": 1,
+        "unique": 1,
         "exclusive": 0,
-        "status": "OK (Browser partial CSR; 0 cyber in window, +5 non-cyber excluded)"
+        "status": "OK (Browser 07:00; Martha Root 4.6TB merged + 8 non-cyber excl.)"
       },
       {
         "name": "Oriental Daily",
@@ -4228,7 +5529,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "BLOCKED (Browser navigation timeout 10s at 19:00)"
+        "status": "BLOCKED (Browser 8s navigation timeout at 19:00 & 07:00)"
       },
       {
         "name": "RTHK News",
@@ -4238,7 +5539,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 1,
         "unique": 1,
         "exclusive": 0,
-        "status": "OK (Browser rendered 03:00; 0 cyber in 22:58–02:48 window)"
+        "status": "PARTIAL (OK at 03:00; navigation timeout at 07:00)"
       },
       {
         "name": "GovCERT.HK",
@@ -4248,7 +5549,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "BLOCKED (/en/security_alerts.html HTTP 404 & RSS fetch failed at 03:00)"
+        "status": "OK (Homepage 07:00 OK, latest Dec 30; /en/security_alerts.html 404)"
       },
       {
         "name": "PCPD HK",
@@ -4258,7 +5559,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser 03:00; 0 In Window, latest Dec 30)"
+        "status": "OK (Browser 07:00; 0 In Window, latest Dec 30)"
       },
       {
         "name": "CyberDefender HK",
@@ -4268,7 +5569,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "BLOCKED (Browser HTTP 200 empty DOM at 19:00)"
+        "status": "OK (Browser 07:00; undated anti-scam post)"
       },
       {
         "name": "HKMA",
@@ -4278,7 +5579,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser 03:00; 0 In Window, latest Dec 31)"
+        "status": "OK (Browser 07:00; 0 In Window, latest Dec 31)"
       },
       {
         "name": "Cybersecurity.hk",
@@ -4288,7 +5589,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser 03:00; 0 In Window, latest Dec 1)"
+        "status": "OK (Browser 07:00; 0 In Window, latest Dec 24)"
       },
       {
         "name": "Ming Pao",
@@ -4298,27 +5599,27 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser 03:00; 0 cyber in window, non-cyber excluded)"
+        "status": "PARTIAL (OK at 03:00; navigation timeout at 07:00)"
       },
       {
         "name": "Now News HK",
         "group": "Hong Kong (18)",
-        "raw": 0,
-        "excl": 0,
+        "raw": 20,
+        "excl": 20,
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "BLOCKED (Browser navigation timeout 10s at 19:00)"
+        "status": "OK (Browser 07:00; 20 non-cyber excluded)"
       },
       {
         "name": "Unwire.hk / Unwire.pro",
         "group": "Hong Kong (18)",
-        "raw": 30,
+        "raw": 31,
         "excl": 28,
         "merged": 1,
-        "unique": 2,
-        "exclusive": 1,
-        "status": "OK (Browser 03:00; 0 new in window)"
+        "unique": 3,
+        "exclusive": 2,
+        "status": "OK (Browser 07:00; +Japan GENAI agent governance)"
       },
       {
         "name": "ASD's ACSC",
@@ -4328,7 +5629,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser 03:00; 0 In Window, latest Dec 17)"
+        "status": "OK (Browser 07:00; 0 In Window, latest Dec 23)"
       },
       {
         "name": "OAIC",
@@ -4338,7 +5639,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser; holiday shutdown Dec 25 – Jan 3; latest Dec 11)"
+        "status": "OK (Browser 07:00; holiday closure Dec 25–Jan 3, latest Dec 11)"
       },
       {
         "name": "CISC AU",
@@ -4348,7 +5649,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "BLOCKED (Browser HTTP 200 empty DOM at 19:00)"
+        "status": "OK (Browser 07:00; 0 In Window, latest Dec 23)"
       },
       {
         "name": "Scamwatch AU",
@@ -4358,7 +5659,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser; ACCC holiday closure Dec 24 – Jan 4; 0 In Window)"
+        "status": "OK (Browser 07:00; 0 In Window, latest Dec 15)"
       },
       {
         "name": "AusCERT",
@@ -4368,7 +5669,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser 03:00; 0 In Window, latest Dec 24)"
+        "status": "OK (Browser restricted view 07:00; latest Dec 24)"
       },
       {
         "name": "APRA",
@@ -4378,7 +5679,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser 03:00; 0 In Window, latest Dec 18)"
+        "status": "OK (Browser 07:00; 0 In Window, latest Dec 18)"
       },
       {
         "name": "CyberCX",
@@ -4388,7 +5689,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "BLOCKED (Cloudflare challenge at 19:00; threat level unavailable)"
+        "status": "BLOCKED (HTTP 403 Cloudflare verification at 07:00)"
       },
       {
         "name": "Cyber Daily AU",
@@ -4398,7 +5699,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser 03:00; 0 In Window, latest Dec 31)"
+        "status": "OK (Browser 07:00; 0 In Window, latest Dec 31)"
       },
       {
         "name": "Australian Cyber Security Magazine",
@@ -4408,7 +5709,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser 03:00; 0 In Window, latest Dec 21)"
+        "status": "OK (Browser 07:00; 0 In Window, latest Dec 2026)"
       },
       {
         "name": "iTnews AU Security",
@@ -4418,17 +5719,17 @@ export const DIGEST_ARCHIVES = [
         "merged": 1,
         "unique": 2,
         "exclusive": 0,
-        "status": "OK (Browser 03:00; 0 new in window, latest 16:05)"
+        "status": "OK (Browser 07:00; 0 new since Chemist Warehouse)"
       },
       {
         "name": "ABC News AU",
         "group": "Australia (17)",
-        "raw": 126,
-        "excl": 125,
+        "raw": 151,
+        "excl": 150,
         "merged": 1,
         "unique": 2,
         "exclusive": 0,
-        "status": "OK (Browser /justin 03:00; 0 cyber in window)"
+        "status": "OK (Browser /justin 07:00; 25 non-cyber excluded)"
       },
       {
         "name": "The Australian (/business/technology)",
@@ -4438,7 +5739,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 2,
         "unique": 2,
         "exclusive": 0,
-        "status": "PARTIAL (Paywalled index; Chemist Warehouse & Peter Alexander/Smiggle merged; undated leads excluded)"
+        "status": "PARTIAL (Paywalled at 03:00; timeout at 07:00)"
       },
       {
         "name": "The Daily Telegraph AU",
@@ -4448,7 +5749,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "PARTIAL (Browser top snippet scanned before webview hang; 0 cyber in top items)"
+        "status": "PARTIAL (Top snippet at 03:00; News Corp AU timeout at 07:00)"
       },
       {
         "name": "AFR",
@@ -4458,7 +5759,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "BLOCKED (Homepage CryptoJS error & /technology webview hang at 19:00)"
+        "status": "BLOCKED (Navigation timeout at 19:00 & 07:00)"
       },
       {
         "name": "SMH",
@@ -4468,7 +5769,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 1,
         "unique": 1,
         "exclusive": 0,
-        "status": "PARTIAL (Paywalled homepage; Chemist Warehouse/Smiggle/Peter Alexander merged)"
+        "status": "PARTIAL (Paywalled leads at 03:00; navigation timeout at 07:00)"
       },
       {
         "name": "InnovationAus",
@@ -4478,17 +5779,17 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "BLOCKED (Cloudflare challenge at 19:00)"
+        "status": "BLOCKED (HTTP 403 Forbidden at 07:00)"
       },
       {
         "name": "iTWire",
         "group": "Australia (17)",
-        "raw": 8,
+        "raw": 9,
         "excl": 8,
-        "merged": 0,
-        "unique": 0,
+        "merged": 1,
+        "unique": 3,
         "exclusive": 0,
-        "status": "OK (Browser; 0 In Window, latest Dec 31)"
+        "status": "OK (Browser 07:00; Chemist Warehouse/Peter Alexander/Plaud merged)"
       },
       {
         "name": "Symantec Threat Intelligence",
@@ -4498,7 +5799,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser; 0 In Window, latest Dec 22)"
+        "status": "OK (Browser 07:00; 0 In Window, latest Dec 22)"
       },
       {
         "name": "iThome Taiwan",
@@ -4508,7 +5809,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 1,
         "unique": 4,
         "exclusive": 3,
-        "status": "OK (Browser /security 03:00; +4 date-only Jan 1: 37signals, SG Police, Group-IB + ChatGPT merged)"
+        "status": "OK (Browser /security 07:00; 0 new since Jan 1)"
       },
       {
         "name": "SANS ISC",
@@ -4518,7 +5819,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 1,
         "exclusive": 1,
-        "status": "OK (Browser 03:00; Threat Level GREEN; 0 new after software-impersonation diary)"
+        "status": "OK (HTTP/RSS + Browser 07:00; INFOCON GREEN, latest Jan 1)"
       },
       {
         "name": "Nikkei Asia",
@@ -4528,47 +5829,47 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser homepage; 0 dated cyber in window, +15 non-cyber/undated excluded)"
+        "status": "OK (Browser 07:00; 0 In Window, latest Jan 1 04:07)"
       },
       {
         "name": "Reuters",
         "group": "Global / Regional (8)",
-        "raw": 19,
-        "excl": 14,
+        "raw": 20,
+        "excl": 15,
         "merged": 2,
         "unique": 5,
         "exclusive": 2,
-        "status": "OK (Browser /technology/cybersecurity 03:00; 0 new after A2A Italy)"
+        "status": "OK (Browser /technology/cybersecurity 07:00; 1 non-cyber excluded)"
       },
       {
         "name": "Conflictly",
         "group": "Global / Regional (8)",
-        "raw": 0,
-        "excl": 0,
+        "raw": 10,
+        "excl": 10,
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "BLOCKED (AUIT webview hang / timeout at 19:00)"
+        "status": "OK (Browser 07:00; 10 kinetic events checked, 0 cyber)"
       },
       {
         "name": "RansomLook",
         "group": "Global / Regional (8)",
-        "raw": 25,
-        "excl": 0,
-        "merged": 19,
-        "unique": 9,
+        "raw": 63,
+        "excl": 32,
+        "merged": 23,
+        "unique": 15,
         "exclusive": 1,
-        "status": "OK (Browser /recent 03:00; +22 entries across AXA, LockBit 5, Redpipe 13, Handsome Boy 4)"
+        "status": "OK (Browser /recent 07:00; Chartwell Law, Kodot, Payload merged)"
       },
       {
         "name": "Ransomware.live (incl. map/HKG & map/AUS)",
         "group": "Global / Regional (8)",
-        "raw": 56,
-        "excl": 0,
-        "merged": 41,
-        "unique": 25,
-        "exclusive": 10,
-        "status": "OK (Browser Main + map/HKG + map/AUS 03:00; +39 entries across AXA, Securotrop, Termite 3, Bluewhale 15 [incl. HKG summmmer.com], Redpipe 15, LockBit 5)"
+        "raw": 121,
+        "excl": 52,
+        "merged": 49,
+        "unique": 30,
+        "exclusive": 11,
+        "status": "OK (Browser Main + map/HKG + map/AUS 07:00; +French Ministry, Chartwell, h4x0r LAaB, Kodot, Payload)"
       }
     ]
   },

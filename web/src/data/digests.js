@@ -2,24 +2,24 @@
 export const DIGEST_ARCHIVES = [
   {
     "id": "2027-01-02-live",
-    "label": "Jan 1–2, 2027 (Live 15:00)",
-    "window": "2027-01-01 06:30 to 2027-01-01 15:10 (+08:00)",
-    "edition": "LIVE 1500 EDITION",
+    "label": "Jan 1–2, 2027 (Live 19:00)",
+    "window": "2027-01-01 06:30 to 2027-01-01 19:15 (+08:00)",
+    "edition": "LIVE 1900 EDITION",
     "sansInfocon": "GREEN",
-    "cybercxAuLevel": "NOT RUN (15:00 Fast Run)",
+    "cybercxAuLevel": "BLOCKED (Cloudflare)",
     "totals": {
-      "raw": 297,
-      "excluded": 189,
-      "merged": 55,
-      "unique": 53,
+      "raw": 524,
+      "excluded": 393,
+      "merged": 64,
+      "unique": 67,
       "hk": 1,
       "au": 3,
-      "transportDirect": 7,
+      "transportDirect": 8,
       "transportAdjacent": 4,
-      "cves": 9,
+      "cves": 11,
       "inKev": 1
     },
-    "enrichmentSummary": "15:00 4-hourly hybrid run merged with 11:00 cache (crawl_feeds.mjs + 2 built-in browser collectors). 53 unique incidents (1 HK [MTR], 3 AU [Cabrini Health, Chemist Warehouse, Peter Alexander/Smiggle/mycar], 7 Transportation Direct [MTR, CEVA, Dachser, EasyShip, ShopWeDo, Cambodia MPWT, UNIS LLC], 4 Adjacent [Volvo TACDIS, AAA Northeast, mycar, Aman Iraq driver DB]). 9 CVEs enriched via NVD 2.0, FIRST.org EPSS & CISA KEV (1 in KEV: HaloPSA Halo2Shell CVE-2026-160777 due Jan 3). Blocked/timeout at 15:00: BleepingComputer (CF 403 -> @BleepinComputer), CybersecurityNews (520/empty -> @The_Cyber_News), Ransom-DB SPA (-> @Ransom_DB), ThreatMon SPA (-> @MonThreat), CISA SPA (-> @CISACyber), HKEPC empty (-> @hkepcmedia), SecurityWeek, HKCERT, SCMP, iThome, RansomLook.",
+    "enrichmentSummary": "19:00 full 60-source hybrid run merged with 11:00 & 15:00 caches (crawl_feeds.mjs + 2 built-in browser collectors). 67 unique incidents (1 HK [MTR], 3 AU [Cabrini Health, Chemist Warehouse, Peter Alexander/Smiggle/mycar], 8 Transportation Direct [+Kuehne+Nagel 104.6 GB claim], 4 Adjacent; +Foxit Admin Console Entra ID breach across 75 orgs, Anthropic 2.5yr Sift chat-title leak, ChatGPT desktop local-code bug, ProjectDiscovery Nuclei CI/CD exposure, Unit 42 EtherHiding, DKSH 12 GB claim, API Healthcare/Wasp). 11 CVEs enriched via NVD 2.0, FIRST.org EPSS & CISA KEV (1 in KEV: HaloPSA CVE-2026-160777 due Jan 3; +Pexip Infinity CVE-2026-156884, Red Hat resource-agents CVE-2026-162399). Blocked at 19:00: BleepingComputer/HKET/CyberCX/InnovationAus (CF 403), CSN/The Standard/CyberDefender/CISC AU/iThome/SecurityWeek/HKFP/RansomLook (empty DOM), Oriental Daily/Now News (10s timeout), AFR/Reuters/Conflictly/@DarkWebInformer X.com (AUIT webview hang).",
     "incidents": [
       {
         "id": "hk-rthk-mtr-cybersecurity-ai-jan01",
@@ -42,6 +42,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "RTHK News",
             "url": "https://news.rthk.hk/rthk/ch/video-gallery.htm?vid=1883639"
+          },
+          {
+            "name": "RTHK News",
+            "url": "https://news.rthk.hk/rthk/ch/latest-news.htm"
           }
         ]
       },
@@ -69,6 +73,14 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "ABC News AU",
             "url": "https://www.abc.net.au/news/2027-01-01/smiggle-peter-alexander-hacks-customer-data-taken/107549748"
+          },
+          {
+            "name": "SMH",
+            "url": "https://www.smh.com.au/"
+          },
+          {
+            "name": "The Australian (/business/technology)",
+            "url": "https://www.theaustralian.com.au/business/retail/solomon-lews-peter-alexander-and-smiggle-retail-brands-under-cyber-attack/news-story/05d64a4dfd74d2042505b6f790f8f3f9"
           }
         ]
       },
@@ -96,6 +108,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "iTnews AU Security",
             "url": "https://www.itnews.com.au/news/chemist-warehouse-finds-breach-of-declined-payments-dataset-631300"
+          },
+          {
+            "name": "The Australian (/business/technology)",
+            "url": "https://www.theaustralian.com.au/business/retail/solomon-lews-peter-alexander-and-smiggle-retail-brands-under-cyber-attack/news-story/05d64a4dfd74d2042505b6f790f8f3f9"
           }
         ]
       },
@@ -384,6 +400,30 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
+        "id": "tr-ddw-kuehne-nagel-shipping-leak-jan01",
+        "title": "Transportation: Unverified Breach Forum Claim — 104.6 GB Kuehne+Nagel Shipping & Sales Order Dump",
+        "timestamp": "2027-01-01 17:24 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Switzerland",
+          "Global"
+        ],
+        "sectors": [
+          "Transportation",
+          "Logistics & Supply Chain"
+        ],
+        "summary": "A breach forum seller claimed 104.6 GB of shipping and sales order documents (~2.87M PDF/XML files tied to ~639,800 sales orders) allegedly from global logistics provider Kuehne+Nagel. No samples or intrusion proof accompanied the listing and Kuehne+Nagel has not confirmed; shippers face elevated invoice and shipment-redirection scam risks.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138929287768019141"
+          }
+        ]
+      },
+      {
         "id": "thn-cisa-kev-halopsa-halo2shell-cve-2026-160777-jan01",
         "title": "Active Exploitation / CISA KEV: HaloPSA \"Halo2Shell\" Authentication Bypass Actively Exploited (CVE-2026-160777)",
         "timestamp": "2027-01-01 13:47 +08:00",
@@ -508,6 +548,335 @@ export const DIGEST_ARCHIVES = [
         ]
       },
       {
+        "id": "thn-ddw-tcn-foxit-admin-entra-breach-jan01",
+        "title": "Foxit Confirms Admin Console Breach Enabling Passwordless Microsoft Entra ID Sign-Ins Across 75 Organizations",
+        "timestamp": "2027-01-01 15:02 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "United States",
+          "Global"
+        ],
+        "sectors": [
+          "Enterprise Software",
+          "Identity & Cloud"
+        ],
+        "summary": "Foxit confirmed attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console (detected Dec 29, emergency fix deployed Dec 30) to steal customer directory-sync client secrets and SAML SSO credentials. Huntress observed unauthorized Microsoft Entra ID sign-in attempts against 100 tenants and successful intrusions at 75 organizations; Foxit urged customers to delete exposed app secrets immediately.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "The Hacker News (@TheHackersNews)",
+            "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138916694634504492"
+          },
+          {
+            "name": "Cyber Security News (@The_Cyber_News)",
+            "url": "https://x.com/The_Cyber_News/status/2138920357511790966"
+          }
+        ]
+      },
+      {
+        "id": "thn-anthropic-sift-chat-titles-jan01",
+        "title": "Anthropic Admits Transmitting Claude Chat, Project & Artifact Titles to Fraud Firm Sift for 2.5 Years",
+        "timestamp": "2027-01-01 18:32 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "United States",
+          "Global"
+        ],
+        "sectors": [
+          "Artificial Intelligence",
+          "Software"
+        ],
+        "summary": "Anthropic confirmed it unintentionally sent user chat, project, and artifact titles alongside account metadata to fraud-detection subprocessor Sift for 2.5 years, days after removing a device-inspection module from Claude Desktop and committing to an external privacy audit.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "The Hacker News (@TheHackersNews)",
+            "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html"
+          },
+          {
+            "name": "The Cyber Security Hub (@TheCyberSecHub)",
+            "url": "https://x.com/TheCyberSecHub/status/2138946994655863257"
+          }
+        ]
+      },
+      {
+        "id": "ddw-openai-chatgpt-desktop-code-bug-jan01",
+        "title": "OpenAI Confirms ChatGPT Desktop App Bug Transmitted Local Code Changes Despite Disabled Analytics & Training",
+        "timestamp": "2027-01-01 18:51 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "United States",
+          "Global"
+        ],
+        "sectors": [
+          "Artificial Intelligence",
+          "Developer Tools"
+        ],
+        "summary": "Research documented that typing a prompt into the ChatGPT desktop app triggered transmission of local code changes to OpenAI within ~2 seconds even with analytics and model training disabled. OpenAI confirmed a software bug caused the behavior, disabled the feature, and stated it is deleting the collected data.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138951340147552555"
+          }
+        ]
+      },
+      {
+        "id": "tcn-projectdiscovery-nuclei-cicd-exposure-jan01",
+        "title": "ProjectDiscovery Red Team Test Exposes GitHub CI/CD Secrets & Briefly Ships Signed Test Nuclei Templates",
+        "timestamp": "2027-01-01 17:58 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cybersecurity",
+          "Open Source & DevSecOps"
+        ],
+        "summary": "ProjectDiscovery disclosed that an internal red team exercise spilled into public GitHub repositories (nuclei-templates) on Jan 1, 2027 when a PR from a newly created account executed untrusted code in a GitHub Actions workflow with repository credentials and briefly distributed signed test templates. StepSecurity found no evidence of external misuse but advised rotating credentials.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Cyber Security News (@The_Cyber_News)",
+            "url": "https://x.com/The_Cyber_News/status/2138938007692689562"
+          }
+        ]
+      },
+      {
+        "id": "thw-pexip-infinity-rce-cve-2026-156884-jan01",
+        "title": "Critical Pexip Infinity Input Validation Flaw Enables Remote Code Execution (CVE-2026-156884)",
+        "timestamp": "2027-01-01 18:02 +08:00",
+        "status": "ADVISORY",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Enterprise Communications",
+          "Video Conferencing"
+        ],
+        "summary": "NVD and The Hacker Wire disclosed CVE-2026-156884 (CVSS 3.1 9.8 Critical, CWE-787), an improper input validation vulnerability in Pexip Infinity prior to 41.3 (plus 42.0 and 42.1) allowing unauthenticated remote attackers to trigger an abort or execute code as an unprivileged user on Conferencing Nodes.",
+        "cves": [
+          "CVE-2026-156884"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/"
+          }
+        ]
+      },
+      {
+        "id": "thw-redhat-resource-agents-root-rce-cve-2026-162399-jan01",
+        "title": "Critical Red Hat resource-agents Pacemaker Redis/Valkey Flaw Enables Root RCE (CVE-2026-162399)",
+        "timestamp": "2027-01-01 18:30 +08:00",
+        "status": "ADVISORY",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Enterprise Linux",
+          "Cloud & Infrastructure"
+        ],
+        "summary": "Red Hat resource-agents Pacemaker redis/Valkey cluster agent unsafely parses managed server INFO output (CVE-2026-162399, CVSS 3.1 9.8 Critical, CWE-78, EPSS 1.88%), letting clients (or unauthenticated network callers on exposed Redis/Valkey instances) execute arbitrary commands as root on cluster nodes.",
+        "cves": [
+          "CVE-2026-162399"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://x.com/TheHackerWire/status/2138945830409146449"
+          }
+        ]
+      },
+      {
+        "id": "ddw-unit42-etherhiding-blockchain-c2-jan01",
+        "title": "Unit 42 Tracks \"EtherHiding\" Malware Using Public Blockchain Smart Contracts for Resilient C2",
+        "timestamp": "2027-01-01 17:45 +08:00",
+        "status": "RESEARCH",
+        "severity": "MEDIUM",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Web3 & Malware"
+        ],
+        "summary": "Palo Alto Networks Unit 42 published research tracking EtherHiding malware campaigns hosted on Polygon, BNB Smart Chain, and Ethereum smart contracts, eliminating takedown-able servers/domains while exposing timestamped attacker configuration transactions on public ledgers.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138934554459021437"
+          }
+        ]
+      },
+      {
+        "id": "hkepc-nv-uefi-unlocker-tu106-firmware-jan01",
+        "title": "UEFI Pre-Boot Tool nv-uefi-unlocker Exploits Firmware Vulnerability to Unlock TU106 GPU Cores",
+        "timestamp": "2027-01-01 18:40 +08:00",
+        "status": "RESEARCH",
+        "severity": "LOW",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Hardware & Firmware",
+          "Semiconductors"
+        ],
+        "summary": "HKEPC reported open-source UEFI pre-boot utility nv-uefi-unlocker exploits a volatile firmware-level flaw before OS/driver load to unlock dormant CUDA and Tensor cores on NVIDIA TU106 GTX 1650 cards without VBIOS modification.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "HKEPC (@hkepcmedia)",
+            "url": "https://x.com/hkepcmedia/status/2138948418177581494"
+          }
+        ]
+      },
+      {
+        "id": "ddw-dksh-order-dataset-claim-jan01",
+        "title": "Unverified Dark Web Claim: Seller Advertises 12+ GB DKSH Commercial Order Dataset (4M Orders, Asia/Switzerland)",
+        "timestamp": "2027-01-01 17:11 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Switzerland",
+          "Asia-Pacific"
+        ],
+        "sectors": [
+          "Distribution & Supply Chain",
+          "Enterprise"
+        ],
+        "summary": "A Russian-language breach forum user advertised an unverified 12+ GB dataset attributed to Swiss market expansion and Asian distribution group DKSH (~4M order rows, 14.3M line items, customer/ship-to names, and order status histories). No samples or intrusion story were posted and DKSH has not commented.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138926161518284918"
+          }
+        ]
+      },
+      {
+        "id": "rw-wasp-api-healthcare-symplr-jan01",
+        "title": "Unverified Ransomware Claim: Wasp Lists US Healthcare Software Vendor API Healthcare (Symplr)",
+        "timestamp": "2027-01-01 15:25 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Healthcare",
+          "Healthcare IT"
+        ],
+        "summary": "Wasp ransomware listed Hartford, Wisconsin-based healthcare workforce management software provider API Healthcare (part of symplr Workforce) on its leak site. Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138899432779165843"
+          }
+        ]
+      },
+      {
+        "id": "rdb-december-healthcare-ransomware-stats-jan01",
+        "title": "Ransom-DB December Healthcare Report: 268 Leak-Site Listings (~15% of Total), Australia #2 Globally (15)",
+        "timestamp": "2027-01-01 16:24 +08:00",
+        "status": "RESEARCH",
+        "severity": "MEDIUM",
+        "category": "Research & Policy",
+        "isRansomware": true,
+        "regions": [
+          "Global",
+          "United States",
+          "Canada"
+        ],
+        "sectors": [
+          "Healthcare"
+        ],
+        "summary": "Ransom-DB tracked 268 unverified healthcare leak-site listings in December (~15% of total), led by the US (157), Australia (15), and Canada (12), with 2027 Dataleaks (42), n0n (31), The Gentlemen (22), Redwire (18), and Brain Cipher (17) most active.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138914166589071547"
+          }
+        ]
+      },
+      {
+        "id": "ddw-greece-predator-spyware-trial-jan01",
+        "title": "Greek Government Bars Ministers From Testifying in Predator Spyware Appeal Trial",
+        "timestamp": "2027-01-01 16:59 +08:00",
+        "status": "CONFIRMED",
+        "severity": "LOW",
+        "category": "Research & Policy",
+        "regions": [
+          "Greece",
+          "Europe"
+        ],
+        "sectors": [
+          "Government",
+          "Surveillance & Spyware"
+        ],
+        "summary": "Greece's government invoked national security to bar summoned ministers from testifying in the Jan 15 Predator spyware appeal trial of four convicted defendants including Intellexa founder Tal Dilian, drawing criticism from the Union of Greek Prosecutors.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138923039706259589"
+          }
+        ]
+      },
+      {
+        "id": "rdb-ytd-january-2027-ransomware-digest-jan01",
+        "title": "Ransom-DB YTD January 2027 Ransomware Digest: 12 Early-Month Victims Tracked (+9.1% YoY)",
+        "timestamp": "2027-01-01 16:01 +08:00",
+        "status": "RESEARCH",
+        "severity": "LOW",
+        "category": "Research & Policy",
+        "isRansomware": true,
+        "regions": [
+          "Global",
+          "United States",
+          "United Kingdom",
+          "Germany"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Healthcare",
+          "Education",
+          "Manufacturing"
+        ],
+        "summary": "Ransom-DB's YTD Jan 2027 snapshot recorded 12 leak-site victims (+9.1% vs 11 in early Jan 2026) led by BLACKLEDGER (3), Wasp (3), and Osiris (2), plus Anubis, INC Ransom, LockBit, and Paradox.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138908430156886454"
+          }
+        ]
+      },
+      {
         "id": "ddw-tcn-zapier-looker-breach-jan01",
         "title": "Zapier Confirms Data Breach via Staff Looker Account Exposing Plaintext Zap API Keys & Customer Records",
         "timestamp": "2027-01-01 13:36 +08:00",
@@ -532,6 +901,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Cyber Security News (@The_Cyber_News)",
             "url": "https://x.com/The_Cyber_News/status/2138841748340441187"
+          },
+          {
+            "name": "The Hacker News (@TheHackersNews)",
+            "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html"
           }
         ]
       },
@@ -902,6 +1275,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Reuters",
             "url": "https://www.reuters.com/business/anthropic-audit-data-practices-vendor-ties-after-privacy-incidents-2027-01-01/"
+          },
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138940861148774710"
           }
         ]
       },
@@ -1363,6 +1740,10 @@ export const DIGEST_ARCHIVES = [
           {
             "name": "Ransom-DB (@Ransom_DB)",
             "url": "https://x.com/Ransom_DB/status/2138775869552251095"
+          },
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138905722876309597"
           }
         ]
       },
@@ -1560,6 +1941,42 @@ export const DIGEST_ARCHIVES = [
         "exploitStatus": "Active Live-Site Exploitation (GitHub PoC Dec 27 -> Weaponized in 14h)",
         "isZeroDay": false,
         "action": "Upgrade iOS/iPadOS/macOS to >= 27.3.1 (or iPadOS >= 26.7.4) immediately."
+      },
+      {
+        "cve": "CVE-2026-156884",
+        "cnvd": null,
+        "product": "Pexip Infinity (< 41.3, 42.0, 42.1)",
+        "flaw": "Improper input validation on Pexip Infinity Conferencing Nodes enabling abort or remote code execution as an unprivileged user",
+        "cvss": 9.8,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-787",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public Advisory & Patch Available (NVD / Pexip Security Bulletin)",
+        "isZeroDay": false,
+        "action": "Upgrade Pexip Infinity to >= 41.3 or >= 42.2 per Pexip security bulletins."
+      },
+      {
+        "cve": "CVE-2026-162399",
+        "cnvd": null,
+        "product": "Red Hat resource-agents (Pacemaker redis/Valkey agent)",
+        "flaw": "OS command injection via unsafe parsing of managed Redis/Valkey INFO output allowing root RCE on Pacemaker cluster nodes",
+        "cvss": 9.8,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-78",
+        "epss": 1.88,
+        "epssPercentile": 80.8,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public Advisory (NVD / Red Hat CVE-2026-162399)",
+        "isZeroDay": false,
+        "action": "Update resource-agents package via vendor errata and require authentication plus firewall isolation on managed Redis/Valkey ports."
       }
     ],
     "sourceStats": [
@@ -1571,37 +1988,37 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (HTTP/RSS; 0 In Window)"
+        "status": "OK (HTTP/RSS; 0 In Window, latest Dec 31; X.com fallback hung)"
       },
       {
         "name": "Dark Web Intelligence (@DailyDarkWeb)",
         "group": "X.com Accounts (17)",
-        "raw": 13,
+        "raw": 20,
         "excl": 0,
-        "merged": 3,
-        "unique": 13,
-        "exclusive": 9,
-        "status": "OK (X.com fallback; RSS stale Apr 2026; +7 posts incl. UNIS LLC, Zapier, OpenSSH 10.7, Aman Iraq)"
+        "merged": 4,
+        "unique": 19,
+        "exclusive": 14,
+        "status": "OK (X.com fallback; RSS stale Apr 2026; +7 net at 19:00 incl. ChatGPT bug, Kuehne+Nagel, DKSH, Foxit, EtherHiding, Predator trial)"
       },
       {
         "name": "Cyber Security News (@The_Cyber_News)",
         "group": "X.com Accounts (17)",
-        "raw": 2,
+        "raw": 4,
         "excl": 0,
-        "merged": 2,
-        "unique": 2,
-        "exclusive": 0,
-        "status": "PARTIAL (RSS HTTP 520 & site DOM empty; X.com @The_Cyber_News OK: 2 merged [Zapier, iOS 27 d0wnp0ur])"
+        "merged": 3,
+        "unique": 4,
+        "exclusive": 1,
+        "status": "PARTIAL (RSS HTTP 520 & site DOM empty; X.com @The_Cyber_News OK: +2 [ProjectDiscovery, Foxit merged])"
       },
       {
         "name": "The Hacker News (@TheHackersNews)",
         "group": "X.com Accounts (17)",
-        "raw": 2,
+        "raw": 5,
         "excl": 0,
-        "merged": 0,
-        "unique": 2,
+        "merged": 3,
+        "unique": 5,
         "exclusive": 2,
-        "status": "OK (HTTP/RSS; ThreatsDay + HaloPSA CISA KEV CVE-2026-160777)"
+        "status": "OK (HTTP/RSS; +3 at 19:00: Anthropic Sift, Foxit, Zapier)"
       },
       {
         "name": "BleepingComputer (@BleepinComputer)",
@@ -1621,7 +2038,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser; 0 In Window, latest Dec 29)"
+        "status": "OK (Browser + X.com @H4ckmanac; 0 In Window, latest Dec 31)"
       },
       {
         "name": "Cyber Threat Intelligence (@gbhackers_news)",
@@ -1656,22 +2073,22 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "The Cyber Security Hub (@TheCyberSecHub)",
         "group": "X.com Accounts (17)",
-        "raw": 1,
+        "raw": 2,
         "excl": 1,
-        "merged": 0,
-        "unique": 0,
+        "merged": 1,
+        "unique": 1,
         "exclusive": 0,
-        "status": "OK (X.com; 1 holiday greeting excluded at 11:00, 0 new)"
+        "status": "OK (X.com; +1 Anthropic Sift merged with THN)"
       },
       {
         "name": "The Hacker Wire (@TheHackerWire)",
         "group": "X.com Accounts (17)",
-        "raw": 6,
+        "raw": 8,
         "excl": 0,
         "merged": 0,
-        "unique": 6,
-        "exclusive": 6,
-        "status": "OK (Browser; +4 CVEs: Guaardvark, Dolibarr, WGDashboard, OpenGRC)"
+        "unique": 8,
+        "exclusive": 8,
+        "status": "OK (Browser + X.com @TheHackerWire; +2 CVEs at 19:00: Pexip CVE-2026-156884, Red Hat resource-agents CVE-2026-162399)"
       },
       {
         "name": "CISA Cyber (@CISACyber)",
@@ -1701,7 +2118,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser; 0 In Window, latest Dec 25)"
+        "status": "OK (Browser + X.com @TheDarkwebNews; 0 In Window, latest Dec 25/31)"
       },
       {
         "name": "ThreatMon (@MonThreat)",
@@ -1711,7 +2128,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "PARTIAL (RSS failed & site SPA empty; X.com @MonThreat OK, 0 In Window)"
+        "status": "OK (Browser + X.com @MonThreat; 0 In Window, latest Dec 31)"
       },
       {
         "name": "SecurityWeek (@SecurityWeek)",
@@ -1721,57 +2138,57 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "BLOCKED (Cookie banner / article headlines timed out at 15:00)"
+        "status": "PARTIAL (Site DOM empty; X.com @SecurityWeek OK, 0 In Window, latest 12:00)"
       },
       {
         "name": "Ransom-DB (@Ransom_DB)",
         "group": "X.com Accounts (17)",
-        "raw": 62,
+        "raw": 66,
         "excl": 0,
-        "merged": 47,
-        "unique": 22,
-        "exclusive": 15,
-        "status": "PARTIAL (Web /live-updates DOM empty; X.com @Ransom_DB OK: +3 posts [DFD Russell, TriHealth confirmed, Monthly Digest])"
+        "merged": 48,
+        "unique": 25,
+        "exclusive": 18,
+        "status": "PARTIAL (Web homepage stats only; X.com @Ransom_DB OK: +4 at 19:00 [API Healthcare, Healthcare Dec stats, YTD Digest, LockBit IDEFEEY merged])"
       },
       {
         "name": "HK01",
         "group": "Hong Kong (18)",
-        "raw": 14,
-        "excl": 14,
+        "raw": 19,
+        "excl": 19,
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "PARTIAL (Browser /latest; +7 non-cyber excluded; scroll timeout)"
+        "status": "OK (Browser; 0 cyber in window, +5 non-cyber excluded at 19:00)"
       },
       {
         "name": "HKEJ",
         "group": "Hong Kong (18)",
-        "raw": 26,
-        "excl": 25,
+        "raw": 41,
+        "excl": 40,
         "merged": 0,
         "unique": 1,
         "exclusive": 1,
-        "status": "OK (Browser /instantnews; MIIT AI enterprise warning + non-cyber excluded)"
+        "status": "OK (Browser /instantnews; 0 new cyber at 19:00, +15 non-cyber excluded)"
       },
       {
         "name": "HKCERT",
         "group": "Hong Kong (18)",
-        "raw": 0,
-        "excl": 0,
+        "raw": 1,
+        "excl": 1,
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "BLOCKED (RSS failed; site /security-bulletin SPA list empty at 15:00)"
+        "status": "OK (Browser homepage; 0 alerts in window, Outlook 2026 excluded)"
       },
       {
         "name": "SCMP",
         "group": "Hong Kong (18)",
-        "raw": 30,
-        "excl": 29,
+        "raw": 40,
+        "excl": 39,
         "merged": 0,
         "unique": 1,
         "exclusive": 1,
-        "status": "PARTIAL (11:00 Maybank SG OK; 15:00 browser page.goto OP_TIMEOUT 30s)"
+        "status": "OK (Browser; 11:00 Maybank SG OK; 19:00 homepage 0 cyber, +10 non-cyber excluded)"
       },
       {
         "name": "The Standard HK",
@@ -1781,7 +2198,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (15:00 Fast Run)"
+        "status": "BLOCKED (Browser HTTP 200 empty DOM at 19:00)"
       },
       {
         "name": "Hong Kong Free Press (HKFP)",
@@ -1791,7 +2208,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "OK (Browser /feed/; +1 non-cyber excluded)"
+        "status": "PARTIAL (15:00 OK; 19:00 RSS failed & browser empty DOM)"
       },
       {
         "name": "HKET",
@@ -1801,17 +2218,17 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (15:00 Fast Run)"
+        "status": "BLOCKED (Cloudflare HTTP 403 at 19:00)"
       },
       {
         "name": "Sing Tao Headline",
         "group": "Hong Kong (18)",
-        "raw": 0,
-        "excl": 0,
+        "raw": 5,
+        "excl": 5,
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (15:00 Fast Run)"
+        "status": "OK (Browser partial CSR; 0 cyber in window, +5 non-cyber excluded)"
       },
       {
         "name": "Oriental Daily",
@@ -1821,17 +2238,17 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (15:00 Fast Run)"
+        "status": "BLOCKED (Browser navigation timeout 10s at 19:00)"
       },
       {
         "name": "RTHK News",
         "group": "Hong Kong (18)",
-        "raw": 8,
-        "excl": 7,
-        "merged": 0,
+        "raw": 18,
+        "excl": 16,
+        "merged": 1,
         "unique": 1,
         "exclusive": 1,
-        "status": "OK (Browser /latest-news; 11:00 MTR Chairman + 3 non-cyber excluded at 15:00)"
+        "status": "OK (Browser /latest-news; 18:43 MTR cybersecurity merged into 08:20 item; +9 non-cyber excluded)"
       },
       {
         "name": "GovCERT.HK",
@@ -1861,7 +2278,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (15:00 Fast Run)"
+        "status": "BLOCKED (Browser HTTP 200 empty DOM at 19:00)"
       },
       {
         "name": "HKMA",
@@ -1886,12 +2303,12 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "Ming Pao",
         "group": "Hong Kong (18)",
-        "raw": 20,
-        "excl": 20,
+        "raw": 50,
+        "excl": 50,
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "PARTIAL (Browser Instant News; +10 non-cyber excluded)"
+        "status": "OK (Browser; 0 cyber in window, +30 non-cyber excluded at 19:00)"
       },
       {
         "name": "Now News HK",
@@ -1901,17 +2318,17 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (15:00 Fast Run)"
+        "status": "BLOCKED (Browser navigation timeout 10s at 19:00)"
       },
       {
         "name": "Unwire.hk / Unwire.pro",
         "group": "Hong Kong (18)",
-        "raw": 8,
-        "excl": 6,
+        "raw": 29,
+        "excl": 27,
         "merged": 1,
         "unique": 2,
         "exclusive": 1,
-        "status": "OK (Browser; 11:00 EZTV + Anthropic; +5 non-cyber/post-cutoff excluded)"
+        "status": "OK (Browser /tech-secure; Anthropic & EZTV merged; Dec 31 HKPF recap & +18 non-cyber excluded)"
       },
       {
         "name": "ASD's ACSC",
@@ -1926,12 +2343,12 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "OAIC",
         "group": "Australia (17)",
-        "raw": 0,
-        "excl": 0,
+        "raw": 2,
+        "excl": 2,
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (15:00 Fast Run)"
+        "status": "OK (Browser; holiday shutdown Dec 25 – Jan 3; latest Dec 11)"
       },
       {
         "name": "CISC AU",
@@ -1941,7 +2358,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (15:00 Fast Run)"
+        "status": "BLOCKED (Browser HTTP 200 empty DOM at 19:00)"
       },
       {
         "name": "Scamwatch AU",
@@ -1951,7 +2368,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (15:00 Fast Run)"
+        "status": "OK (Browser; ACCC holiday closure Dec 24 – Jan 4; 0 In Window)"
       },
       {
         "name": "AusCERT",
@@ -1981,7 +2398,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (15:00 Fast Run)"
+        "status": "BLOCKED (Cloudflare challenge at 19:00; threat level unavailable)"
       },
       {
         "name": "Cyber Daily AU",
@@ -2016,32 +2433,32 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "ABC News AU",
         "group": "Australia (17)",
-        "raw": 41,
-        "excl": 40,
+        "raw": 91,
+        "excl": 90,
         "merged": 1,
         "unique": 2,
         "exclusive": 0,
-        "status": "OK (Browser /news/justin; Peter Alexander/Smiggle/mycar + Chemist Warehouse; 15 non-cyber excluded)"
+        "status": "OK (Browser /news/justin; mycar/Smiggle/Peter Alexander; +50 non-cyber excluded at 19:00)"
       },
       {
         "name": "The Australian (/business/technology)",
         "group": "Australia (17)",
-        "raw": 0,
-        "excl": 0,
-        "merged": 0,
-        "unique": 0,
+        "raw": 15,
+        "excl": 13,
+        "merged": 2,
+        "unique": 2,
         "exclusive": 0,
-        "status": "NOT RUN (15:00 Fast Run)"
+        "status": "PARTIAL (Paywalled index; Chemist Warehouse & Peter Alexander/Smiggle merged; undated leads excluded)"
       },
       {
         "name": "The Daily Telegraph AU",
         "group": "Australia (17)",
-        "raw": 0,
-        "excl": 0,
+        "raw": 8,
+        "excl": 8,
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (15:00 Fast Run)"
+        "status": "PARTIAL (Browser top snippet scanned before webview hang; 0 cyber in top items)"
       },
       {
         "name": "AFR",
@@ -2051,17 +2468,17 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (15:00 Fast Run)"
+        "status": "BLOCKED (Homepage CryptoJS error & /technology webview hang at 19:00)"
       },
       {
         "name": "SMH",
         "group": "Australia (17)",
-        "raw": 0,
-        "excl": 0,
-        "merged": 0,
-        "unique": 0,
+        "raw": 8,
+        "excl": 7,
+        "merged": 1,
+        "unique": 1,
         "exclusive": 0,
-        "status": "NOT RUN (15:00 Fast Run)"
+        "status": "PARTIAL (Paywalled homepage; Chemist Warehouse/Smiggle/Peter Alexander merged)"
       },
       {
         "name": "InnovationAus",
@@ -2071,27 +2488,27 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (15:00 Fast Run)"
+        "status": "BLOCKED (Cloudflare challenge at 19:00)"
       },
       {
         "name": "iTWire",
         "group": "Australia (17)",
-        "raw": 0,
-        "excl": 0,
+        "raw": 8,
+        "excl": 8,
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (15:00 Fast Run)"
+        "status": "OK (Browser; 0 In Window, latest Dec 31)"
       },
       {
         "name": "Symantec Threat Intelligence",
         "group": "Global / Regional (8)",
-        "raw": 0,
-        "excl": 0,
+        "raw": 5,
+        "excl": 5,
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (15:00 Fast Run)"
+        "status": "OK (Browser; 0 In Window, latest Dec 22)"
       },
       {
         "name": "iThome Taiwan",
@@ -2101,7 +2518,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "BLOCKED (Browser /security timeout & /rss empty at 15:00)"
+        "status": "BLOCKED (RSS failed & browser empty DOM at 19:00)"
       },
       {
         "name": "SANS ISC",
@@ -2116,12 +2533,12 @@ export const DIGEST_ARCHIVES = [
       {
         "name": "Nikkei Asia",
         "group": "Global / Regional (8)",
-        "raw": 0,
-        "excl": 0,
+        "raw": 15,
+        "excl": 15,
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (15:00 Fast Run)"
+        "status": "OK (Browser homepage; 0 dated cyber in window, +15 non-cyber/undated excluded)"
       },
       {
         "name": "Reuters",
@@ -2131,7 +2548,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 1,
         "unique": 2,
         "exclusive": 1,
-        "status": "OK (Browser /technology/cybersecurity; Datadog + Anthropic audit merged)"
+        "status": "PARTIAL (15:00 Datadog + Anthropic OK; 19:00 /technology/cybersecurity timed out on webview hang)"
       },
       {
         "name": "Conflictly",
@@ -2141,7 +2558,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 0,
         "unique": 0,
         "exclusive": 0,
-        "status": "NOT RUN (15:00 Fast Run)"
+        "status": "BLOCKED (AUIT webview hang / timeout at 19:00)"
       },
       {
         "name": "RansomLook",
@@ -2151,7 +2568,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 3,
         "unique": 3,
         "exclusive": 0,
-        "status": "BLOCKED (RSS failed & /recent navigation timeout 10s at 15:00)"
+        "status": "BLOCKED (RSS failed & /recent table empty in DOM at 19:00)"
       },
       {
         "name": "Ransomware.live (incl. map/HKG & map/AUS)",
@@ -2161,7 +2578,7 @@ export const DIGEST_ARCHIVES = [
         "merged": 6,
         "unique": 10,
         "exclusive": 4,
-        "status": "OK (Browser /rss.xml + map/HKG + map/AUS; +2 Osiris victims: Carrington Colleges, Yingli Green Energy Spain)"
+        "status": "OK (Browser updated 18:50 HKT; Cabrini Health AU on map/AUS, 0 HK in window)"
       }
     ]
   },

@@ -1,6 +1,1580 @@
 // Auto-generated / updated by darkweb-x-threat-digest pipeline
 export const DIGEST_ARCHIVES = [
   {
+    "id": "2027-01-02-live",
+    "label": "Jan 1–2, 2027 (Live 11:00)",
+    "window": "2027-01-01 06:30 to 2027-01-01 11:15 (+08:00)",
+    "edition": "LIVE 1100 EDITION",
+    "sansInfocon": "GREEN",
+    "cybercxAuLevel": "NOT RUN (11:00 Fast Run)",
+    "totals": {
+      "raw": 222,
+      "excluded": 137,
+      "merged": 52,
+      "unique": 33,
+      "hk": 1,
+      "au": 1,
+      "transportDirect": 6,
+      "transportAdjacent": 2,
+      "cves": 4,
+      "inKev": 0
+    },
+    "enrichmentSummary": "11:00 4-hourly hybrid run (crawl_feeds.mjs + 2 built-in browser collectors). 33 unique incidents (1 HK [MTR], 1 AU [Cabrini Health], 6 Transportation Direct [MTR, CEVA Logistics, Dachser, EasyShip, ShopWeDo, Cambodia MPWT], 2 Adjacent [Volvo Car Retail Solutions, AAA Northeast]). 4 CVEs enriched via NVD 2.0, FIRST.org EPSS & CISA KEV (0 in KEV). Blocked/fallback: BleepingComputer site (CF 403 -> @BleepinComputer OK), Ransom-DB /live-updates DOM empty (-> @Ransom_DB OK).",
+    "incidents": [
+      {
+        "id": "hk-rthk-mtr-cybersecurity-ai-jan01",
+        "title": "Hong Kong / Transportation: MTR Chairman Kam Chak-pui Emphasizes Cybersecurity Readiness & Human Oversight Over AI",
+        "timestamp": "2027-01-01 08:20 +08:00",
+        "status": "CONFIRMED",
+        "severity": "LOW",
+        "category": "Research & Policy",
+        "regions": [
+          "Hong Kong"
+        ],
+        "sectors": [
+          "Transportation",
+          "Rail & Public Transit",
+          "Critical Infrastructure"
+        ],
+        "summary": "In an RTHK interview, MTR Corporation Chairman Kam Chak-pui stated that cybersecurity is a critical priority for MTR and that the rail operator applies dynamically updated industry best-practice risk management to guard against external interference, while ensuring safety-related decisions remain with human professionals rather than being delegated entirely to AI.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "RTHK News",
+            "url": "https://news.rthk.hk/rthk/ch/video-gallery.htm?vid=1883639"
+          }
+        ]
+      },
+      {
+        "id": "au-rw-wasp-cabrini-health-jan01",
+        "title": "Australia: Unverified Ransomware Claim — Wasp Lists Melbourne-Based Cabrini Health",
+        "timestamp": "2027-01-01 10:26 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Australia"
+        ],
+        "sectors": [
+          "Healthcare"
+        ],
+        "summary": "Wasp ransomware listed Melbourne-based private hospital operator Cabrini Health (cabrini.com.au) on its leak site with a ~2-week countdown (Jan 15, 2027 UTC) and one blurred attachment without volume/data-type details. Cabrini had previously confirmed a Dec 3, 2026 administrative account breach and was listed by 2027 Dataleaks on Dec 7; Wasp's separate listing remains an unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138824070942654634"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/wasp"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/Q2FicmluaSBIZWFsdGhAV2FzcA"
+          },
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138798264468045845"
+          }
+        ]
+      },
+      {
+        "id": "tr-rw-blackledger-ceva-logistics-jan01",
+        "title": "Transportation: Unverified Ransomware Claim — BLACKLEDGER Lists CEVA Logistics (7.56M CSV Rows Claimed)",
+        "timestamp": "2027-01-01 08:55 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "France",
+          "Global"
+        ],
+        "sectors": [
+          "Transportation",
+          "Logistics & Supply Chain"
+        ],
+        "summary": "BLACKLEDGER listed Marseille-headquartered global freight and contract logistics provider CEVA Logistics (170+ countries), claiming 7,563,482 CSV rows, 5.96M contact records, 1.45M emails, 1.71M phone numbers, 1.365M packing lists, and 137k tracking records dated Dec 21, 2026. Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/Q0VWQSBMb2dpc3RpY3NAQmxhY2tsZWRnZXI"
+          },
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138801285222514915"
+          }
+        ]
+      },
+      {
+        "id": "tr-rw-blackledger-dachser-jan01",
+        "title": "Transportation: Unverified Ransomware Claim — BLACKLEDGER Lists German Logistics Giant Dachser (303K Orders Claimed)",
+        "timestamp": "2027-01-01 09:11 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Germany",
+          "Global"
+        ],
+        "sectors": [
+          "Transportation",
+          "Logistics & Supply Chain"
+        ],
+        "summary": "BLACKLEDGER listed German road, air, sea, and contract logistics group Dachser (42 countries), claiming 303,261 orders, 41,259 customer accounts, 5,457 invoices, 1,153 agencies, and 1.82M PII field values dated Dec 21, 2026. Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138805314564583859"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/RGFjaHNlckBCbGFja2xlZGdlcg"
+          }
+        ]
+      },
+      {
+        "id": "tr-rw-blackledger-easyship-jan01",
+        "title": "Transportation: Unverified Ransomware Claim — BLACKLEDGER Lists E-Commerce Shipping Platform EasyShip (24 GB Claimed)",
+        "timestamp": "2027-01-01 09:10 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States",
+          "Global"
+        ],
+        "sectors": [
+          "Transportation",
+          "Shipping & Logistics",
+          "E-Commerce Fulfillment"
+        ],
+        "summary": "BLACKLEDGER listed global shipping and fulfillment aggregator EasyShip (550+ couriers), claiming a 24.07 GB dump containing 260,036 unique invoice records, 260,032 air waybill (AWB) numbers, 211k consignee names/emails, and 17,302 shippers dated Dec 23, 2026. Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138805060494565557"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/RWFzeVNoaXBAQmxhY2tsZWRnZXI"
+          }
+        ]
+      },
+      {
+        "id": "tr-rw-blackledger-shopwedo-jan01",
+        "title": "Transportation: Unverified Ransomware Claim — BLACKLEDGER Indexes Belgian Logistics Firm ShopWeDo on Ransomware.live",
+        "timestamp": "2027-01-01 08:55 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Belgium",
+          "Europe"
+        ],
+        "sectors": [
+          "Transportation",
+          "Logistics & Fulfillment"
+        ],
+        "summary": "BLACKLEDGER's leak-site listing for Belgian parcel and warehouse e-fulfilment logistics company ShopWeDo was indexed on Ransomware.live, citing customer PII, billing/delivery data, order history, and shipping/tracking records breached Dec 16 and leaked Dec 31, 2026. Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/U2hvcFdlRG9AQmxhY2tsZWRnZXI"
+          }
+        ]
+      },
+      {
+        "id": "tr-rw-kodot-cambodia-mpwt-jan01",
+        "title": "Transportation: Unverified Ransomware Claim — KODOT Lists Cambodia Ministry of Public Works and Transport (mpwt.gov.kh)",
+        "timestamp": "2027-01-01 07:12 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Cambodia",
+          "Asia-Pacific"
+        ],
+        "sectors": [
+          "Government",
+          "Public Works & Transport"
+        ],
+        "summary": "KODOT published Cambodia's Ministry of Public Works and Transport (mpwt.gov.kh), which oversees national roads, ports, railways, vehicle registration, and driver licensing. Listed alongside Cambodia's Ministry of Interior. Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138775367892578548"
+          }
+        ]
+      },
+      {
+        "id": "tr-adj-rw-wasp-volvo-tacdis-jan01",
+        "title": "Transportation (Adjacent): Unverified Ransomware Claim — Wasp Lists Volvo Car Retail Solutions (TACDIS)",
+        "timestamp": "2027-01-01 10:38 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Sweden",
+          "Europe",
+          "Japan"
+        ],
+        "sectors": [
+          "Automotive Software",
+          "Dealer Management Systems"
+        ],
+        "summary": "Wasp listed Gothenburg-based Volvo Car Retail Solutions (TACDIS), a dealer and workshop management platform serving ~10,000 users across Sweden, Norway, and Japan (also supporting Renault, Dacia, and Ford dealers), with a Jan 15, 2027 deadline and no stated data volume. Unverified claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138827191693566042"
+          },
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/wasp"
+          },
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/Vm9sdm8gQ2FyIFJldGFpbCBTb2x1dGlvbnMgKFRBQ0RJUylAV2FzcA"
+          },
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138797763135508856"
+          }
+        ]
+      },
+      {
+        "id": "tr-adj-rw-n0n-aaa-northeast-jan01",
+        "title": "Transportation (Adjacent): Unverified Ransomware Claim — n0n Lists AAA Northeast (6.5M-Member Motor Club)",
+        "timestamp": "2027-01-01 06:41 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Motor Club",
+          "Automotive Services"
+        ],
+        "summary": "Ransomware group n0n published US motor club AAA Northeast (northeast.aaa.com), which provides roadside assistance, driver training, travel, and insurance to 6.5M+ members. Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138767564058587297"
+          }
+        ]
+      },
+      {
+        "id": "ddw-ios27-d0wnp0ur-exploit-kit-jan01",
+        "title": "Active Exploitation: Attackers Weaponize iOS 27 \"d0wnp0ur\" Safari Exploit Kit Within 14 Hours of GitHub PoC (CVE-2026-132519, CVE-2026-113897)",
+        "timestamp": "2027-01-01 07:45 +08:00",
+        "status": "CONFIRMED",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Mobile & Consumer Tech",
+          "Cross-Sector"
+        ],
+        "summary": "iVerify observed attackers deploying the \"d0wnp0ur\" Safari exploit kit on live streaming/adult websites ~14 hours after public GitHub PoC release on Dec 27, targeting iOS 27.0–27.2.1 via CVE-2026-132519 (WebKit OOB write, fixed iOS 27.3) and CVE-2026-113897 (sandbox escape, CVSS 10.0), reusing 95% of DarkSword loader and mutating 449 times by Dec 30.",
+        "cves": [
+          "CVE-2026-132519",
+          "CVE-2026-113897"
+        ],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138783731246596128"
+          }
+        ]
+      },
+      {
+        "id": "thw-linksys-re6700-cve-2026-162960-jan01",
+        "title": "Critical Linksys RE6700 OS Command Injection in mod_form.so Exposes Firmware to Remote Code Execution (CVE-2026-162960)",
+        "timestamp": "2027-01-01 09:15 +08:00",
+        "status": "ADVISORY",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Networking & Consumer Hardware"
+        ],
+        "summary": "NVD and The Hacker Wire disclosed CVE-2026-162960 (CVSS 4.0 9.3 Critical / THW 10.0), an unauthenticated OS command injection in Linksys RE6700 1.2.07.001 systemCommand/pingstart (mod_form.so) via command, ping_times, and ping_size parameters with a publicly disclosed exploit.",
+        "cves": [
+          "CVE-2026-162960"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/cve-2026-162960-linksys-re6700-os-command-injection-vulnerability-exposes/"
+          }
+        ]
+      },
+      {
+        "id": "thw-stormkit-cve-2026-163474-jan01",
+        "title": "Critical Stormkit Unauthenticated Webhook Handler Enables Arbitrary Deployment Execution (CVE-2026-163474)",
+        "timestamp": "2027-01-01 07:00 +08:00",
+        "status": "ADVISORY",
+        "severity": "CRITICAL",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "DevOps & Cloud Platforms"
+        ],
+        "summary": "Stormkit prior to 2026.09.28.1 lacks signature/authentication checks in handlerInboundWebhooks() (CVE-2026-163474, CVSS 4.0 9.3 Critical / THW 9.8), letting unauthenticated attackers knowing a repo name forge pull-request payloads, run arbitrary build scripts, and expose env secrets and Git tokens.",
+        "cves": [
+          "CVE-2026-163474"
+        ],
+        "sources": [
+          {
+            "name": "The Hacker Wire (@TheHackerWire)",
+            "url": "https://www.thehackerwire.com/cve-2026-163474-stormkit-unauthenticated-webhook-handler-enables-arbitrary/"
+          }
+        ]
+      },
+      {
+        "id": "unwire-eztv-torrent-malware-jan01",
+        "title": "Torrent Site EZTV Compromised: 498 of 500 Sampled Downloads Point to Malicious Windows ZIPs",
+        "timestamp": "2027-01-01 10:35 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Vulnerability & Malware",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "Media & Consumer Internet"
+        ],
+        "summary": "Unwire.hk reported that torrent platform EZTV suffered a site compromise replacing legitimate download links—including decade-old entries—with malicious payloads; 498 of 500 sampled torrents redirected to trojanized ZIP archives containing Windows executables.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Unwire.hk / Unwire.pro",
+            "url": "https://unwire.hk/2027/01/01/eztv-torrent-hack-windows-malware/tech-secure/"
+          }
+        ]
+      },
+      {
+        "id": "hkepc-unwire-anthropic-umber-finch-jan01",
+        "title": "Anthropic Faces Class Action Lawsuit Over Claude Desktop \"Umber Finch\" Inspection Module & Apologizes for Privacy Incidents",
+        "timestamp": "2027-01-01 10:58 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "United States",
+          "Global"
+        ],
+        "sectors": [
+          "Artificial Intelligence",
+          "Software"
+        ],
+        "summary": "Two users filed a proposed federal class action in Northern District of California on Dec 30 alleging Anthropic secretly shipped an \"Umber Finch\" device-scanning module in Claude Desktop updates (Dec 15–27); Anthropic engineering head Rahul Patil apologized for two privacy incidents, removed the code in v20.3155.2+, and pledged a user-data audit.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "HKEPC (@hkepcmedia)",
+            "url": "https://x.com/hkepcmedia/status/2138832206412013718"
+          },
+          {
+            "name": "Unwire.hk / Unwire.pro",
+            "url": "https://unwire.hk/2027/01/01/anthropic-claude-privacy-incidents-apology-data-audit/tech-secure/"
+          }
+        ]
+      },
+      {
+        "id": "thn-threatsday-fbi-openssh-ai-ransomware-jan01",
+        "title": "The Hacker News ThreatsDay Roundup: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware & 17 More Stories",
+        "timestamp": "2027-01-01 10:03 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Research & Policy",
+        "regions": [
+          "United States",
+          "Global"
+        ],
+        "sectors": [
+          "Cross-Sector",
+          "Government"
+        ],
+        "summary": "Weekly ThreatsDay threat-landscape briefing covering the FBI data breach, record OpenSSH security fixes, AI-operated ransomware tradecraft, commercial remote-support tool abuse by intrusion operators, and digital wallet upgrade vulnerabilities.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "The Hacker News (@TheHackersNews)",
+            "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
+          }
+        ]
+      },
+      {
+        "id": "scmp-maybank-singapore-cyberattack-jan01",
+        "title": "Maybank Singapore Cyberattack Analysis: Security Check Bypass Led to S$227K in Unauthorized Transfers Across 1,160 Customers",
+        "timestamp": "2027-01-01 08:00 +08:00",
+        "status": "CONFIRMED",
+        "severity": "HIGH",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "Singapore",
+          "Asia-Pacific"
+        ],
+        "sectors": [
+          "Financial Services",
+          "Banking"
+        ],
+        "summary": "SCMP analyzed the Maybank Singapore cyberattack where attackers bypassed authentication/security checks rather than relying on standard phishing, affecting ~1,160 customers including 138 victims who suffered S$227,000 (US$174,000) in unauthorized fund transfers.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "SCMP",
+            "url": "https://www.scmp.com/week-asia/economics/article/3379948/beyond-phishing-what-maybank-singapore-cyberattack-reveals-about-banking-risks?pgtype=live"
+          }
+        ]
+      },
+      {
+        "id": "reuters-datadog-partner-network-updated-jan01",
+        "title": "Datadog Resolves Partner Network Security Issue Following Leaked Employee Credentials (Updated)",
+        "timestamp": "2027-01-01 07:00 +08:00",
+        "status": "CONFIRMED",
+        "severity": "MEDIUM",
+        "category": "Breaches & Incidents",
+        "regions": [
+          "United States",
+          "Global"
+        ],
+        "sectors": [
+          "Cloud Monitoring",
+          "Cybersecurity"
+        ],
+        "summary": "Datadog confirmed (updated ~07:00 +08:00) it notified a small number of partners and remediated unauthorized exposure affecting some Datadog Partner Network accounts caused by leaked employee credentials, noting core systems and customers remained unaffected.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Reuters",
+            "url": "https://www.reuters.com/technology/cybersecurity/cybersecurity-firm-datadog-says-partner-network-issue-resolved-after-leaked-2026-12-31/"
+          }
+        ]
+      },
+      {
+        "id": "ddw-agencypad-saas-leak-jan01",
+        "title": "Unverified Dark Web Leak: Forum Actor Claims Full 1.7 GB Production Dump of AgencyPad (844K Talent Profiles)",
+        "timestamp": "2027-01-01 09:17 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Global"
+        ],
+        "sectors": [
+          "SaaS & Media",
+          "Entertainment"
+        ],
+        "summary": "A forum actor claimed to dump 1.7 GB of production data from modeling/casting CRM platform AgencyPad after an alleged ~$300K extortion demand was refused, citing 1,159 agencies, ~844,000 talent profiles, 3.4M industry contacts, 11.6M booking/invoice rows, and 8,000+ staff logins. Unverified claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138806706243084293"
+          }
+        ]
+      },
+      {
+        "id": "ddw-argentina-police-university-leak-jan01",
+        "title": "Unverified Dark Web Leak: Universidad de la Policía Federal Argentina Database Posted on Two Forums",
+        "timestamp": "2027-01-01 09:03 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Argentina",
+          "South America"
+        ],
+        "sectors": [
+          "Education",
+          "Law Enforcement"
+        ],
+        "summary": "Two separate posters on different dark web forums simultaneously published an identical-schema database allegedly from Argentina's Federal Police University (names, emails, DOBs, national IDs, addresses, phones, social profiles), posing elevated doxxing risk. Unverified claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138803366511681892"
+          }
+        ]
+      },
+      {
+        "id": "ddw-peru-upt-university-leak-jan01",
+        "title": "Unverified Dark Web Leak: Actor \"alavergava\" Claims 160K Records From Universidad Privada de Tacna (Peru)",
+        "timestamp": "2027-01-01 07:24 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "regions": [
+          "Peru",
+          "South America"
+        ],
+        "sectors": [
+          "Education"
+        ],
+        "summary": "Actor \"alavergava\" posted an archive allegedly exfiltrated from the virtual document-tracking portal of Universidad Privada de Tacna (UPT), claiming ~160,000 document-request records (2020–2026) and ~32,000 user accounts with full names, emails, and mobile numbers (no passwords). Unverified claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Dark Web Intelligence (@DailyDarkWeb)",
+            "url": "https://x.com/DailyDarkWeb/status/2138778399485104540"
+          }
+        ]
+      },
+      {
+        "id": "rw-paradox-carter-ledyard-jan01",
+        "title": "Unverified Ransomware Claim: Paradox Lists US Law Firm Carter Ledyard & Milburn",
+        "timestamp": "2027-01-01 09:28 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Legal Services"
+        ],
+        "summary": "Paradox ransomware listed New York law firm Carter Ledyard & Milburn on its leak site with an extortion demand notice. Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/Q2FydGVyIExlZHlhcmQgJiBNaWxidXJuQFBhcmFkb3g"
+          }
+        ]
+      },
+      {
+        "id": "rw-blackledger-rogers-canada-jan01",
+        "title": "Unverified Ransomware Claim: BLACKLEDGER Lists Canadian Telecom Giant Rogers Communications (4M Records Claimed)",
+        "timestamp": "2027-01-01 08:55 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "CRITICAL",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Canada",
+          "North America"
+        ],
+        "sectors": [
+          "Telecommunications"
+        ],
+        "summary": "BLACKLEDGER listed Canadian telecom operator Rogers Communications (rogers.com), claiming 4 million records including customer/employee PII, device IDs, service plans, work orders, transaction logs, and authentication/session data dated Dec 20, 2026. Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+            "url": "https://www.ransomware.live/id/Um9nZXJzQEJsYWNrbGVkZ2Vy"
+          },
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138777377333182732"
+          }
+        ]
+      },
+      {
+        "id": "rw-whitearmor-stryker-lockton-klinikk-jan01",
+        "title": "Unverified Ransomware Claims: WhiteArmor Lists Stryker, Lockton Insurance & Klinikk Hausken",
+        "timestamp": "2027-01-01 07:23 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States",
+          "Norway",
+          "Global"
+        ],
+        "sectors": [
+          "Medical Technology",
+          "Insurance",
+          "Healthcare"
+        ],
+        "summary": "WhiteArmor published Fortune 500 medical technology firm Stryker, global independent insurance broker Lockton (150+ offices), and Norwegian fertility clinic group Klinikk Hausken on its leak site. Unverified threat-actor claims.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "RansomLook",
+            "url": "https://www.ransomlook.io//group/whitearmor"
+          },
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138778133184549193"
+          }
+        ]
+      },
+      {
+        "id": "rw-redjohn-pharma-wave-jan01",
+        "title": "Unverified Ransomware Wave: Red John Lists AstraZeneca (UK), Sanofi (France) & Profex (China)",
+        "timestamp": "2027-01-01 07:02 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United Kingdom",
+          "France",
+          "China",
+          "Global"
+        ],
+        "sectors": [
+          "Pharmaceuticals",
+          "Healthcare"
+        ],
+        "summary": "Ransom group Red John listed pharmaceutical majors AstraZeneca and Sanofi alongside Shanghai specialty healthcare firm Profex in rapid succession on Ransom-DB alerts. Unverified threat-actor claims.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138772857647669575"
+          }
+        ]
+      },
+      {
+        "id": "rw-gentlemen-semiconductor-ibm-wave-jan01",
+        "title": "Unverified Ransomware Wave: The Gentlemen Lists IBM, ASE Technology (Taiwan), ams OSRAM (Austria) & Vishay",
+        "timestamp": "2027-01-01 06:53 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States",
+          "Taiwan",
+          "Austria",
+          "Global"
+        ],
+        "sectors": [
+          "Semiconductors",
+          "Information Technology",
+          "Electronics Manufacturing"
+        ],
+        "summary": "The Gentlemen ransomware group simultaneously listed IBM, Taiwanese semiconductor assembly/test giant ASE Technology Holding, Austrian optical/sensor maker ams OSRAM, and US component maker Vishay. Unverified threat-actor claims.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138770582887870562"
+          }
+        ]
+      },
+      {
+        "id": "rw-wasp-deloitte-fronius-trihealth-pbc-jan01",
+        "title": "Unverified Ransomware Wave: Wasp Lists Deloitte (UK), Palm Beach County (US Govt), Fronius & TriHealth",
+        "timestamp": "2027-01-01 07:17 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United Kingdom",
+          "United States",
+          "Austria"
+        ],
+        "sectors": [
+          "Professional Services",
+          "Government",
+          "Energy",
+          "Healthcare"
+        ],
+        "summary": "Wasp listed Big Four firm Deloitte (UK), Palm Beach County government (Florida), Austrian solar/welding manufacturer Fronius, and Cincinnati health system TriHealth in bare-format leak posts. Unverified claims.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138776628675191014"
+          }
+        ]
+      },
+      {
+        "id": "rw-qilin-vertex-natbev-innernet-jan01",
+        "title": "Unverified Ransomware Claims: Qilin Lists VERTEX (Tax Tech), National Beverage (NASDAQ: FIZZ) & INNER NET",
+        "timestamp": "2027-01-01 07:16 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Financial Technology",
+          "Food & Beverage",
+          "IT Services"
+        ],
+        "summary": "Qilin listed Nasdaq-traded tax compliance vendor VERTEX, beverage manufacturer National Beverage Corp., and Houston IT/cybersecurity provider INNER NET. Unverified threat-actor claims.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138776370478006411"
+          }
+        ]
+      },
+      {
+        "id": "rw-kodot-cambodia-interior-jan01",
+        "title": "Unverified Ransomware Claim: KODOT Lists Cambodia Ministry of Interior (interior.gov.kh)",
+        "timestamp": "2027-01-01 07:13 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Cambodia",
+          "Asia-Pacific"
+        ],
+        "sectors": [
+          "Government",
+          "National Security & Immigration"
+        ],
+        "summary": "KODOT listed Cambodia's Ministry of Interior (interior.gov.kh), which oversees national police, prisons, immigration, border control, and citizen identity registration. Unverified threat-actor claim.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138775619374612599"
+          }
+        ]
+      },
+      {
+        "id": "rw-paradox-kkr-cuckleaks-sothebys-jan01",
+        "title": "Unverified Ransomware Claims: Paradox Lists Asset Manager KKR ($796B AUM) & CuckLeaks Lists Sothebys",
+        "timestamp": "2027-01-01 07:21 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States",
+          "Global"
+        ],
+        "sectors": [
+          "Financial Services",
+          "Asset Management",
+          "Luxury Retail"
+        ],
+        "summary": "Paradox listed global investment firm KKR (kkr.com) and CuckLeaks listed multinational auction house Sothebys (sothebys.com) on leak trackers. Unverified threat-actor claims.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138777628353982652"
+          }
+        ]
+      },
+      {
+        "id": "rw-n0n-us-healthcare-insurers-wave-jan01",
+        "title": "Unverified Ransomware Wave: n0n Lists 12 US Healthcare Systems & Health Insurers (5 BCBS Plans, Geisinger, AvMed)",
+        "timestamp": "2027-01-01 07:08 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States"
+        ],
+        "sectors": [
+          "Healthcare",
+          "Health Insurance"
+        ],
+        "summary": "In a rapid 38-minute burst (06:30–07:08 +08:00), group n0n posted 12 US healthcare/insurer targets: BCBS Illinois, Arizona, Texas, Oklahoma, and Montana, plus Geisinger, St. Elizabeth Healthcare, Med Center Health, CentraState, Antidote Health Plan of AZ, Abbott Northwestern Hospital, AvMed, and Alliant Health Plans (13 total US health orgs). Unverified claims.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138774356280881502"
+          }
+        ]
+      },
+      {
+        "id": "rw-n0n-intl-healthcare-insurers-wave-jan01",
+        "title": "Unverified Ransomware Wave: n0n Lists 6 International Hospitals & Insurers (Vietnam Military 175, Argentina, South Africa, Brazil, Belgium, Germany)",
+        "timestamp": "2027-01-01 06:44 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "Vietnam",
+          "Argentina",
+          "South Africa",
+          "Brazil",
+          "Belgium",
+          "Germany"
+        ],
+        "sectors": [
+          "Healthcare",
+          "Insurance"
+        ],
+        "summary": "Group n0n simultaneously listed six non-US healthcare/insurance entities: Military Hospital 175 (Vietnam), Hospital Italiano de Buenos Aires (Argentina), Addington Hospital (South Africa), Hospital Adventista de Belém (Brazil), AG Insurance (Belgium), and BIG direkt gesund (Germany). Unverified claims.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138768318760640663"
+          }
+        ]
+      },
+      {
+        "id": "rw-lockbit-obsoft-commonspirit-idefeey-jan01",
+        "title": "Unverified Ransomware Claims: Obsoft Lists CommonSpirit Health & LockBit Lists Cognitive / IDEFEEY (Mexico Govt)",
+        "timestamp": "2027-01-01 07:14 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "HIGH",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States",
+          "Mexico"
+        ],
+        "sectors": [
+          "Healthcare",
+          "Government"
+        ],
+        "summary": "Obsoft listed major US nonprofit hospital network CommonSpirit (156 hospitals); LockBit listed healthcare AI firm Cognitive and Mexican state agency IDEFEEY (Yucatán); Spirals listed WorkWell occupational clinics. Unverified claims.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138775869552251095"
+          }
+        ]
+      },
+      {
+        "id": "rw-rhysida-everest-shiba-multi-jan01",
+        "title": "Unverified Ransomware Claims: Rhysida Lists Quinault Indian Nation; Everest, Shiba, Booba, Exodus, Play News & Payload Post Enterprise Targets",
+        "timestamp": "2027-01-01 07:18 +08:00",
+        "status": "UNVERIFIED",
+        "severity": "MEDIUM",
+        "category": "Dark Web Claim",
+        "isRansomware": true,
+        "regions": [
+          "United States",
+          "Switzerland",
+          "China",
+          "Mexico",
+          "Costa Rica",
+          "Italy"
+        ],
+        "sectors": [
+          "Government",
+          "IT Services",
+          "Retail",
+          "Nonprofit"
+        ],
+        "summary": "Additional leak-site disclosures tracked by @Ransom_DB: Rhysida (Quinault Indian Nation, US), Everest (health and life AG, Switzerland), Shiba (Dalian BJB Infotech, China/Japan clients), Booba (Greenwich House, US), Exodus (Softok2, Mexico), Play News (Advision Development, Costa Rica), and Payload (QS Informatica, Italy). Unverified claims.",
+        "cves": [],
+        "sources": [
+          {
+            "name": "Ransom-DB (@Ransom_DB)",
+            "url": "https://x.com/Ransom_DB/status/2138771840399015961"
+          }
+        ]
+      }
+    ],
+    "cves": [
+      {
+        "cve": "CVE-2026-113897",
+        "cnvd": null,
+        "product": "Apple Safari / WebKit (iOS < 27.2, iPadOS < 27.2, macOS < 27.2)",
+        "flaw": "Web Content sandbox escape abused in the live \"d0wnp0ur\" Safari exploit kit",
+        "cvss": 10,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "cwe": "CWE-693",
+        "epss": 0.86,
+        "epssPercentile": 60.4,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Active Live-Site Exploitation (d0wnp0ur Kit / iVerify)",
+        "isZeroDay": false,
+        "action": "Update iOS/iPadOS to >= 27.3.1 (or iPadOS >= 26.7.4) and restrict web access for unpatched 27.0–27.2.1 devices."
+      },
+      {
+        "cve": "CVE-2026-162960",
+        "cnvd": null,
+        "product": "Linksys RE6700 (Firmware 1.2.07.001)",
+        "flaw": "OS command injection in mod_form.so systemCommand/pingstart via command/ping_times/ping_size",
+        "cvss": 9.3,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-77",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public Exploit Disclosed (NVD / The Hacker Wire)",
+        "isZeroDay": false,
+        "action": "Isolate/replace affected Linksys RE6700 extenders and block external access to management interfaces."
+      },
+      {
+        "cve": "CVE-2026-163474",
+        "cnvd": null,
+        "product": "Stormkit (< 2026.09.28.1)",
+        "flaw": "Missing authentication in handlerInboundWebhooks() allowing unsigned Git webhook build execution & token theft",
+        "cvss": 9.3,
+        "cvssVersion": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "cwe": "CWE-306",
+        "epss": null,
+        "epssPercentile": null,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Public Disclosure (NVD / The Hacker Wire)",
+        "isZeroDay": false,
+        "action": "Upgrade Stormkit to >= 2026.09.28.1, enforce webhook HMAC verification, and rotate exposed Git/env tokens."
+      },
+      {
+        "cve": "CVE-2026-132519",
+        "cnvd": null,
+        "product": "Apple Safari / WebKit (iOS < 27.3, iPadOS < 27.3 / < 26.7.4)",
+        "flaw": "Out-of-bounds write memory corruption exploited in the live \"d0wnp0ur\" Safari exploit kit",
+        "cvss": 8.8,
+        "cvssVersion": "CVSS 3.1",
+        "severity": "HIGH",
+        "cwe": "CWE-787",
+        "epss": 0.78,
+        "epssPercentile": 57.7,
+        "inKev": false,
+        "kevDue": null,
+        "ransomware": "Unknown",
+        "exploitStatus": "Active Live-Site Exploitation (GitHub PoC Dec 27 -> Weaponized in 14h)",
+        "isZeroDay": false,
+        "action": "Upgrade iOS/iPadOS/macOS to >= 27.3.1 (or iPadOS >= 26.7.4) immediately."
+      }
+    ],
+    "sourceStats": [
+      {
+        "name": "Dark Web Informer (@DarkWebInformer)",
+        "group": "X.com Accounts (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS; 0 In Window)"
+      },
+      {
+        "name": "Dark Web Intelligence (@DailyDarkWeb)",
+        "group": "X.com Accounts (17)",
+        "raw": 6,
+        "excl": 0,
+        "merged": 2,
+        "unique": 6,
+        "exclusive": 4,
+        "status": "OK (X.com fallback; RSS stale Apr 2026; 6 posts incl. iOS 27 d0wnp0ur, Cabrini, Volvo)"
+      },
+      {
+        "name": "Cyber Security News (@The_Cyber_News)",
+        "group": "X.com Accounts (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Browser /feed/ fallback from HTTP 520 + X.com; 0 In Window)"
+      },
+      {
+        "name": "The Hacker News (@TheHackersNews)",
+        "group": "X.com Accounts (17)",
+        "raw": 1,
+        "excl": 0,
+        "merged": 0,
+        "unique": 1,
+        "exclusive": 1,
+        "status": "OK (HTTP/RSS; ThreatsDay roundup)"
+      },
+      {
+        "name": "BleepingComputer (@BleepinComputer)",
+        "group": "X.com Accounts (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "PARTIAL (Site & RSS blocked Cloudflare HTTP 403; X.com @BleepinComputer OK, 0 In Window)"
+      },
+      {
+        "name": "Hackmanac (@H4ckmanac)",
+        "group": "X.com Accounts (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Browser + X.com; 0 In Window)"
+      },
+      {
+        "name": "Cyber Threat Intelligence (@gbhackers_news)",
+        "group": "X.com Accounts (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS; 0 In Window)"
+      },
+      {
+        "name": "Microsoft Threat Intelligence (@MsftSecIntel)",
+        "group": "X.com Accounts (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (X.com; 0 In Window, latest Dec 24)"
+      },
+      {
+        "name": "HKEPC (@hkepcmedia)",
+        "group": "X.com Accounts (17)",
+        "raw": 1,
+        "excl": 0,
+        "merged": 1,
+        "unique": 1,
+        "exclusive": 0,
+        "status": "OK (Browser Atom /feed + X.com @hkepcmedia; Anthropic Umber Finch merged with Unwire)"
+      },
+      {
+        "name": "The Cyber Security Hub (@TheCyberSecHub)",
+        "group": "X.com Accounts (17)",
+        "raw": 1,
+        "excl": 1,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (X.com; 1 holiday greeting excluded)"
+      },
+      {
+        "name": "The Hacker Wire (@TheHackerWire)",
+        "group": "X.com Accounts (17)",
+        "raw": 2,
+        "excl": 0,
+        "merged": 0,
+        "unique": 2,
+        "exclusive": 2,
+        "status": "OK (HTTP/RSS; Linksys RE6700 & Stormkit CVEs)"
+      },
+      {
+        "name": "CISA Cyber (@CISACyber)",
+        "group": "X.com Accounts (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS; 0 In Window)"
+      },
+      {
+        "name": "Canadian Centre for Cyber Security (@cybercentre_ca)",
+        "group": "X.com Accounts (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS; 0 In Window)"
+      },
+      {
+        "name": "The Darkweb News (@TheDarkwebNews)",
+        "group": "X.com Accounts (17)",
+        "raw": 5,
+        "excl": 5,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Browser; 0 In Window, latest Dec 25)"
+      },
+      {
+        "name": "ThreatMon (@MonThreat)",
+        "group": "X.com Accounts (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS; 0 In Window)"
+      },
+      {
+        "name": "SecurityWeek (@SecurityWeek)",
+        "group": "X.com Accounts (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Browser /feed/; 0 In Window, latest Dec 31)"
+      },
+      {
+        "name": "Ransom-DB (@Ransom_DB)",
+        "group": "X.com Accounts (17)",
+        "raw": 59,
+        "excl": 0,
+        "merged": 47,
+        "unique": 19,
+        "exclusive": 12,
+        "status": "PARTIAL (Web /live-updates DOM empty; X.com @Ransom_DB OK: 59 posts incl. CEVA, Dachser, EasyShip, Cabrini, Cambodia MPWT)"
+      },
+      {
+        "name": "HK01",
+        "group": "Hong Kong (18)",
+        "raw": 7,
+        "excl": 7,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Browser /latest; 7 non-cyber excluded)"
+      },
+      {
+        "name": "HKEJ",
+        "group": "Hong Kong (18)",
+        "raw": 14,
+        "excl": 14,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Browser /instantnews; 14 non-cyber/out-of-window excluded)"
+      },
+      {
+        "name": "HKCERT",
+        "group": "Hong Kong (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS; 0 In Window)"
+      },
+      {
+        "name": "SCMP",
+        "group": "Hong Kong (18)",
+        "raw": 30,
+        "excl": 29,
+        "merged": 0,
+        "unique": 1,
+        "exclusive": 1,
+        "status": "OK (Browser /live & sections; Maybank Singapore analysis)"
+      },
+      {
+        "name": "The Standard HK",
+        "group": "Hong Kong (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "NOT RUN (11:00 Fast Run)"
+      },
+      {
+        "name": "Hong Kong Free Press (HKFP)",
+        "group": "Hong Kong (18)",
+        "raw": 6,
+        "excl": 6,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Browser /feed/; 6 non-cyber/out-of-window excluded)"
+      },
+      {
+        "name": "HKET",
+        "group": "Hong Kong (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "NOT RUN (11:00 Fast Run)"
+      },
+      {
+        "name": "Sing Tao Headline",
+        "group": "Hong Kong (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "NOT RUN (11:00 Fast Run)"
+      },
+      {
+        "name": "Oriental Daily",
+        "group": "Hong Kong (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "NOT RUN (11:00 Fast Run)"
+      },
+      {
+        "name": "RTHK News",
+        "group": "Hong Kong (18)",
+        "raw": 5,
+        "excl": 4,
+        "merged": 0,
+        "unique": 1,
+        "exclusive": 1,
+        "status": "OK (Browser /latest-news; MTR Chairman cybersecurity & AI)"
+      },
+      {
+        "name": "GovCERT.HK",
+        "group": "Hong Kong (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Browser /en/; 0 In Window)"
+      },
+      {
+        "name": "PCPD HK",
+        "group": "Hong Kong (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Browser; 0 In Window)"
+      },
+      {
+        "name": "CyberDefender HK",
+        "group": "Hong Kong (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "NOT RUN (11:00 Fast Run)"
+      },
+      {
+        "name": "HKMA",
+        "group": "Hong Kong (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Browser press-releases & scam-alert; 0 In Window)"
+      },
+      {
+        "name": "Cybersecurity.hk",
+        "group": "Hong Kong (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Browser whatsnew.php; 0 In Window)"
+      },
+      {
+        "name": "Ming Pao",
+        "group": "Hong Kong (18)",
+        "raw": 10,
+        "excl": 10,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Browser Instant News; 10 non-cyber/out-of-window excluded)"
+      },
+      {
+        "name": "Now News HK",
+        "group": "Hong Kong (18)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "NOT RUN (11:00 Fast Run)"
+      },
+      {
+        "name": "Unwire.hk / Unwire.pro",
+        "group": "Hong Kong (18)",
+        "raw": 3,
+        "excl": 1,
+        "merged": 1,
+        "unique": 2,
+        "exclusive": 1,
+        "status": "OK (Browser; EZTV malware + Anthropic privacy apology merged)"
+      },
+      {
+        "name": "ASD's ACSC",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Browser alerts-and-advisories; 0 In Window)"
+      },
+      {
+        "name": "OAIC",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "NOT RUN (11:00 Fast Run)"
+      },
+      {
+        "name": "CISC AU",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "NOT RUN (11:00 Fast Run)"
+      },
+      {
+        "name": "Scamwatch AU",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "NOT RUN (11:00 Fast Run)"
+      },
+      {
+        "name": "AusCERT",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Browser portal.auscert.org.au; 0 In Window)"
+      },
+      {
+        "name": "APRA",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Browser news-and-publications; 0 In Window)"
+      },
+      {
+        "name": "CyberCX",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "NOT RUN (11:00 Fast Run)"
+      },
+      {
+        "name": "Cyber Daily AU",
+        "group": "Australia (17)",
+        "raw": 6,
+        "excl": 6,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Browser; 0 In Window, latest Dec 31)"
+      },
+      {
+        "name": "Australian Cyber Security Magazine",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Browser /feed/; 0 In Window, latest Dec 22)"
+      },
+      {
+        "name": "iTnews AU Security",
+        "group": "Australia (17)",
+        "raw": 15,
+        "excl": 15,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Browser; 0 In Window, latest Dec 31)"
+      },
+      {
+        "name": "ABC News AU",
+        "group": "Australia (17)",
+        "raw": 25,
+        "excl": 25,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Browser /news/justin; 25 non-cyber/out-of-window excluded)"
+      },
+      {
+        "name": "The Australian (/business/technology)",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "NOT RUN (11:00 Fast Run)"
+      },
+      {
+        "name": "The Daily Telegraph AU",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "NOT RUN (11:00 Fast Run)"
+      },
+      {
+        "name": "AFR",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "NOT RUN (11:00 Fast Run)"
+      },
+      {
+        "name": "SMH",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "NOT RUN (11:00 Fast Run)"
+      },
+      {
+        "name": "InnovationAus",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "NOT RUN (11:00 Fast Run)"
+      },
+      {
+        "name": "iTWire",
+        "group": "Australia (17)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "NOT RUN (11:00 Fast Run)"
+      },
+      {
+        "name": "Symantec Threat Intelligence",
+        "group": "Global / Regional (8)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "NOT RUN (11:00 Fast Run)"
+      },
+      {
+        "name": "iThome Taiwan",
+        "group": "Global / Regional (8)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (Browser /rss; 0 In Window, latest Dec 31)"
+      },
+      {
+        "name": "SANS ISC",
+        "group": "Global / Regional (8)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "OK (HTTP api/infocon GREEN + RSS; 0 In Window)"
+      },
+      {
+        "name": "Nikkei Asia",
+        "group": "Global / Regional (8)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "NOT RUN (11:00 Fast Run)"
+      },
+      {
+        "name": "Reuters",
+        "group": "Global / Regional (8)",
+        "raw": 15,
+        "excl": 14,
+        "merged": 0,
+        "unique": 1,
+        "exclusive": 1,
+        "status": "OK (Browser /technology/cybersecurity/; Datadog partner network updated ~07:00 +08:00)"
+      },
+      {
+        "name": "Conflictly",
+        "group": "Global / Regional (8)",
+        "raw": 0,
+        "excl": 0,
+        "merged": 0,
+        "unique": 0,
+        "exclusive": 0,
+        "status": "NOT RUN (11:00 Fast Run)"
+      },
+      {
+        "name": "RansomLook",
+        "group": "Global / Regional (8)",
+        "raw": 3,
+        "excl": 0,
+        "merged": 3,
+        "unique": 3,
+        "exclusive": 0,
+        "status": "OK (HTTP/RSS; Volvo Car Retail, Cabrini Health, Stryker merged)"
+      },
+      {
+        "name": "Ransomware.live (incl. map/HKG & map/AUS)",
+        "group": "Global / Regional (8)",
+        "raw": 8,
+        "excl": 0,
+        "merged": 6,
+        "unique": 8,
+        "exclusive": 2,
+        "status": "OK (HTTP/RSS + map/HKG & map/AUS API; ShopWeDo & Carter Ledyard exclusive + 6 merged)"
+      }
+    ]
+  },
+  {
     "id": "2027-01-01",
     "label": "Dec 31, 2026 – Jan 1, 2027 (Final)",
     "window": "2026-12-31 06:30 to 2027-01-01 07:10 (+08:00)",
